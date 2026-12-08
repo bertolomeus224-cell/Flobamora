@@ -1,2 +1,2 @@
-const SUPABASE_URL = "https://PROJECT-ID-ANDA.supabase.co";
-const SUPABASE_ANON_KEY = "ANON-PUBLIC-KEY-ANDA";
+const SUPABASE_URL = "https://qzxeccpbxqyoiyaybqru.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF6eGVjY3BieHF5b2l5YXlicXJ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MDUxMzksImV4cCI6MjExMjI4MTEzOX0.xYT151DFp9QtkQ8IOLcRWNtzZMB7Ro_8m-SnoLNLvyg";
