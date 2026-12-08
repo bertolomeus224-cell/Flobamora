@@ -13,7 +13,7 @@
   <div id="box-login" class="max-w-sm mx-auto pt-16 px-4">
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
       <h1 class="text-xl font-bold text-slate-900">Login Pengurus</h1>
-      <p class="text-xs text-slate-500">Masuk untuk melihat & mengelola data anggota komunitas.</p>
+      <p class="text-xs text-slate-500">Masuk untuk melihat &amp; mengelola data anggota komunitas.</p>
       <form id="form-login" class="space-y-3">
         <input type="email" id="login-email" required placeholder="Email Pengurus"
           class="w-full text-base border rounded-xl px-3.5 py-2.5" />
@@ -24,7 +24,7 @@
           Masuk
         </button>
       </form>
-      <a href="index.html" class="block text-center text-xs text-blue-600 pt-2">← Kembali ke Form Pendaftaran</a>
+      <a href="index.html" class="block text-center text-xs text-blue-600 pt-2">&larr; Kembali ke Form Pendaftaran</a>
     </div>
   </div>
 
@@ -45,9 +45,39 @@
       </div>
     </header>
 
-    <!-- Pencarian -->
-    <input type="text" id="cari-anggota" placeholder="Cari nama, asal daerah, atau domisili..."
-      class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 shadow-sm" />
+    <!-- Pencarian + Filter Wilayah & Status -->
+    <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+      <input type="text" id="cari-anggota" placeholder="Cari nama, asal daerah, atau domisili..."
+        class="w-full text-base bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <select id="filter-wilayah"
+          class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="">Semua Wilayah Bali</option>
+          <option value="Denpasar">Kota Denpasar</option>
+          <option value="Badung">Kab. Badung</option>
+          <option value="Gianyar">Kab. Gianyar</option>
+          <option value="Tabanan">Kab. Tabanan</option>
+          <option value="Buleleng">Kab. Buleleng</option>
+          <option value="Klungkung">Kab. Klungkung</option>
+          <option value="Karangasem">Kab. Karangasem</option>
+          <option value="Bangli">Kab. Bangli</option>
+          <option value="Jembrana">Kab. Jembrana</option>
+        </select>
+
+        <select id="filter-status"
+          class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="">Semua Status</option>
+          <option value="Aktif">Aktif</option>
+          <option value="Pasif">Pasif</option>
+        </select>
+
+        <button type="button" onclick="resetFilter()"
+          class="w-full text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl px-3 py-2.5 transition">
+          Reset Filter
+        </button>
+      </div>
+    </div>
 
     <!-- Daftar Anggota dalam Bentuk Kartu Responsif (Nyaman di HP) -->
     <div id="list-anggota" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -135,7 +165,11 @@
   <script>
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let semuaAnggota = [];
+    let dataTersaring = [];
 
+    const searchInput = document.getElementById("cari-anggota");
+    const filterWilayah = document.getElementById("filter-wilayah");
+    const filterStatus = document.getElementById("filter-status");
     const modalEdit = document.getElementById("modal-edit");
     const formEdit = document.getElementById("form-edit");
     const btnSimpanEdit = document.getElementById("btn-simpan-edit");
@@ -178,8 +212,46 @@
         return;
       }
       semuaAnggota = data || [];
-      renderKartu(semuaAnggota);
+      terapkanFilter();
     }
+
+    function terapkanFilter() {
+      const q = searchInput.value.toLowerCase().trim();
+      const wilayah = filterWilayah.value;
+      const status = filterStatus.value;
+
+      dataTersaring = semuaAnggota.filter((item) => {
+        const cocokTeks =
+          !q ||
+          item.nama_lengkap.toLowerCase().includes(q) ||
+          (item.nama_panggilan && item.nama_panggilan.toLowerCase().includes(q)) ||
+          item.asal_daerah.toLowerCase().includes(q) ||
+          item.domisili_bali.toLowerCase().includes(q) ||
+          (item.pekerjaan && item.pekerjaan.toLowerCase().includes(q));
+
+        const cocokWilayah =
+          !wilayah ||
+          item.domisili_bali.toLowerCase().includes(wilayah.toLowerCase());
+
+        const itemStatus = item.status_keaktifan || "Aktif";
+        const cocokStatus = !status || itemStatus === status;
+
+        return cocokTeks && cocokWilayah && cocokStatus;
+      });
+
+      renderKartu(dataTersaring);
+    }
+
+    function resetFilter() {
+      searchInput.value = "";
+      filterWilayah.value = "";
+      filterStatus.value = "";
+      terapkanFilter();
+    }
+
+    searchInput.addEventListener("input", terapkanFilter);
+    filterWilayah.addEventListener("change", terapkanFilter);
+    filterStatus.addEventListener("change", terapkanFilter);
 
     function formatLinkWA(nomor) {
       let clean = nomor.replace(/\D/g, "");
@@ -192,7 +264,7 @@
       const container = document.getElementById("list-anggota");
 
       if (daftar.length === 0) {
-        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full text-center py-8">Belum ada data anggota.</p>`;
+        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full text-center py-8">Tidak ada data anggota yang sesuai filter.</p>`;
         return;
       }
 
@@ -295,17 +367,6 @@
       muatData();
     });
 
-    document.getElementById("cari-anggota").addEventListener("input", (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      const hasil = semuaAnggota.filter((item) =>
-        item.nama_lengkap.toLowerCase().includes(q) ||
-        item.asal_daerah.toLowerCase().includes(q) ||
-        item.domisili_bali.toLowerCase().includes(q) ||
-        (item.pekerjaan && item.pekerjaan.toLowerCase().includes(q))
-      );
-      renderKartu(hasil);
-    });
-
     async function hapusAnggota(id, nama) {
       if (!confirm(`Hapus data anggota "${nama}"?`)) return;
       const { error } = await db.from("anggota_komunitas").delete().eq("id", id);
@@ -314,8 +375,12 @@
     }
 
     function exportCSV() {
+      const sumberExport = dataTersaring.length > 0 || searchInput.value || filterWilayah.value || filterStatus.value
+        ? dataTersaring
+        : semuaAnggota;
+
       const header = ["Nama Lengkap", "Panggilan", "Asal Daerah", "Domisili Bali", "No WA", "Pekerjaan", "Status", "Catatan"];
-      const rows = semuaAnggota.map((a) => [
+      const rows = sumberExport.map((a) => [
         a.nama_lengkap, a.nama_panggilan || "", a.asal_daerah, a.domisili_bali, a.no_wa, a.pekerjaan || "", a.status_keaktifan || "Aktif", a.catatan || ""
       ]);
       const csvContent = "data:text/csv;charset=utf-8,"
