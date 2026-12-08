@@ -30,16 +30,19 @@
 
   <!-- Dashboard Pengurus -->
   <div id="box-dashboard" class="hidden max-w-4xl mx-auto p-4 pb-16 space-y-4">
-    <header class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
+    <header class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
       <div>
         <h1 class="font-bold text-lg text-slate-900">Data Anggota (<span id="total-anggota">0</span>)</h1>
         <p class="text-xs text-slate-500">Komunitas Anak Rantau Bali</p>
       </div>
-      <div class="flex gap-2">
-        <button onclick="exportCSV()" class="bg-emerald-600 text-white text-xs font-medium px-3 py-2 rounded-lg">
+      <div class="flex flex-wrap gap-2">
+        <a href="kas-arisan.html" class="bg-blue-600 text-white text-xs font-medium px-3 py-2 rounded-lg hover:bg-blue-700">
+          Kas &amp; Arisan
+        </a>
+        <button onclick="exportCSV()" class="bg-emerald-600 text-white text-xs font-medium px-3 py-2 rounded-lg hover:bg-emerald-700">
           Export CSV
         </button>
-        <button onclick="logout()" class="bg-slate-200 text-slate-700 text-xs font-medium px-3 py-2 rounded-lg">
+        <button onclick="logout()" class="bg-slate-200 text-slate-700 text-xs font-medium px-3 py-2 rounded-lg hover:bg-slate-300">
           Keluar
         </button>
       </div>
@@ -47,21 +50,27 @@
 
     <!-- Ringkasan Jumlah Anggota per Wilayah Bali -->
     <section class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 space-y-2.5">
-      <div class="flex items-center justify-between">
-        <h2 class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-          Ringkasan per Wilayah Bali
-        </h2>
-        <span class="text-[11px] text-slate-400">Tap wilayah untuk memfilter</span>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Ringkasan per Wilayah Bali
+          </h2>
+          <span class="text-[11px] text-slate-400">Tap wilayah untuk memfilter</span>
+        </div>
+        <button type="button" onclick="salinRekapWilayah(this)"
+          class="text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition">
+          Salin Rekap
+        </button>
       </div>
       <div id="ringkasan-wilayah" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
     </section>
 
-    <!-- Pencarian + Filter Wilayah & Status -->
+    <!-- Pencarian + Filter Wilayah, Status & WA Duplikat -->
     <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
-      <input type="text" id="cari-anggota" placeholder="Cari nama, asal daerah, atau domisili..."
+      <input type="text" id="cari-anggota" placeholder="Cari nama, asal daerah, domisili, atau no WA..."
         class="w-full text-base bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
         <select id="filter-wilayah"
           class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
           <option value="">Semua Wilayah Bali</option>
@@ -81,6 +90,12 @@
           <option value="">Semua Status</option>
           <option value="Aktif">Aktif</option>
           <option value="Pasif">Pasif</option>
+        </select>
+
+        <select id="filter-duplikat"
+          class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-500">
+          <option value="">Semua Nomor WA</option>
+          <option value="duplikat" id="opsi-wa-duplikat">Hanya WA Duplikat (0)</option>
         </select>
 
         <button type="button" onclick="resetFilter()"
@@ -177,6 +192,7 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let semuaAnggota = [];
     let dataTersaring = [];
+    let jumlahKemunculanWA = {};
 
     const DAFTAR_WILAYAH_BALI = [
       "Denpasar",
@@ -194,9 +210,102 @@
     const searchInput = document.getElementById("cari-anggota");
     const filterWilayah = document.getElementById("filter-wilayah");
     const filterStatus = document.getElementById("filter-status");
+    const filterDuplikat = document.getElementById("filter-duplikat");
+    const opsiWADuplikat = document.getElementById("opsi-wa-duplikat");
     const modalEdit = document.getElementById("modal-edit");
     const formEdit = document.getElementById("form-edit");
     const btnSimpanEdit = document.getElementById("btn-simpan-edit");
+
+    function escapeHTML(teks) {
+      return String(teks || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalisasiWA(nomor) {
+      let clean = String(nomor || "").replace(/\D/g, "");
+      if (clean.startsWith("0")) clean = "62" + clean.slice(1);
+      return clean;
+    }
+
+    function isWADuplikat(item) {
+      const key = normalisasiWA(item.no_wa);
+      return Boolean(key && (jumlahKemunculanWA[key] || 0) > 1);
+    }
+
+    function hitungDuplikatWA(daftar) {
+      const hitungan = {};
+      daftar.forEach((item) => {
+        const key = normalisasiWA(item.no_wa);
+        if (key) {
+          hitungan[key] = (hitungan[key] || 0) + 1;
+        }
+      });
+      jumlahKemunculanWA = hitungan;
+      const totalBarisDuplikat = daftar.filter((item) => isWADuplikat(item)).length;
+      opsiWADuplikat.textContent = `Hanya WA Duplikat (${totalBarisDuplikat})`;
+    }
+
+    function getBasisDataWilayah() {
+      const statusAktif = filterStatus.value;
+      return statusAktif
+        ? semuaAnggota.filter((item) => (item.status_keaktifan || "Aktif") === statusAktif)
+        : semuaAnggota;
+    }
+
+    async function salinKeClipboard(teks) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(teks);
+        return true;
+      }
+
+      const area = document.createElement("textarea");
+      area.value = teks;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      const berhasil = document.execCommand("copy");
+      document.body.removeChild(area);
+      return berhasil;
+    }
+
+    async function salinRekapWilayah(tombolEl) {
+      const basisData = getBasisDataWilayah();
+      const labelStatus = filterStatus.value ? ` (${filterStatus.value})` : " (Semua Status)";
+      const barisWilayah = DAFTAR_WILAYAH_BALI.map((wilayah) => {
+        const jumlah = basisData.filter((item) =>
+          (item.domisili_bali || "").toLowerCase().includes(wilayah.toLowerCase())
+        ).length;
+        return `- ${wilayah}: ${jumlah}`;
+      });
+
+      const teksRekap = [
+        `Rekap Anggota per Wilayah Bali${labelStatus}:`,
+        ...barisWilayah,
+        `Total Anggota${labelStatus}: ${basisData.length}`,
+      ].join("\n");
+
+      const sukses = await salinKeClipboard(teksRekap);
+      if (!sukses) {
+        alert("Gagal menyalin rekap wilayah ke clipboard.");
+        return;
+      }
+
+      if (tombolEl) {
+        const labelAsli = tombolEl.textContent;
+        tombolEl.textContent = "Tersalin";
+        tombolEl.classList.add("bg-emerald-100", "text-emerald-800");
+        setTimeout(() => {
+          tombolEl.textContent = labelAsli;
+          tombolEl.classList.remove("bg-emerald-100", "text-emerald-800");
+        }, 1600);
+      }
+    }
 
     async function cekSesi() {
       const { data: { session } } = await db.auth.getSession();
@@ -236,6 +345,7 @@
         return;
       }
       semuaAnggota = data || [];
+      hitungDuplikatWA(semuaAnggota);
       renderRingkasanWilayah();
       terapkanFilter();
     }
@@ -247,11 +357,7 @@
 
     function renderRingkasanWilayah() {
       const wilayahAktif = filterWilayah.value;
-      const statusAktif = filterStatus.value;
-
-      const basisData = statusAktif
-        ? semuaAnggota.filter((item) => (item.status_keaktifan || "Aktif") === statusAktif)
-        : semuaAnggota;
+      const basisData = getBasisDataWilayah();
 
       ringkasanEl.innerHTML = DAFTAR_WILAYAH_BALI.map((wilayah) => {
         const jumlah = basisData.filter((item) =>
@@ -281,24 +387,28 @@
       const q = searchInput.value.toLowerCase().trim();
       const wilayah = filterWilayah.value;
       const status = filterStatus.value;
+      const hanyaDuplikat = filterDuplikat.value === "duplikat";
 
       dataTersaring = semuaAnggota.filter((item) => {
         const cocokTeks =
           !q ||
-          item.nama_lengkap.toLowerCase().includes(q) ||
+          (item.nama_lengkap || "").toLowerCase().includes(q) ||
           (item.nama_panggilan && item.nama_panggilan.toLowerCase().includes(q)) ||
-          item.asal_daerah.toLowerCase().includes(q) ||
-          item.domisili_bali.toLowerCase().includes(q) ||
+          (item.asal_daerah || "").toLowerCase().includes(q) ||
+          (item.domisili_bali || "").toLowerCase().includes(q) ||
+          (item.no_wa && item.no_wa.toLowerCase().includes(q)) ||
           (item.pekerjaan && item.pekerjaan.toLowerCase().includes(q));
 
         const cocokWilayah =
           !wilayah ||
-          item.domisili_bali.toLowerCase().includes(wilayah.toLowerCase());
+          (item.domisili_bali || "").toLowerCase().includes(wilayah.toLowerCase());
 
         const itemStatus = item.status_keaktifan || "Aktif";
         const cocokStatus = !status || itemStatus === status;
 
-        return cocokTeks && cocokWilayah && cocokStatus;
+        const cocokDuplikat = !hanyaDuplikat || isWADuplikat(item);
+
+        return cocokTeks && cocokWilayah && cocokStatus && cocokDuplikat;
       });
 
       renderRingkasanWilayah();
@@ -309,16 +419,17 @@
       searchInput.value = "";
       filterWilayah.value = "";
       filterStatus.value = "";
+      filterDuplikat.value = "";
       terapkanFilter();
     }
 
     searchInput.addEventListener("input", terapkanFilter);
     filterWilayah.addEventListener("change", terapkanFilter);
     filterStatus.addEventListener("change", terapkanFilter);
+    filterDuplikat.addEventListener("change", terapkanFilter);
 
     function formatLinkWA(nomor) {
-      let clean = nomor.replace(/\D/g, "");
-      if (clean.startsWith("0")) clean = "62" + clean.slice(1);
+      const clean = normalisasiWA(nomor);
       return `https://wa.me/${clean}`;
     }
 
@@ -331,50 +442,66 @@
         return;
       }
 
-      container.innerHTML = daftar.map((item) => `
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-3">
-          <div>
-            <div class="flex justify-between items-start gap-2">
-              <h3 class="font-bold text-slate-900 text-base">
-                ${item.nama_lengkap}
-                ${item.nama_panggilan ? `<span class="font-normal text-slate-500 text-sm">(${item.nama_panggilan})</span>` : ""}
-              </h3>
-              <span class="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-medium shrink-0">
-                ${item.asal_daerah}
-              </span>
-            </div>
-            <p class="text-sm text-slate-600 mt-1.5">📍 ${item.domisili_bali}</p>
-            ${item.pekerjaan ? `<p class="text-xs text-slate-500 mt-1">💼 ${item.pekerjaan}</p>` : ""}
-            <p class="text-xs mt-1">
-              <span class="px-2 py-0.5 rounded-full font-medium ${item.status_keaktifan === "Pasif" ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">
-                ${item.status_keaktifan || "Aktif"}
-              </span>
-            </p>
-            ${item.catatan ? `<p class="text-xs text-slate-400 italic mt-1">"${item.catatan}"</p>` : ""}
-          </div>
+      container.innerHTML = daftar.map((item) => {
+        const duplikat = isWADuplikat(item);
+        const jumlahSama = jumlahKemunculanWA[normalisasiWA(item.no_wa)] || 0;
+        const namaAman = escapeHTML(item.nama_lengkap);
+        const panggilanAman = item.nama_panggilan
+          ? `<span class="font-normal text-slate-500 text-sm">(${escapeHTML(item.nama_panggilan)})</span>`
+          : "";
 
-          <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-            <a href="${formatLinkWA(item.no_wa)}" target="_blank"
-              class="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-50 text-emerald-700 px-3 py-2 rounded-lg hover:bg-emerald-100">
-              Chat WA (${item.no_wa})
-            </a>
-            <div class="flex items-center gap-1.5">
-              <button onclick="bukaModalEdit('${item.id}')"
-                class="text-xs font-medium bg-amber-50 text-amber-700 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg">
-                Edit
-              </button>
-              <button onclick="hapusAnggota('${item.id}', '${item.nama_lengkap}')"
-                class="text-xs text-red-500 hover:underline px-2 py-1">
-                Hapus
-              </button>
+        return `
+          <div class="bg-white p-4 rounded-2xl shadow-sm border ${duplikat ? "border-rose-300 ring-1 ring-rose-200" : "border-slate-200"} flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex justify-between items-start gap-2">
+                <h3 class="font-bold text-slate-900 text-base">
+                  ${namaAman}
+                  ${panggilanAman}
+                </h3>
+                <span class="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-medium shrink-0">
+                  ${escapeHTML(item.asal_daerah)}
+                </span>
+              </div>
+              <p class="text-sm text-slate-600 mt-1.5">📍 ${escapeHTML(item.domisili_bali)}</p>
+              ${item.pekerjaan ? `<p class="text-xs text-slate-500 mt-1">💼 ${escapeHTML(item.pekerjaan)}</p>` : ""}
+              <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                <span class="text-xs px-2 py-0.5 rounded-full font-medium ${item.status_keaktifan === "Pasif" ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">
+                  ${escapeHTML(item.status_keaktifan || "Aktif")}
+                </span>
+                ${
+                  duplikat
+                    ? `<span class="text-xs px-2 py-0.5 rounded-full font-semibold bg-rose-100 text-rose-700">
+                        WA Duplikat (${jumlahSama}x)
+                      </span>`
+                    : ""
+                }
+              </div>
+              ${item.catatan ? `<p class="text-xs text-slate-400 italic mt-1">"${escapeHTML(item.catatan)}"</p>` : ""}
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="${formatLinkWA(item.no_wa)}" target="_blank"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-50 text-emerald-700 px-3 py-2 rounded-lg hover:bg-emerald-100">
+                Chat WA (${escapeHTML(item.no_wa)})
+              </a>
+              <div class="flex items-center gap-1.5">
+                <button onclick="bukaModalEdit('${escapeHTML(item.id)}')"
+                  class="text-xs font-medium bg-amber-50 text-amber-700 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg">
+                  Edit
+                </button>
+                <button onclick="hapusAnggota('${escapeHTML(item.id)}', '${namaAman}')"
+                  class="text-xs text-red-500 hover:underline px-2 py-1">
+                  Hapus
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function bukaModalEdit(id) {
-      const anggota = semuaAnggota.find((item) => item.id === id);
+      const anggota = semuaAnggota.find((item) => String(item.id) === String(id));
       if (!anggota) return;
 
       document.getElementById("edit-id").value = anggota.id;
@@ -438,13 +565,21 @@
     }
 
     function exportCSV() {
-      const sumberExport = dataTersaring.length > 0 || searchInput.value || filterWilayah.value || filterStatus.value
+      const sumberExport = dataTersaring.length > 0 || searchInput.value || filterWilayah.value || filterStatus.value || filterDuplikat.value
         ? dataTersaring
         : semuaAnggota;
 
-      const header = ["Nama Lengkap", "Panggilan", "Asal Daerah", "Domisili Bali", "No WA", "Pekerjaan", "Status", "Catatan"];
+      const header = ["Nama Lengkap", "Panggilan", "Asal Daerah", "Domisili Bali", "No WA", "Pekerjaan", "Status", "WA Duplikat", "Catatan"];
       const rows = sumberExport.map((a) => [
-        a.nama_lengkap, a.nama_panggilan || "", a.asal_daerah, a.domisili_bali, a.no_wa, a.pekerjaan || "", a.status_keaktifan || "Aktif", a.catatan || ""
+        a.nama_lengkap,
+        a.nama_panggilan || "",
+        a.asal_daerah,
+        a.domisili_bali,
+        a.no_wa,
+        a.pekerjaan || "",
+        a.status_keaktifan || "Aktif",
+        isWADuplikat(a) ? "Ya" : "Tidak",
+        a.catatan || "",
       ]);
       const csvContent = "data:text/csv;charset=utf-8,"
         + [header, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
