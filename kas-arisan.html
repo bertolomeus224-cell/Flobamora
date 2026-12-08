@@ -581,9 +581,15 @@
 
       const labelJenis = jenis ? `Jenis: ${jenis}` : "Semua Jenis (Kas & Arisan)";
       const labelBulan = bulan ? `Periode: ${bulan}` : "Semua Periode";
-      document.getElementById("info-periode-belum-bayar").textContent = `${labelBulan} • ${labelJenis}`;
-      document.getElementById("jumlah-belum-bayar").textContent = anggotaBelumBayar.length;
-      document.getElementById("badge-belum-bayar").textContent = anggotaBelumBayar.length;
+      const infoPeriodeEl = document.getElementById("info-periode-belum-bayar");
+      if (infoPeriodeEl) {
+        infoPeriodeEl.textContent = `${labelBulan} • ${labelJenis}`;
+      }
+
+      const badgeBelumBayarEl = document.getElementById("badge-belum-bayar");
+      if (badgeBelumBayarEl) {
+        badgeBelumBayarEl.textContent = anggotaBelumBayar.length;
+      }
 
       if (anggotaBelumBayar.length === 0) {
         containerBelumBayar.innerHTML = `<p class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 col-span-full">Semua anggota aktif sudah tercatat membayar pada filter ini.</p>`;
