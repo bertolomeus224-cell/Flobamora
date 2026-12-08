@@ -48,29 +48,29 @@
       </div>
     </header>
 
-    <!-- Ringkasan Nominal & Belum Bayar -->
+    <!-- Ringkasan Kas Masuk, Pengeluaran, Saldo Kas Bersih & Arisan -->
     <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-        <div class="text-xs font-medium text-slate-500">Total Iuran Kas</div>
+        <div class="text-xs font-medium text-slate-500">Kas Masuk</div>
         <div id="total-kas" class="text-lg sm:text-xl font-bold text-emerald-700 mt-1">Rp 0</div>
+      </div>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+        <div class="text-xs font-medium text-slate-500">Pengeluaran Kas</div>
+        <div id="total-pengeluaran" class="text-lg sm:text-xl font-bold text-rose-700 mt-1">Rp 0</div>
+      </div>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-200">
+        <div class="text-xs font-medium text-emerald-700">Saldo Kas Bersih</div>
+        <div id="saldo-kas-bersih" class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Rp 0</div>
       </div>
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
         <div class="text-xs font-medium text-slate-500">Total Arisan</div>
         <div id="total-arisan" class="text-lg sm:text-xl font-bold text-blue-700 mt-1">Rp 0</div>
       </div>
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-        <div class="text-xs font-medium text-slate-500">Jumlah Transaksi</div>
-        <div id="jumlah-transaksi" class="text-lg sm:text-xl font-bold text-slate-900 mt-1">0</div>
-      </div>
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-rose-200">
-        <div class="text-xs font-medium text-rose-600">Belum Bayar</div>
-        <div id="jumlah-belum-bayar" class="text-lg sm:text-xl font-bold text-rose-700 mt-1">0</div>
-      </div>
     </section>
 
     <!-- Form Input Pembayaran Kas / Arisan -->
     <section class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 space-y-3">
-      <h2 class="text-base font-bold text-slate-900">Catat Setoran Baru</h2>
+      <h2 class="text-base font-bold text-slate-900">Catat Setoran Anggota (Kas / Arisan)</h2>
       <form id="form-transaksi" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="sm:col-span-2">
           <label class="block text-xs font-medium text-slate-600 mb-1">Pilih Anggota *</label>
@@ -132,6 +132,61 @@
       </form>
     </section>
 
+    <!-- Form Input Pengeluaran Kas Komunitas -->
+    <section class="bg-white p-4 rounded-2xl shadow-sm border border-rose-200 space-y-3">
+      <h2 class="text-base font-bold text-slate-900">Catat Pengeluaran Kas Komunitas</h2>
+      <form id="form-pengeluaran" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-slate-600 mb-1">Keperluan / Nama Pengeluaran *</label>
+          <input type="text" id="judul_pengeluaran" required placeholder="Contoh: Konsumsi Kumpul Bulanan / Santunan Duka"
+            class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Kategori *</label>
+          <select id="kategori_pengeluaran" required
+            class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white">
+            <option value="Kegiatan">Kegiatan / Kumpul</option>
+            <option value="Sosial / Duka">Sosial / Duka Cita</option>
+            <option value="Konsumsi">Konsumsi</option>
+            <option value="Perlengkapan">Perlengkapan / Administrasi</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Bulan Periode *</label>
+          <input type="month" id="bulan_pengeluaran" required
+            class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Nominal Pengeluaran (Rp) *</label>
+          <input type="number" id="nominal_pengeluaran" min="1000" step="500" required placeholder="Contoh: 150000"
+            class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Keluar *</label>
+          <input type="date" id="tanggal_keluar" required
+            class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-slate-600 mb-1">Catatan (Opsional)</label>
+          <input type="text" id="catatan_pengeluaran" placeholder="Mis. Nota warung / Penerima dana"
+            class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
+        </div>
+
+        <div class="sm:col-span-2 pt-1">
+          <button type="submit" id="btn-simpan-pengeluaran"
+            class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-3 rounded-xl transition">
+            Simpan Pengeluaran Kas
+          </button>
+        </div>
+      </form>
+    </section>
+
     <!-- Filter Rekap -->
     <section class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
       <input type="month" id="filter-bulan"
@@ -144,7 +199,7 @@
         <option value="Arisan">Hanya Arisan</option>
       </select>
 
-      <input type="text" id="cari-nama" placeholder="Cari nama anggota..."
+      <input type="text" id="cari-nama" placeholder="Cari nama anggota atau pengeluaran..."
         class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
     </section>
 
@@ -159,19 +214,33 @@
             Periode terpilih
           </p>
         </div>
-        <button type="button" onclick="toggleDaftarBelumBayar()" id="btn-toggle-belum-bayar"
-          class="text-xs font-medium bg-rose-50 text-rose-700 hover:bg-rose-100 px-3 py-1.5 rounded-lg">
-          Sembunyikan
-        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="salinSemuaPesanWA()" id="btn-salin-semua"
+            class="text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 px-3 py-1.5 rounded-lg">
+            Salin Semua Pesan
+          </button>
+          <button type="button" onclick="toggleDaftarBelumBayar()" id="btn-toggle-belum-bayar"
+            class="text-xs font-medium bg-rose-50 text-rose-700 hover:bg-rose-100 px-3 py-1.5 rounded-lg">
+            Sembunyikan
+          </button>
+        </div>
       </div>
 
       <div id="container-belum-bayar" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
     </section>
 
-    <!-- Daftar Transaksi -->
+    <!-- Daftar Pengeluaran Kas -->
     <div class="space-y-2">
       <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500 px-1">
-        Riwayat Setoran Tercatat
+        Riwayat Pengeluaran Kas (<span id="jumlah-pengeluaran">0</span>)
+      </h2>
+      <div id="list-pengeluaran" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- Daftar Transaksi Setoran -->
+    <div class="space-y-2">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500 px-1">
+        Riwayat Setoran Tercatat (<span id="jumlah-transaksi">0</span>)
       </h2>
       <div id="list-transaksi" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </div>
@@ -183,17 +252,22 @@
 
     let daftarAnggota = [];
     let semuaTransaksi = [];
+    let semuaPengeluaran = [];
     let transaksiTersaring = [];
+    let pengeluaranTersaring = [];
     let anggotaBelumBayar = [];
 
     const selectAnggota = document.getElementById("anggota_id");
     const formTransaksi = document.getElementById("form-transaksi");
     const btnSimpan = document.getElementById("btn-simpan");
+    const formPengeluaran = document.getElementById("form-pengeluaran");
+    const btnSimpanPengeluaran = document.getElementById("btn-simpan-pengeluaran");
     const filterBulan = document.getElementById("filter-bulan");
     const filterJenis = document.getElementById("filter-jenis");
     const cariNama = document.getElementById("cari-nama");
     const containerBelumBayar = document.getElementById("container-belum-bayar");
     const btnToggleBelumBayar = document.getElementById("btn-toggle-belum-bayar");
+    const btnSalinSemua = document.getElementById("btn-salin-semua");
 
     function setDefaultTanggal() {
       const sekarang = new Date();
@@ -201,19 +275,119 @@
       const bulan = String(sekarang.getMonth() + 1).padStart(2, "0");
       const hari = String(sekarang.getDate()).padStart(2, "0");
 
-      document.getElementById("bulan_periode").value = `${tahun}-${bulan}`;
-      document.getElementById("tanggal_bayar").value = `${tahun}-${bulan}-${hari}`;
-      filterBulan.value = `${tahun}-${bulan}`;
+      const bulanIni = `${tahun}-${bulan}`;
+      const tanggalIni = `${tahun}-${bulan}-${hari}`;
+
+      document.getElementById("bulan_periode").value = bulanIni;
+      document.getElementById("tanggal_bayar").value = tanggalIni;
+      document.getElementById("bulan_pengeluaran").value = bulanIni;
+      document.getElementById("tanggal_keluar").value = tanggalIni;
+      filterBulan.value = bulanIni;
     }
 
     function formatRupiah(angka) {
-      return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+      const nilai = Number(angka || 0);
+      const tanda = nilai < 0 ? "-" : "";
+      return `${tanda}Rp ${Math.abs(nilai).toLocaleString("id-ID")}`;
     }
 
     function formatLinkWA(nomor) {
       let clean = (nomor || "").replace(/\D/g, "");
       if (clean.startsWith("0")) clean = "62" + clean.slice(1);
       return clean ? `https://wa.me/${clean}` : null;
+    }
+
+    function formatPeriodeTeks(periode) {
+      if (!periode) return "periode berjalan";
+      const [tahun, bulan] = periode.split("-");
+      const namaBulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+      ];
+      const idx = Number(bulan) - 1;
+      if (tahun && idx >= 0 && idx < 12) {
+        return `${namaBulan[idx]} ${tahun}`;
+      }
+      return periode;
+    }
+
+    function buatPesanPengingat(anggota) {
+      const sapaan = anggota.nama_panggilan || anggota.nama_lengkap;
+      const periodeLabel = formatPeriodeTeks(filterBulan.value);
+      const jenisDipilih = filterJenis.value;
+      const jenisLabel =
+        jenisDipilih === "Kas"
+          ? "iuran kas"
+          : jenisDipilih === "Arisan"
+            ? "arisan bulanan"
+            : "iuran kas / arisan bulanan";
+
+      return `Halo kak ${sapaan}, pengingat ramah dari pengurus Komunitas Anak Rantau Bali untuk ${jenisLabel} periode ${periodeLabel} yang belum tercatat. Apabila sudah setor atau transfer, silakan kabari pengurus agar bisa segera direkap. Terima kasih.`;
+    }
+
+    async function salinKeClipboard(teks) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(teks);
+        return true;
+      }
+
+      const area = document.createElement("textarea");
+      area.value = teks;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      const berhasil = document.execCommand("copy");
+      document.body.removeChild(area);
+      return berhasil;
+    }
+
+    async function salinPesanWA(idAnggota, tombolEl) {
+      const anggota = anggotaBelumBayar.find((a) => a.id === idAnggota);
+      if (!anggota) return;
+
+      const pesan = buatPesanPengingat(anggota);
+      const sukses = await salinKeClipboard(pesan);
+      if (!sukses) {
+        alert("Gagal menyalin pesan ke clipboard.");
+        return;
+      }
+
+      if (tombolEl) {
+        const labelAsli = tombolEl.textContent;
+        tombolEl.textContent = "Tersalin";
+        tombolEl.classList.add("bg-emerald-100", "text-emerald-800");
+        setTimeout(() => {
+          tombolEl.textContent = labelAsli;
+          tombolEl.classList.remove("bg-emerald-100", "text-emerald-800");
+        }, 1600);
+      }
+    }
+
+    async function salinSemuaPesanWA() {
+      if (anggotaBelumBayar.length === 0) {
+        alert("Tidak ada anggota belum bayar pada filter saat ini.");
+        return;
+      }
+
+      const periodeLabel = formatPeriodeTeks(filterBulan.value);
+      const daftarTeks = anggotaBelumBayar
+        .map((a, idx) => `${idx + 1}. ${a.nama_lengkap} (${a.domisili_bali}) - ${a.no_wa || "-"}`)
+        .join("\n");
+
+      const rekapPesan = `Daftar Belum Bayar (${periodeLabel}):\n${daftarTeks}\n\n${buatPesanPengingat(anggotaBelumBayar[0])}`;
+      const sukses = await salinKeClipboard(rekapPesan);
+      if (!sukses) {
+        alert("Gagal menyalin daftar pesan.");
+        return;
+      }
+
+      const labelAsli = btnSalinSemua.textContent;
+      btnSalinSemua.textContent = "Semua Tersalin";
+      setTimeout(() => {
+        btnSalinSemua.textContent = labelAsli;
+      }, 1600);
     }
 
     function toggleDaftarBelumBayar() {
@@ -239,7 +413,7 @@
         document.getElementById("box-dashboard").classList.remove("hidden");
         setDefaultTanggal();
         await muatAnggota();
-        await muatTransaksi();
+        await Promise.all([muatTransaksi(), muatPengeluaran()]);
       }
     }
 
@@ -313,6 +487,21 @@
       terapkanFilter();
     }
 
+    async function muatPengeluaran() {
+      const { data, error } = await db
+        .from("pengeluaran_kas")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        alert("Gagal memuat pengeluaran kas: " + error.message);
+        return;
+      }
+
+      semuaPengeluaran = data || [];
+      terapkanFilter();
+    }
+
     function hitungBelumBayar(bulan, jenis, q) {
       const anggotaAktif = daftarAnggota.filter(
         (a) => (a.status_keaktifan || "Aktif") === "Aktif"
@@ -340,7 +529,6 @@
       const labelJenis = jenis ? `Jenis: ${jenis}` : "Semua Jenis (Kas & Arisan)";
       const labelBulan = bulan ? `Periode: ${bulan}` : "Semua Periode";
       document.getElementById("info-periode-belum-bayar").textContent = `${labelBulan} • ${labelJenis}`;
-      document.getElementById("jumlah-belum-bayar").textContent = anggotaBelumBayar.length;
       document.getElementById("badge-belum-bayar").textContent = anggotaBelumBayar.length;
 
       if (anggotaBelumBayar.length === 0) {
@@ -354,12 +542,16 @@
           const linkWA = formatLinkWA(a.no_wa);
 
           return `
-            <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 flex items-center justify-between gap-2">
+            <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="font-semibold text-sm text-slate-900 truncate">${a.nama_lengkap}${panggilan}</div>
                 <div class="text-xs text-slate-500 truncate">📍 ${a.domisili_bali}</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="salinPesanWA('${a.id}', this)"
+                  class="text-xs font-medium bg-white text-slate-700 border border-slate-300 px-2.5 py-1.5 rounded-lg hover:bg-slate-50">
+                  Salin Pesan
+                </button>
                 ${
                   linkWA
                     ? `<a href="${linkWA}" target="_blank"
@@ -396,30 +588,93 @@
         return cocokBulan && cocokJenis && cocokNama;
       });
 
+      pengeluaranTersaring = semuaPengeluaran.filter((p) => {
+        const judul = (p.judul_pengeluaran || "").toLowerCase();
+        const kategori = (p.kategori || "").toLowerCase();
+        const catatan = (p.catatan || "").toLowerCase();
+
+        const cocokBulan = !bulan || p.bulan_periode === bulan;
+        const cocokJenis = !jenis || jenis === "Kas";
+        const cocokTeks = !q || judul.includes(q) || kategori.includes(q) || catatan.includes(q);
+
+        return cocokBulan && cocokJenis && cocokTeks;
+      });
+
       hitungBelumBayar(bulan, jenis, q);
-      updateRingkasan(transaksiTersaring);
+      updateRingkasan(transaksiTersaring, pengeluaranTersaring);
+      renderPengeluaran(pengeluaranTersaring);
       renderTransaksi(transaksiTersaring);
     }
 
-    function updateRingkasan(daftar) {
-      const totalKas = daftar
+    function updateRingkasan(daftarTransaksi, daftarPengeluaran) {
+      const totalKasMasuk = daftarTransaksi
         .filter((item) => item.jenis === "Kas" && item.status_bayar !== "Belum Bayar")
         .reduce((acc, item) => acc + Number(item.nominal || 0), 0);
 
-      const totalArisan = daftar
+      const totalPengeluaranKas = daftarPengeluaran
+        .reduce((acc, item) => acc + Number(item.nominal || 0), 0);
+
+      const saldoKasBersih = totalKasMasuk - totalPengeluaranKas;
+
+      const totalArisan = daftarTransaksi
         .filter((item) => item.jenis === "Arisan" && item.status_bayar !== "Belum Bayar")
         .reduce((acc, item) => acc + Number(item.nominal || 0), 0);
 
-      document.getElementById("total-kas").textContent = formatRupiah(totalKas);
+      const saldoEl = document.getElementById("saldo-kas-bersih");
+      document.getElementById("total-kas").textContent = formatRupiah(totalKasMasuk);
+      document.getElementById("total-pengeluaran").textContent = formatRupiah(totalPengeluaranKas);
+      saldoEl.textContent = formatRupiah(saldoKasBersih);
+      saldoEl.className = `text-lg sm:text-xl font-bold mt-1 ${
+        saldoKasBersih < 0 ? "text-rose-700" : "text-emerald-800"
+      }`;
       document.getElementById("total-arisan").textContent = formatRupiah(totalArisan);
-      document.getElementById("jumlah-transaksi").textContent = daftar.length;
+      document.getElementById("jumlah-transaksi").textContent = daftarTransaksi.length;
+      document.getElementById("jumlah-pengeluaran").textContent = daftarPengeluaran.length;
+    }
+
+    function renderPengeluaran(daftar) {
+      const container = document.getElementById("list-pengeluaran");
+
+      if (daftar.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full text-center py-6 bg-white rounded-2xl border border-slate-200">Belum ada pengeluaran kas pada filter ini.</p>`;
+        return;
+      }
+
+      container.innerHTML = daftar
+        .map((p) => `
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-rose-100 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">${p.judul_pengeluaran}</h3>
+                  <p class="text-xs text-slate-500">Periode: ${p.bulan_periode} &bull; Tgl: ${p.tanggal_keluar}</p>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 shrink-0">${p.kategori}</span>
+              </div>
+
+              <div class="mt-2 flex items-center justify-between">
+                <span class="text-base font-bold text-rose-700">-${formatRupiah(p.nominal)}</span>
+                <span class="text-xs text-slate-400">Kas Keluar</span>
+              </div>
+
+              ${p.catatan ? `<p class="text-xs text-slate-400 italic mt-1.5">"${p.catatan}"</p>` : ""}
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex justify-end">
+              <button onclick="hapusPengeluaran('${p.id}')" class="text-xs text-red-500 hover:underline">
+                Hapus Pengeluaran
+              </button>
+            </div>
+          </div>
+        `)
+        .join("");
     }
 
     function renderTransaksi(daftar) {
       const container = document.getElementById("list-transaksi");
 
       if (daftar.length === 0) {
-        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full text-center py-8">Belum ada catatan setoran pada filter ini.</p>`;
+        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full text-center py-8 bg-white rounded-2xl border border-slate-200">Belum ada catatan setoran pada filter ini.</p>`;
         return;
       }
 
@@ -492,6 +747,36 @@
       muatTransaksi();
     });
 
+    formPengeluaran.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btnSimpanPengeluaran.disabled = true;
+      btnSimpanPengeluaran.textContent = "Menyimpan...";
+
+      const payload = {
+        judul_pengeluaran: document.getElementById("judul_pengeluaran").value.trim(),
+        kategori: document.getElementById("kategori_pengeluaran").value,
+        bulan_periode: document.getElementById("bulan_pengeluaran").value,
+        nominal: Number(document.getElementById("nominal_pengeluaran").value),
+        tanggal_keluar: document.getElementById("tanggal_keluar").value,
+        catatan: document.getElementById("catatan_pengeluaran").value.trim() || null,
+      };
+
+      const { error } = await db.from("pengeluaran_kas").insert([payload]);
+
+      btnSimpanPengeluaran.disabled = false;
+      btnSimpanPengeluaran.textContent = "Simpan Pengeluaran Kas";
+
+      if (error) {
+        alert("Gagal menyimpan pengeluaran: " + error.message);
+        return;
+      }
+
+      document.getElementById("judul_pengeluaran").value = "";
+      document.getElementById("nominal_pengeluaran").value = "";
+      document.getElementById("catatan_pengeluaran").value = "";
+      muatPengeluaran();
+    });
+
     async function hapusTransaksi(id) {
       if (!confirm("Hapus catatan setoran ini?")) return;
       const { error } = await db.from("transaksi_bulanan").delete().eq("id", id);
@@ -499,24 +784,49 @@
       else muatTransaksi();
     }
 
+    async function hapusPengeluaran(id) {
+      if (!confirm("Hapus catatan pengeluaran kas ini?")) return;
+      const { error } = await db.from("pengeluaran_kas").delete().eq("id", id);
+      if (error) alert("Gagal menghapus: " + error.message);
+      else muatPengeluaran();
+    }
+
     function exportRekapCSV() {
-      const sumber = transaksiTersaring.length > 0 || filterBulan.value || filterJenis.value || cariNama.value
+      const sumberSetoran = transaksiTersaring.length > 0 || filterBulan.value || filterJenis.value || cariNama.value
         ? transaksiTersaring
         : semuaTransaksi;
 
-      const header = ["Nama Anggota", "Jenis", "Periode Bulan", "Nominal (Rp)", "Status Bayar", "Tanggal Bayar", "Catatan"];
-      const rows = sumber.map((t) => [
+      const sumberKeluar = pengeluaranTersaring.length > 0 || filterBulan.value || filterJenis.value || cariNama.value
+        ? pengeluaranTersaring
+        : semuaPengeluaran;
+
+      const header = ["Tipe Arus", "Keterangan / Anggota", "Jenis / Kategori", "Periode Bulan", "Nominal (Rp)", "Status", "Tanggal", "Catatan"];
+      const rowsSetoran = sumberSetoran.map((t) => [
+        "Masuk",
         t.anggota_komunitas?.nama_lengkap || "",
         t.jenis,
         t.bulan_periode,
-        t.nominal,
+        Number(t.nominal || 0),
         t.status_bayar,
         t.tanggal_bayar,
         t.catatan || "",
       ]);
 
+      const rowsKeluar = sumberKeluar.map((p) => [
+        "Keluar",
+        p.judul_pengeluaran,
+        p.kategori,
+        p.bulan_periode,
+        -Math.abs(Number(p.nominal || 0)),
+        "Tercatat",
+        p.tanggal_keluar,
+        p.catatan || "",
+      ]);
+
       const csvContent = "data:text/csv;charset=utf-8,"
-        + [header, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        + [header, ...rowsSetoran, ...rowsKeluar]
+          .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+          .join("\n");
 
       const link = document.createElement("a");
       link.setAttribute("href", encodeURI(csvContent));
