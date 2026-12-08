@@ -10,7 +10,7 @@
 <body class="bg-slate-100 text-slate-800 min-h-screen antialiased">
 
   <div class="max-w-md mx-auto min-h-screen bg-white sm:my-6 sm:min-h-0 sm:rounded-2xl sm:shadow-md overflow-hidden flex flex-col">
-    
+
     <!-- Header -->
     <div class="bg-gradient-to-r from-blue-700 to-indigo-700 text-white px-6 py-7">
       <span class="inline-block bg-white/20 text-xs font-medium px-2.5 py-1 rounded-full mb-2">
@@ -18,7 +18,7 @@
       </span>
       <h1 class="text-xl font-bold leading-snug">Komunitas Anak Rantau Bali</h1>
       <p class="text-blue-100 text-sm mt-1">
-        Silakan isi data diri Anda untuk pendataan & koordinasi kegiatan komunitas di Bali.
+        Silakan isi data diri Anda untuk pendataan &amp; koordinasi kegiatan komunitas di Bali.
       </p>
     </div>
 
@@ -81,6 +81,7 @@
         </label>
         <input type="tel" id="no_wa" required placeholder="Contoh: 081234567890"
           class="w-full text-base border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <p id="pesan-wa" class="hidden text-xs mt-1.5 font-medium"></p>
       </div>
 
       <div>
@@ -110,7 +111,7 @@
     <!-- Tampilan Sukses setelah Submit -->
     <div id="layar-sukses" class="hidden p-8 text-center space-y-4 my-auto">
       <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">
-        ✓
+        &#10003;
       </div>
       <h2 class="text-xl font-bold text-slate-900">Terima Kasih!</h2>
       <p class="text-sm text-slate-600 leading-relaxed">
@@ -135,12 +136,82 @@
     const form = document.getElementById("form-pendaftaran");
     const layarSukses = document.getElementById("layar-sukses");
     const btnSubmit = document.getElementById("btn-submit");
+    const inputWA = document.getElementById("no_wa");
+    const pesanWA = document.getElementById("pesan-wa");
+
+    function normalisasiWA(nomor) {
+      let clean = (nomor || "").replace(/\D/g, "");
+      if (clean.startsWith("0")) clean = "62" + clean.slice(1);
+      return clean;
+    }
+
+    function tampilkanPesanWA(teks, tipe = "error") {
+      pesanWA.textContent = teks;
+      pesanWA.classList.remove("hidden", "text-red-600", "text-emerald-600", "text-slate-500");
+      if (tipe === "error") pesanWA.classList.add("text-red-600");
+      else if (tipe === "ok") pesanWA.classList.add("text-emerald-600");
+      else pesanWA.classList.add("text-slate-500");
+    }
+
+    async function cekDuplikatWA(nomorMentah) {
+      const bersih = normalisasiWA(nomorMentah);
+      if (bersih.length < 9) {
+        pesanWA.classList.add("hidden");
+        return false;
+      }
+
+      const { data, error } = await db.rpc("cek_wa_terdaftar", {
+        nomor_input: bersih,
+      });
+
+      if (error) {
+        console.error("Gagal mengecek nomor WA:", error);
+        return false;
+      }
+
+      if (data === true) {
+        tampilkanPesanWA(
+          "Nomor WhatsApp ini sudah terdaftar. Jika ingin mengubah data, hubungi pengurus.",
+          "error"
+        );
+        return true;
+      }
+
+      tampilkanPesanWA("Nomor WhatsApp tersedia.", "ok");
+      return false;
+    }
+
+    inputWA.addEventListener("blur", () => {
+      cekDuplikatWA(inputWA.value);
+    });
+
+    inputWA.addEventListener("input", () => {
+      pesanWA.classList.add("hidden");
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       btnSubmit.disabled = true;
-      btnSubmit.textContent = "Menyimpan data...";
+      btnSubmit.textContent = "Memeriksa nomor WA...";
 
+      const nomorBersih = normalisasiWA(inputWA.value);
+      if (nomorBersih.length < 9) {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Kirim Data Anggota";
+        tampilkanPesanWA("Masukkan nomor WhatsApp aktif yang valid.", "error");
+        inputWA.focus();
+        return;
+      }
+
+      const sudahAda = await cekDuplikatWA(nomorBersih);
+      if (sudahAda) {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Kirim Data Anggota";
+        inputWA.focus();
+        return;
+      }
+
+      btnSubmit.textContent = "Menyimpan data...";
       const wilayah = document.getElementById("wilayah_bali").value;
       const alamat = document.getElementById("alamat_detail").value.trim();
 
@@ -149,7 +220,7 @@
         nama_panggilan: document.getElementById("nama_panggilan").value.trim() || null,
         asal_daerah: document.getElementById("asal_daerah").value.trim(),
         domisili_bali: `${wilayah} - ${alamat}`,
-        no_wa: document.getElementById("no_wa").value.trim(),
+        no_wa: nomorBersih,
         pekerjaan: document.getElementById("pekerjaan").value.trim() || null,
         status_keaktifan: "Aktif",
         catatan: document.getElementById("catatan").value.trim() || null,
@@ -171,6 +242,7 @@
 
     function resetForm() {
       form.reset();
+      pesanWA.classList.add("hidden");
       layarSukses.classList.add("hidden");
       form.classList.remove("hidden");
     }
