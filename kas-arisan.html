@@ -135,51 +135,6 @@
       </form>
     </section>
 
-    <!-- Form Input Pemenang Arisan Bulanan -->
-    <section class="bg-white p-4 rounded-2xl shadow-sm border border-blue-200 space-y-3">
-      <h2 class="text-base font-bold text-slate-900">Catat Pemenang Arisan Bulanan</h2>
-      <form id="form-pemenang" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Pilih Pemenang Anggota *</label>
-          <select id="pemenang_anggota_id" required
-            class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white">
-            <option value="">-- Memuat daftar anggota... --</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Bulan Periode Arisan *</label>
-          <input type="month" id="bulan_pemenang" required
-            class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Nominal Diterima (Rp) *</label>
-          <input type="number" id="nominal_pemenang" min="0" step="500" required placeholder="Contoh: 500000"
-            class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Kocok / Serah Terima *</label>
-          <input type="date" id="tanggal_menang" required
-            class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Catatan (Opsional)</label>
-          <input type="text" id="catatan_pemenang" placeholder="Mis. Kocokan ke-3 / Diterima tunai"
-            class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
-        </div>
-
-        <div class="sm:col-span-2 pt-1">
-          <button type="submit" id="btn-simpan-pemenang"
-            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition">
-            Simpan Pemenang Arisan
-          </button>
-        </div>
-      </form>
-    </section>
-
     <!-- Form Input Pengeluaran Kas Komunitas -->
     <section class="bg-white p-4 rounded-2xl shadow-sm border border-rose-200 space-y-3">
       <h2 class="text-base font-bold text-slate-900">Catat Pengeluaran Kas Komunitas</h2>
@@ -251,14 +206,6 @@
         class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
     </section>
 
-    <!-- Daftar Pemenang Arisan Bulanan -->
-    <div class="space-y-2">
-      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500 px-1">
-        Pemenang Arisan Bulanan (<span id="jumlah-pemenang">0</span>)
-      </h2>
-      <div id="list-pemenang" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-    </div>
-
     <!-- Daftar Anggota Belum Bayar di Bulan Terpilih -->
     <section class="bg-white p-4 rounded-2xl shadow-sm border border-rose-200 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -309,18 +256,13 @@
     let daftarAnggota = [];
     let semuaTransaksi = [];
     let semuaPengeluaran = [];
-    let semuaPemenang = [];
     let transaksiTersaring = [];
     let pengeluaranTersaring = [];
-    let pemenangTersaring = [];
     let anggotaBelumBayar = [];
 
     const selectAnggota = document.getElementById("anggota_id");
-    const selectPemenangAnggota = document.getElementById("pemenang_anggota_id");
     const formTransaksi = document.getElementById("form-transaksi");
     const btnSimpan = document.getElementById("btn-simpan");
-    const formPemenang = document.getElementById("form-pemenang");
-    const btnSimpanPemenang = document.getElementById("btn-simpan-pemenang");
     const formPengeluaran = document.getElementById("form-pengeluaran");
     const btnSimpanPengeluaran = document.getElementById("btn-simpan-pengeluaran");
     const filterBulan = document.getElementById("filter-bulan");
@@ -341,8 +283,6 @@
 
       document.getElementById("bulan_periode").value = bulanIni;
       document.getElementById("tanggal_bayar").value = tanggalIni;
-      document.getElementById("bulan_pemenang").value = bulanIni;
-      document.getElementById("tanggal_menang").value = tanggalIni;
       document.getElementById("bulan_pengeluaran").value = bulanIni;
       document.getElementById("tanggal_keluar").value = tanggalIni;
       filterBulan.value = bulanIni;
@@ -418,12 +358,6 @@
         .filter((item) => item.jenis === "Arisan" && item.status_bayar !== "Belum Bayar")
         .reduce((acc, item) => acc + Number(item.nominal || 0), 0);
 
-      const barisPemenang = pemenangTersaring.length > 0
-        ? pemenangTersaring
-            .map((m) => `- ${m.anggota_komunitas?.nama_lengkap || "Anggota"} (${formatRupiah(m.nominal_diterima)})`)
-            .join("\n")
-        : "- Belum tercatat";
-
       const barisBelumBayar = anggotaBelumBayar.length > 0
         ? anggotaBelumBayar
             .map((a, idx) => `${idx + 1}. ${a.nama_lengkap} (${a.domisili_bali})`)
@@ -438,9 +372,6 @@
         `• Pengeluaran Kas: ${formatRupiah(totalPengeluaranKas)}`,
         `• Saldo Kas Bersih: ${formatRupiah(saldoKasBersih)}`,
         `• Total Arisan: ${formatRupiah(totalArisan)}`,
-        ``,
-        `Pemenang Arisan:`,
-        barisPemenang,
         ``,
         `Belum Bayar (${anggotaBelumBayar.length} Anggota):`,
         barisBelumBayar,
@@ -535,7 +466,7 @@
         document.getElementById("box-dashboard").classList.remove("hidden");
         setDefaultTanggal();
         await muatAnggota();
-        await Promise.all([muatTransaksi(), muatPengeluaran(), muatPemenang()]);
+        await Promise.all([muatTransaksi(), muatPengeluaran()]);
       }
     }
 
@@ -569,7 +500,7 @@
       }
 
       daftarAnggota = data || [];
-      const opsiHTML =
+      selectAnggota.innerHTML =
         `<option value="">-- Pilih Anggota --</option>` +
         daftarAnggota
           .map((a) => {
@@ -577,9 +508,6 @@
             return `<option value="${a.id}">${a.nama_lengkap}${labelPanggilan} - ${a.domisili_bali}</option>`;
           })
           .join("");
-
-      selectAnggota.innerHTML = opsiHTML;
-      selectPemenangAnggota.innerHTML = opsiHTML;
     }
 
     async function muatTransaksi() {
@@ -624,35 +552,6 @@
       }
 
       semuaPengeluaran = data || [];
-      terapkanFilter();
-    }
-
-    async function muatPemenang() {
-      const { data, error } = await db
-        .from("pemenang_arisan")
-        .select(`
-          id,
-          anggota_id,
-          bulan_periode,
-          nominal_diterima,
-          tanggal_menang,
-          catatan,
-          created_at,
-          anggota_komunitas (
-            nama_lengkap,
-            nama_panggilan,
-            domisili_bali
-          )
-        `)
-        .order("bulan_periode", { ascending: false })
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        alert("Gagal memuat pemenang arisan: " + error.message);
-        return;
-      }
-
-      semuaPemenang = data || [];
       terapkanFilter();
     }
 
@@ -755,22 +654,8 @@
         return cocokBulan && cocokJenis && cocokTeks;
       });
 
-      pemenangTersaring = semuaPemenang.filter((m) => {
-        const nama = (m.anggota_komunitas?.nama_lengkap || "").toLowerCase();
-        const panggilan = (m.anggota_komunitas?.nama_panggilan || "").toLowerCase();
-        const domisili = (m.anggota_komunitas?.domisili_bali || "").toLowerCase();
-        const catatan = (m.catatan || "").toLowerCase();
-
-        const cocokBulan = !bulan || m.bulan_periode === bulan;
-        const cocokJenis = !jenis || jenis === "Arisan";
-        const cocokTeks = !q || nama.includes(q) || panggilan.includes(q) || domisili.includes(q) || catatan.includes(q);
-
-        return cocokBulan && cocokJenis && cocokTeks;
-      });
-
       hitungBelumBayar(bulan, jenis, q);
       updateRingkasan(transaksiTersaring, pengeluaranTersaring);
-      renderPemenang(pemenangTersaring);
       renderPengeluaran(pengeluaranTersaring);
       renderTransaksi(transaksiTersaring);
     }
@@ -799,51 +684,6 @@
       document.getElementById("total-arisan").textContent = formatRupiah(totalArisan);
       document.getElementById("jumlah-transaksi").textContent = daftarTransaksi.length;
       document.getElementById("jumlah-pengeluaran").textContent = daftarPengeluaran.length;
-      document.getElementById("jumlah-pemenang").textContent = pemenangTersaring.length;
-    }
-
-    function renderPemenang(daftar) {
-      const container = document.getElementById("list-pemenang");
-
-      if (daftar.length === 0) {
-        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full text-center py-6 bg-white rounded-2xl border border-slate-200">Belum ada catatan pemenang arisan pada filter ini.</p>`;
-        return;
-      }
-
-      container.innerHTML = daftar
-        .map((m) => {
-          const namaAnggota = m.anggota_komunitas?.nama_lengkap || "Anggota Terhapus";
-          const panggilan = m.anggota_komunitas?.nama_panggilan ? ` (${m.anggota_komunitas.nama_panggilan})` : "";
-          const domisili = m.anggota_komunitas?.domisili_bali ? ` • ${m.anggota_komunitas.domisili_bali}` : "";
-
-          return `
-            <div class="bg-white p-4 rounded-2xl shadow-sm border border-blue-200 flex flex-col justify-between space-y-2.5">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 class="font-bold text-slate-900 text-base">${namaAnggota}${panggilan}</h3>
-                    <p class="text-xs text-slate-500">Periode: ${m.bulan_periode} &bull; Tgl: ${m.tanggal_menang}${domisili}</p>
-                  </div>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 shrink-0">Pemenang</span>
-                </div>
-
-                <div class="mt-2 flex items-center justify-between">
-                  <span class="text-base font-bold text-indigo-700">${formatRupiah(m.nominal_diterima)}</span>
-                  <span class="text-xs text-slate-400">Arisan Bulanan</span>
-                </div>
-
-                ${m.catatan ? `<p class="text-xs text-slate-400 italic mt-1.5">"${m.catatan}"</p>` : ""}
-              </div>
-
-              <div class="pt-2 border-t border-slate-100 flex justify-end">
-                <button onclick="hapusPemenang('${m.id}')" class="text-xs text-red-500 hover:underline">
-                  Hapus Pemenang
-                </button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
     }
 
     function renderPengeluaran(daftar) {
@@ -961,34 +801,6 @@
       muatTransaksi();
     });
 
-    formPemenang.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      btnSimpanPemenang.disabled = true;
-      btnSimpanPemenang.textContent = "Menyimpan...";
-
-      const payload = {
-        anggota_id: selectPemenangAnggota.value,
-        bulan_periode: document.getElementById("bulan_pemenang").value,
-        nominal_diterima: Number(document.getElementById("nominal_pemenang").value),
-        tanggal_menang: document.getElementById("tanggal_menang").value,
-        catatan: document.getElementById("catatan_pemenang").value.trim() || null,
-      };
-
-      const { error } = await db.from("pemenang_arisan").insert([payload]);
-
-      btnSimpanPemenang.disabled = false;
-      btnSimpanPemenang.textContent = "Simpan Pemenang Arisan";
-
-      if (error) {
-        alert("Gagal menyimpan pemenang arisan: " + error.message);
-        return;
-      }
-
-      document.getElementById("nominal_pemenang").value = "";
-      document.getElementById("catatan_pemenang").value = "";
-      muatPemenang();
-    });
-
     formPengeluaran.addEventListener("submit", async (e) => {
       e.preventDefault();
       btnSimpanPengeluaran.disabled = true;
@@ -1033,13 +845,6 @@
       else muatPengeluaran();
     }
 
-    async function hapusPemenang(id) {
-      if (!confirm("Hapus catatan pemenang arisan ini?")) return;
-      const { error } = await db.from("pemenang_arisan").delete().eq("id", id);
-      if (error) alert("Gagal menghapus: " + error.message);
-      else muatPemenang();
-    }
-
     function exportRekapCSV() {
       const sumberSetoran = transaksiTersaring.length > 0 || filterBulan.value || filterJenis.value || cariNama.value
         ? transaksiTersaring
@@ -1048,10 +853,6 @@
       const sumberKeluar = pengeluaranTersaring.length > 0 || filterBulan.value || filterJenis.value || cariNama.value
         ? pengeluaranTersaring
         : semuaPengeluaran;
-
-      const sumberPemenang = pemenangTersaring.length > 0 || filterBulan.value || filterJenis.value || cariNama.value
-        ? pemenangTersaring
-        : semuaPemenang;
 
       const header = ["Tipe Arus", "Keterangan / Anggota", "Jenis / Kategori", "Periode Bulan", "Nominal (Rp)", "Status", "Tanggal", "Catatan"];
       const rowsSetoran = sumberSetoran.map((t) => [
@@ -1076,19 +877,8 @@
         p.catatan || "",
       ]);
 
-      const rowsPemenang = sumberPemenang.map((m) => [
-        "Pemenang Arisan",
-        m.anggota_komunitas?.nama_lengkap || "",
-        "Arisan",
-        m.bulan_periode,
-        Number(m.nominal_diterima || 0),
-        "Diterima",
-        m.tanggal_menang,
-        m.catatan || "",
-      ]);
-
       const csvContent = "data:text/csv;charset=utf-8,"
-        + [header, ...rowsSetoran, ...rowsKeluar, ...rowsPemenang]
+        + [header, ...rowsSetoran, ...rowsKeluar]
           .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
           .join("\n");
 
