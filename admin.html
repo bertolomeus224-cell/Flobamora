@@ -45,6 +45,17 @@
       </div>
     </header>
 
+    <!-- Ringkasan Jumlah Anggota per Wilayah Bali -->
+    <section class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          Ringkasan per Wilayah Bali
+        </h2>
+        <span class="text-[11px] text-slate-400">Tap wilayah untuk memfilter</span>
+      </div>
+      <div id="ringkasan-wilayah" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
+    </section>
+
     <!-- Pencarian + Filter Wilayah & Status -->
     <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
       <input type="text" id="cari-anggota" placeholder="Cari nama, asal daerah, atau domisili..."
@@ -167,6 +178,19 @@
     let semuaAnggota = [];
     let dataTersaring = [];
 
+    const DAFTAR_WILAYAH_BALI = [
+      "Denpasar",
+      "Badung",
+      "Gianyar",
+      "Tabanan",
+      "Buleleng",
+      "Klungkung",
+      "Karangasem",
+      "Bangli",
+      "Jembrana",
+    ];
+
+    const ringkasanEl = document.getElementById("ringkasan-wilayah");
     const searchInput = document.getElementById("cari-anggota");
     const filterWilayah = document.getElementById("filter-wilayah");
     const filterStatus = document.getElementById("filter-status");
@@ -212,7 +236,45 @@
         return;
       }
       semuaAnggota = data || [];
+      renderRingkasanWilayah();
       terapkanFilter();
+    }
+
+    function pilihWilayahDariRingkasan(wilayah) {
+      filterWilayah.value = filterWilayah.value === wilayah ? "" : wilayah;
+      terapkanFilter();
+    }
+
+    function renderRingkasanWilayah() {
+      const wilayahAktif = filterWilayah.value;
+      const statusAktif = filterStatus.value;
+
+      const basisData = statusAktif
+        ? semuaAnggota.filter((item) => (item.status_keaktifan || "Aktif") === statusAktif)
+        : semuaAnggota;
+
+      ringkasanEl.innerHTML = DAFTAR_WILAYAH_BALI.map((wilayah) => {
+        const jumlah = basisData.filter((item) =>
+          (item.domisili_bali || "").toLowerCase().includes(wilayah.toLowerCase())
+        ).length;
+        const sedangDipilih = wilayahAktif === wilayah;
+
+        return `
+          <button type="button" onclick="pilihWilayahDariRingkasan('${wilayah}')"
+            class="text-left p-2.5 rounded-xl border transition ${
+              sedangDipilih
+                ? "bg-blue-600 border-blue-600 text-white shadow-sm"
+                : "bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-800"
+            }">
+            <div class="text-xs font-medium truncate ${sedangDipilih ? "text-blue-100" : "text-slate-500"}">
+              ${wilayah}
+            </div>
+            <div class="text-lg font-bold leading-tight mt-0.5">
+              ${jumlah}
+            </div>
+          </button>
+        `;
+      }).join("");
     }
 
     function terapkanFilter() {
@@ -239,6 +301,7 @@
         return cocokTeks && cocokWilayah && cocokStatus;
       });
 
+      renderRingkasanWilayah();
       renderKartu(dataTersaring);
     }
 
