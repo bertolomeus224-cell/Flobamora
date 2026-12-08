@@ -1,0 +1,2 @@
+const SUPABASE_URL = "https://PROJECT-ID-ANDA.supabase.co";
+const SUPABASE_ANON_KEY = "ANON-PUBLIC-KEY-ANDA";
