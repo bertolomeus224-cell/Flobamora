@@ -3,204 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Natatoto Bali - Portal Keluarga &amp; Komunitas Rantau</title>
+  <title>Natatoto Bali — Ruang Cerita &amp; Dokumentasi Keluarga</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .motif-nagekeo {
+      background-color: #3d0c14;
+      background-image:
+        linear-gradient(135deg, rgba(217, 167, 60, 0.14) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(217, 167, 60, 0.14) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(217, 167, 60, 0.14) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(217, 167, 60, 0.14) 25%, #3d0c14 25%);
+      background-position: 16px 0, 16px 0, 0 0, 0 0;
+      background-size: 32px 32px;
+      background-repeat: repeat;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-[#faf6f0] text-stone-800 min-h-screen flex flex-col">
 
-  <!-- Navbar Atas (Gaya Portal Komunitas) -->
-  <nav class="bg-[#4a0e17] text-white sticky top-0 z-40 shadow-md border-b border-amber-500/30">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <!-- Logo & Nama -->
-      <a href="#" class="flex items-center gap-2.5 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-amber-400 text-[#4a0e17] flex items-center justify-center font-extrabold text-base shadow-sm">
-          NB
-        </div>
-        <span class="font-bold text-lg tracking-tight text-amber-50">Natatoto<span class="text-amber-400">Bali</span></span>
-      </a>
-
-      <!-- Menu Tengah (Desktop) -->
-      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-amber-100/90">
-        <a href="#layanan" class="text-amber-300 font-semibold">Layanan</a>
-        <a href="#kabar" class="hover:text-amber-300 transition">Kabar &amp; Kegiatan</a>
-        <a href="#tentang" class="hover:text-amber-300 transition">Tentang Kami</a>
-        <a href="kas-arisan.html" class="hover:text-amber-300 transition">Kas &amp; Arisan</a>
-      </div>
-
-      <!-- Tombol Masuk & Daftar -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <a href="admin.html" class="text-sm font-medium text-amber-100 hover:text-white px-3 py-2 transition">
-          Masuk
+  <!-- Top Bar Sederhana -->
+  <header class="motif-nagekeo text-amber-50 border-b-4 border-amber-400">
+    <div class="max-w-5xl mx-auto px-4 py-8 sm:py-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-amber-300/20">
+        <a href="#" class="inline-flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-amber-400 text-[#3d0c14] font-black text-sm flex items-center justify-center">
+            NB
+          </span>
+          <span class="font-bold tracking-wide text-amber-100">NATATOTO BALI</span>
         </a>
-        <a href="daftar.html" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm px-4 py-2 rounded-lg shadow-sm transition">
-          Daftar
-        </a>
-      </div>
-    </div>
-  </nav>
 
-  <!-- Section Layanan Utama (Grid 4 Kolom Seperti Referensi) -->
-  <section id="layanan" class="max-w-6xl mx-auto px-4 pt-12 pb-10 w-full">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-        Layanan Keluarga Natatoto Bali
-      </h1>
-      <p class="text-sm sm:text-base text-slate-500 mt-2.5">
-        Pusat informasi, silaturahmi, dan layanan kebersamaan untuk keluarga besar Natatoto dan perantau di Bali.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <!-- Kartu 1: Pendataan Anggota -->
-      <a href="daftar.html" class="group bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-400 transition flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-red-50 text-[#4a0e17] flex items-center justify-center mb-5 group-hover:bg-[#4a0e17] group-hover:text-amber-300 transition">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </div>
-          <div class="flex items-center gap-2 mb-2">
-            <h2 class="font-bold text-lg text-slate-900">Pendataan Anggota</h2>
-            <span class="text-[11px] font-bold uppercase bg-amber-400 text-slate-950 px-2 py-0.5 rounded-md">Aktif</span>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Formulir pendataan anggota lama maupun warga baru dari Natatoto dan luar Natatoto yang merantau di Bali.
-          </p>
-        </div>
-      </a>
-
-      <!-- Kartu 2: Kabar & Galeri Kegiatan -->
-      <a href="#kabar" class="group bg-amber-50/40 p-6 rounded-2xl border border-amber-200/80 shadow-sm hover:shadow-md hover:border-amber-400 transition flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-[#4a0e17] text-amber-300 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <div class="flex items-center gap-2 mb-2">
-            <h2 class="font-bold text-lg text-slate-900">Galeri Kegiatan</h2>
-            <span class="text-[11px] font-bold uppercase bg-amber-400 text-slate-950 px-2 py-0.5 rounded-md">Baru</span>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Dokumentasi foto kumpul rutin, acara budaya, silaturahmi, dan agenda kebersamaan di Bali.
-          </p>
-        </div>
-      </a>
-
-      <!-- Kartu 3: Kas & Arisan -->
-      <a href="kas-arisan.html" class="group bg-amber-50/40 p-6 rounded-2xl border border-amber-200/80 shadow-sm hover:shadow-md hover:border-amber-400 transition flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-5 group-hover:bg-amber-400 group-hover:text-slate-950 transition">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <div class="flex items-center gap-2 mb-2">
-            <h2 class="font-bold text-lg text-slate-900">Kas &amp; Arisan</h2>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Pencatatan iuran kas, arisan bulanan, pengeluaran sosial, serta rekap transparan pengurus.
-          </p>
-        </div>
-      </a>
-
-      <!-- Kartu 4: Info Loker & Usaha Rantau -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <div class="flex items-center gap-2 mb-2">
-            <h2 class="font-bold text-lg text-slate-900">Info Loker &amp; Usaha</h2>
-            <span class="text-[11px] font-bold uppercase bg-amber-300 text-slate-900 px-2 py-0.5 rounded-md">Segera</span>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Berbagi informasi lowongan kerja di Bali serta promosi usaha milik anggota keluarga Natatoto Bali.
-          </p>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <a href="daftar.html" class="px-3.5 py-2 rounded-full bg-amber-400 text-stone-950 hover:bg-amber-300 transition">
+            Daftar Anggota
+          </a>
+          <a href="kas-arisan.html" class="px-3.5 py-2 rounded-full bg-white/10 text-amber-100 hover:bg-white/20 border border-amber-200/25 transition">
+            Kas &amp; Arisan
+          </a>
+          <a href="admin.html" class="px-3.5 py-2 rounded-full bg-white/10 text-amber-100 hover:bg-white/20 border border-amber-200/25 transition">
+            Admin
+          </a>
         </div>
       </div>
 
-      <!-- Kartu 5: Direktori Wilayah Bali -->
-      <a href="admin.html" class="group bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-400 transition flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mb-5 group-hover:bg-[#4a0e17] group-hover:text-amber-300 transition">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </div>
-          <div class="flex items-center gap-2 mb-2">
-            <h2 class="font-bold text-lg text-slate-900">Sebaran Domisili</h2>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Pemetaan anggota per kabupaten/kota di Bali (Denpasar, Badung, Gianyar, Tabanan, dan lainnya).
+      <!-- Hero Editorial -->
+      <div class="pt-7 grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+        <div class="md:col-span-2 space-y-2.5">
+          <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-semibold">
+            Kabar Perantauan &bull; Jejak Kebersamaan
+          </p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight text-white">
+            Catatan Kegiatan &amp; Galeri Foto Keluarga Natatoto Bali
+          </h1>
+          <p class="text-sm text-amber-100/85 max-w-xl leading-relaxed">
+            Ruang berbagi cerita kumpul keluarga, arisan, kegiatan sosial, dan dokumentasi foto basudara di tanah rantau Bali.
           </p>
         </div>
-      </a>
 
-      <!-- Kartu 6: Solidaritas & Sosial -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          </div>
-          <div class="flex items-center gap-2 mb-2">
-            <h2 class="font-bold text-lg text-slate-900">Solidaritas &amp; Duka</h2>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Koordinasi cepat aksi sosial, kunjungan sakit, dan bantuan suka maupun duka bagi basudara di Bali.
-          </p>
+        <div class="md:text-right">
+          <button type="button" onclick="togglePanelUpload()"
+            class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs px-4 py-3 rounded-2xl shadow transition">
+            <span>+ Unggah Info &amp; Foto</span>
+          </button>
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- Section Kabar & Upload Foto Kegiatan -->
-  <section id="kabar" class="max-w-6xl mx-auto px-4 py-10 w-full border-t border-slate-200 space-y-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h2 class="text-2xl font-extrabold text-slate-900">Kabar &amp; Dokumentasi Kegiatan</h2>
-        <p class="text-sm text-slate-500 mt-1">Klik foto kegiatan untuk memperbesar gambar. Pengumuman dan berita terbaru Natatoto Bali.</p>
-      </div>
-      <button type="button" onclick="togglePanelUpload()"
-        class="bg-[#4a0e17] hover:bg-red-950 text-amber-300 font-semibold text-xs px-4 py-2.5 rounded-xl transition">
-        + Upload Info / Foto Kegiatan
-      </button>
-    </div>
+  <main class="max-w-5xl mx-auto px-4 py-8 w-full space-y-7 flex-1">
 
-    <!-- Panel Upload Pengurus (Tersembunyi Default) -->
-    <div id="panel-upload" class="hidden bg-white p-5 rounded-2xl border border-amber-300 shadow-sm space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="font-bold text-base text-slate-900">Upload Informasi &amp; Foto Kegiatan</h3>
-        <button type="button" onclick="togglePanelUpload()" class="text-xs text-slate-500 hover:text-slate-800">Tutup</button>
+    <!-- Panel Pengurus: Login & Unggah Informasi / Foto -->
+    <section id="panel-upload" class="hidden bg-white rounded-3xl border border-amber-900/15 shadow-sm p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div>
+          <h2 class="text-base font-bold text-stone-900">Unggah Informasi &amp; Foto Kegiatan</h2>
+          <p class="text-xs text-stone-500">Khusus pengurus Natatoto Bali untuk memposting kabar dan foto.</p>
+        </div>
+        <button type="button" onclick="togglePanelUpload()" class="text-xs font-medium text-stone-500 hover:text-stone-800">
+          Tutup
+        </button>
       </div>
 
-      <!-- Login Singkat Jika Belum Masuk -->
-      <form id="form-login-portal" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <input type="email" id="portal-email" required placeholder="Email Pengurus"
-          class="text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
-        <input type="password" id="portal-password" required placeholder="Password"
-          class="text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
-        <button type="submit" class="bg-slate-900 text-white text-sm font-semibold rounded-xl px-4 py-2.5">
-          Masuk untuk Upload
+      <form id="form-login-pengurus" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input type="email" id="login-email-kabar" required placeholder="Email Pengurus"
+          class="text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5" />
+        <input type="password" id="login-pass-kabar" required placeholder="Password"
+          class="text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5" />
+        <button type="submit" class="bg-[#3d0c14] hover:bg-red-950 text-amber-200 text-sm font-semibold rounded-xl px-4 py-2.5">
+          Masuk Pengurus
         </button>
       </form>
 
-      <!-- Form Upload Aktif Setelah Login -->
-      <form id="form-kegiatan-portal" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <form id="form-posting-kabar" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div class="sm:col-span-2">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Kegiatan / Informasi *</label>
-          <input type="text" id="judul_kegiatan" required placeholder="Contoh: Kumpul Bulanan Natatoto Bali"
-            class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Judul Informasi / Kegiatan *</label>
+          <input type="text" id="judul_kabar" required placeholder="Contoh: Kumpul & Arisan Bulanan Denpasar"
+            class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5" />
         </div>
+
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori *</label>
-          <select id="kategori_kegiatan" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white">
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Kategori *</label>
+          <select id="kategori_kabar" class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5">
             <option value="Kumpul Rutin">Kumpul Rutin</option>
             <option value="Arisan">Arisan</option>
             <option value="Budaya & Silaturahmi">Budaya &amp; Silaturahmi</option>
@@ -208,94 +111,125 @@
             <option value="Pengumuman">Pengumuman</option>
           </select>
         </div>
+
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal *</label>
-          <input type="date" id="tanggal_kegiatan" required class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Tanggal Kegiatan *</label>
+          <input type="date" id="tanggal_kabar" required
+            class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5" />
         </div>
+
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Lokasi (Opsional)</label>
-          <input type="text" id="lokasi_kegiatan" placeholder="Contoh: Denpasar / Badung"
-            class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Lokasi (Opsional)</label>
+          <input type="text" id="lokasi_kabar" placeholder="Contoh: Renon, Denpasar"
+            class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5" />
         </div>
+
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Foto Kegiatan</label>
-          <input type="file" id="file_foto_kegiatan" accept="image/*"
-            class="w-full text-xs border border-slate-300 rounded-xl px-3 py-2 bg-slate-50" />
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Foto Kegiatan (Opsional)</label>
+          <input type="file" id="foto_kabar" accept="image/*"
+            class="w-full text-xs bg-stone-50 border border-stone-300 rounded-xl px-3 py-2" />
         </div>
+
         <div class="sm:col-span-2">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Cerita Kegiatan *</label>
-          <textarea id="deskripsi_kegiatan" rows="3" required placeholder="Tulis ringkasan informasi atau cerita foto kegiatan..."
-            class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5"></textarea>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Isi Informasi / Cerita *</label>
+          <textarea id="deskripsi_kabar" rows="3" required placeholder="Tuliskan detail acara, pengumuman, atau cerita dokumentasi..."
+            class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5"></textarea>
         </div>
-        <div class="sm:col-span-2 flex gap-2">
-          <button type="submit" id="btn-submit-kegiatan"
-            class="flex-1 bg-[#4a0e17] hover:bg-red-950 text-amber-300 font-semibold py-2.5 rounded-xl text-sm transition">
-            Publikasikan Sekarang
+
+        <div class="sm:col-span-2 flex items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="keluarPengurus()" class="text-xs font-semibold text-stone-500 hover:text-stone-800 px-3 py-2">
+            Keluar Sesi
           </button>
-          <button type="button" onclick="logoutPortal()"
-            class="bg-slate-200 text-slate-700 text-xs font-semibold px-4 rounded-xl">
-            Keluar
+          <button type="submit" id="btn-simpan-kabar"
+            class="bg-[#3d0c14] hover:bg-red-950 text-amber-200 font-semibold text-sm px-6 py-2.5 rounded-xl transition">
+            Simpan &amp; Tayangkan
           </button>
         </div>
       </form>
-    </div>
+    </section>
 
-    <!-- Grid Daftar Kabar & Galeri Foto -->
-    <div id="grid-kabar" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
-  </section>
+    <!-- Bilah Filter Kategori & Pencarian -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div id="chip-kategori" class="flex flex-wrap gap-1.5">
+        <button type="button" data-kategori="" onclick="pilihKategori('')"
+          class="kategori-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#3d0c14] text-amber-200">
+          Semua
+        </button>
+        <button type="button" data-kategori="Kumpul Rutin" onclick="pilihKategori('Kumpul Rutin')"
+          class="kategori-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-amber-400">
+          Kumpul Rutin
+        </button>
+        <button type="button" data-kategori="Arisan" onclick="pilihKategori('Arisan')"
+          class="kategori-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-amber-400">
+          Arisan
+        </button>
+        <button type="button" data-kategori="Budaya & Silaturahmi" onclick="pilihKategori('Budaya & Silaturahmi')"
+          class="kategori-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-amber-400">
+          Budaya &amp; Silaturahmi
+        </button>
+        <button type="button" data-kategori="Sosial & Duka" onclick="pilihKategori('Sosial & Duka')"
+          class="kategori-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-amber-400">
+          Sosial &amp; Duka
+        </button>
+        <button type="button" data-kategori="Pengumuman" onclick="pilihKategori('Pengumuman')"
+          class="kategori-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-amber-400">
+          Pengumuman
+        </button>
+      </div>
 
-  <!-- Modal Lightbox Preview Foto Kegiatan -->
-  <div id="modal-lightbox"
-    onclick="tutupLightbox(event)"
-    class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-slate-900 border-b border-slate-800">
+      <input type="text" id="cari-kabar" placeholder="Cari info atau kegiatan..."
+        class="w-full sm:w-64 text-sm bg-white border border-stone-300 rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+    </section>
+
+    <!-- Daftar Informasi & Galeri Foto -->
+    <section id="daftar-kabar" class="grid grid-cols-1 md:grid-cols-2 gap-5"></section>
+  </main>
+
+  <!-- Lightbox Pratinjau Foto -->
+  <div id="lightbox-modal" onclick="tutupLightbox(event)"
+    class="hidden fixed inset-0 z-50 bg-stone-950/90 flex items-center justify-center p-4">
+    <div class="max-w-3xl w-full bg-stone-900 text-white rounded-2xl overflow-hidden border border-stone-700 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-stone-800">
         <div class="min-w-0">
-          <h3 id="lightbox-judul" class="text-sm sm:text-base font-bold text-white truncate"></h3>
-          <p id="lightbox-meta" class="text-xs text-slate-400 truncate"></p>
+          <h3 id="lb-judul" class="text-sm font-bold truncate"></h3>
+          <p id="lb-info" class="text-xs text-stone-400 truncate"></p>
         </div>
-        <button type="button" onclick="tutupLightbox()" aria-label="Tutup pratinjau foto"
-          class="text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 w-9 h-9 rounded-xl flex items-center justify-center text-xl leading-none shrink-0">
+        <button type="button" onclick="tutupLightbox()" aria-label="Tutup foto"
+          class="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center text-lg leading-none">
           &times;
         </button>
       </div>
-      <div class="bg-black flex items-center justify-center max-h-[78vh]">
-        <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full object-contain" />
+      <div class="bg-black flex items-center justify-center max-h-[75vh]">
+        <img id="lb-gambar" src="" alt="" class="max-h-[75vh] w-auto max-w-full object-contain" />
       </div>
     </div>
   </div>
 
   <!-- Footer -->
-  <footer id="tentang" class="mt-auto bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
-    <p class="font-semibold text-slate-700">Keluarga Besar Natatoto Bali</p>
-    <p class="mt-1">Wadah silaturahmi, informasi, dan solidaritas warga perantauan di Bali.</p>
+  <footer class="bg-white border-t border-stone-200 py-6 px-4 text-xs text-stone-500">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span><strong>Natatoto Bali</strong> &mdash; Informasi &amp; Dokumentasi Keluarga</span>
+      <a href="https://wa.me/6285119310674?text=Halo%20Pengurus%20Natatoto%20Bali" target="_blank" rel="noopener noreferrer"
+        class="font-semibold text-[#3d0c14] hover:underline">
+        Kontak Pengurus (WA)
+      </a>
+    </div>
   </footer>
-
-  <!-- Tombol WhatsApp Melayang (Pojok Kanan Bawah Seperti Referensi) -->
-  <a href="https://wa.me/6285119310674?text=Halo%20Pengurus%20Natatoto%20Bali%2C%20saya%20ingin%20bertanya%20seputar%20informasi%20komunitas."
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Hubungi Pengurus via WhatsApp"
-    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-lg flex items-center justify-center transition transform hover:scale-105">
-    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-    </svg>
-  </a>
 
   <script src="config.js"></script>
   <script>
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    let daftarKabar = [];
-    let pengurusAktif = false;
+
+    let dataKabar = [];
+    let kategoriDipilih = "";
+    let statusLogin = false;
 
     const panelUpload = document.getElementById("panel-upload");
-    const formLoginPortal = document.getElementById("form-login-portal");
-    const formKegiatanPortal = document.getElementById("form-kegiatan-portal");
-    const gridKabar = document.getElementById("grid-kabar");
-    const modalLightbox = document.getElementById("modal-lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxJudul = document.getElementById("lightbox-judul");
-    const lightboxMeta = document.getElementById("lightbox-meta");
+    const formLogin = document.getElementById("form-login-pengurus");
+    const formPosting = document.getElementById("form-posting-kabar");
+    const daftarKabarEl = document.getElementById("daftar-kabar");
+    const cariKabarEl = document.getElementById("cari-kabar");
+    const lightboxModal = document.getElementById("lightbox-modal");
 
     function escapeHTML(teks) {
       return String(teks || "")
@@ -306,67 +240,74 @@
         .replace(/'/g, "&#39;");
     }
 
-    function bukaLightbox(idKabar) {
-      const item = daftarKabar.find((k) => String(k.id) === String(idKabar));
-      if (!item || !item.foto_url) return;
-
-      lightboxImg.src = item.foto_url;
-      lightboxImg.alt = item.judul || "Foto kegiatan Natatoto Bali";
-      lightboxJudul.textContent = item.judul || "Dokumentasi Kegiatan";
-
-      const bagianMeta = [item.kategori, item.tanggal_kegiatan, item.lokasi].filter(Boolean);
-      lightboxMeta.textContent = bagianMeta.join(" • ");
-
-      modalLightbox.classList.remove("hidden");
-      document.body.classList.add("overflow-hidden");
-    }
-
-    function tutupLightbox(event) {
-      if (event && event.target !== modalLightbox) return;
-      modalLightbox.classList.add("hidden");
-      document.body.classList.remove("overflow-hidden");
-      lightboxImg.src = "";
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modalLightbox.classList.contains("hidden")) {
-        tutupLightbox();
-      }
-    });
-
     function togglePanelUpload() {
       panelUpload.classList.toggle("hidden");
     }
 
-    async function cekSesiPortal() {
+    function pilihKategori(kat) {
+      kategoriDipilih = kat;
+      document.querySelectorAll(".kategori-btn").forEach((btn) => {
+        const aktif = btn.getAttribute("data-kategori") === kat;
+        btn.className = aktif
+          ? "kategori-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#3d0c14] text-amber-200"
+          : "kategori-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-amber-400";
+      });
+      renderKabar();
+    }
+
+    function bukaLightbox(id) {
+      const item = dataKabar.find((k) => String(k.id) === String(id));
+      if (!item || !item.foto_url) return;
+      document.getElementById("lb-gambar").src = item.foto_url;
+      document.getElementById("lb-gambar").alt = item.judul || "Foto kegiatan";
+      document.getElementById("lb-judul").textContent = item.judul || "Dokumentasi Kegiatan";
+      document.getElementById("lb-info").textContent = [item.kategori, item.tanggal_kegiatan, item.lokasi].filter(Boolean).join(" • ");
+      lightboxModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function tutupLightbox(e) {
+      if (e && e.target !== lightboxModal) return;
+      lightboxModal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+      document.getElementById("lb-gambar").src = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !lightboxModal.classList.contains("hidden")) {
+        tutupLightbox();
+      }
+    });
+
+    async function cekSesi() {
       const { data: { session } } = await db.auth.getSession();
-      pengurusAktif = Boolean(session);
-      if (pengurusAktif) {
-        formLoginPortal.classList.add("hidden");
-        formKegiatanPortal.classList.remove("hidden");
-        document.getElementById("tanggal_kegiatan").value = new Date().toISOString().slice(0, 10);
+      statusLogin = Boolean(session);
+      if (statusLogin) {
+        formLogin.classList.add("hidden");
+        formPosting.classList.remove("hidden");
+        document.getElementById("tanggal_kabar").value = new Date().toISOString().slice(0, 10);
       } else {
-        formLoginPortal.classList.remove("hidden");
-        formKegiatanPortal.classList.add("hidden");
+        formLogin.classList.remove("hidden");
+        formPosting.classList.add("hidden");
       }
       renderKabar();
     }
 
-    formLoginPortal.addEventListener("submit", async (e) => {
+    formLogin.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("portal-email").value.trim();
-      const password = document.getElementById("portal-password").value;
+      const email = document.getElementById("login-email-kabar").value.trim();
+      const password = document.getElementById("login-pass-kabar").value;
       const { error } = await db.auth.signInWithPassword({ email, password });
       if (error) {
         alert("Login gagal: " + error.message);
         return;
       }
-      cekSesiPortal();
+      cekSesi();
     });
 
-    async function logoutPortal() {
+    async function keluarPengurus() {
       await db.auth.signOut();
-      cekSesiPortal();
+      cekSesi();
     }
 
     async function muatKabar() {
@@ -377,50 +318,62 @@
         .order("created_at", { ascending: false });
 
       if (error) {
-        gridKabar.innerHTML = `<p class="text-sm text-slate-500 col-span-full bg-white p-6 rounded-2xl border border-slate-200 text-center">Belum ada kabar atau tabel kegiatan belum disiapkan.</p>`;
+        daftarKabarEl.innerHTML = `<p class="text-sm text-stone-500 col-span-full bg-white p-6 rounded-2xl border border-stone-200 text-center">Belum ada kabar atau tabel kegiatan belum siap.</p>`;
         return;
       }
-
-      daftarKabar = data || [];
+      dataKabar = data || [];
       renderKabar();
     }
 
     function renderKabar() {
-      if (daftarKabar.length === 0) {
-        gridKabar.innerHTML = `<p class="text-sm text-slate-500 col-span-full bg-white p-6 rounded-2xl border border-slate-200 text-center">Belum ada informasi atau foto kegiatan yang dipublikasikan.</p>`;
+      const q = cariKabarEl.value.toLowerCase().trim();
+      const hasil = dataKabar.filter((item) => {
+        const cocokKat = !kategoriDipilih || item.kategori === kategoriDipilih;
+        const cocokCari =
+          !q ||
+          (item.judul || "").toLowerCase().includes(q) ||
+          (item.lokasi || "").toLowerCase().includes(q) ||
+          (item.deskripsi || "").toLowerCase().includes(q);
+        return cocokKat && cocokCari;
+      });
+
+      if (hasil.length === 0) {
+        daftarKabarEl.innerHTML = `<p class="text-sm text-stone-500 col-span-full bg-white p-8 rounded-2xl border border-stone-200 text-center">Belum ada informasi atau dokumentasi foto untuk filter ini.</p>`;
         return;
       }
 
-      gridKabar.innerHTML = daftarKabar.map((item) => {
-        const fotoHTML = item.foto_url
-          ? `<button type="button" onclick="bukaLightbox('${escapeHTML(item.id)}')" class="block w-full text-left group relative overflow-hidden bg-slate-100">
-               <img src="${escapeHTML(item.foto_url)}" alt="${escapeHTML(item.judul)}" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
-               <span class="absolute bottom-2 right-2 text-[11px] font-medium bg-black/65 text-white px-2 py-0.5 rounded-md">
-                 Perbesar
+      daftarKabarEl.innerHTML = hasil.map((item) => {
+        const fotoBlock = item.foto_url
+          ? `<button type="button" onclick="bukaLightbox('${escapeHTML(item.id)}')" class="block w-full text-left group relative overflow-hidden bg-stone-100">
+               <img src="${escapeHTML(item.foto_url)}" alt="${escapeHTML(item.judul)}" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
+               <span class="absolute bottom-2.5 right-2.5 text-[11px] font-medium bg-black/70 text-amber-100 px-2.5 py-1 rounded-full">
+                 Lihat Foto
                </span>
              </button>`
           : "";
 
         return `
-          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <article class="bg-white rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden flex flex-col justify-between">
             <div>
-              ${fotoHTML}
+              ${fotoBlock}
               <div class="p-5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold uppercase bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-md">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-[#3d0c14] bg-amber-100 px-2.5 py-0.5 rounded-full">
                     ${escapeHTML(item.kategori)}
                   </span>
-                  <span class="text-xs text-slate-400">${escapeHTML(item.tanggal_kegiatan)}</span>
+                  <span class="text-stone-400">${escapeHTML(item.tanggal_kegiatan)}</span>
                 </div>
-                <h3 class="font-bold text-base text-slate-900">${escapeHTML(item.judul)}</h3>
-                ${item.lokasi ? `<p class="text-xs text-slate-500">📍 ${escapeHTML(item.lokasi)}</p>` : ""}
-                <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${escapeHTML(item.deskripsi)}</p>
+                <h2 class="font-bold text-lg text-stone-900 leading-snug">${escapeHTML(item.judul)}</h2>
+                ${item.lokasi ? `<p class="text-xs text-stone-500">📍 ${escapeHTML(item.lokasi)}</p>` : ""}
+                <p class="text-sm text-stone-600 leading-relaxed whitespace-pre-line">${escapeHTML(item.deskripsi)}</p>
               </div>
             </div>
             ${
-              pengurusAktif
-                ? `<div class="px-5 py-2.5 bg-slate-50 border-t border-slate-100 flex justify-end">
-                    <button type="button" onclick="hapusKabar('${escapeHTML(item.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>
+              statusLogin
+                ? `<div class="px-5 py-2.5 bg-stone-50 border-t border-stone-100 flex justify-end">
+                    <button type="button" onclick="hapusKabar('${escapeHTML(item.id)}')" class="text-xs font-medium text-rose-600 hover:underline">
+                      Hapus Postingan
+                    </button>
                   </div>`
                 : ""
             }
@@ -429,15 +382,15 @@
       }).join("");
     }
 
-    formKegiatanPortal.addEventListener("submit", async (e) => {
+    formPosting.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const btn = document.getElementById("btn-submit-kegiatan");
+      const btn = document.getElementById("btn-simpan-kabar");
       btn.disabled = true;
       btn.textContent = "Mengunggah...";
 
       try {
         let fotoUrl = null;
-        const file = document.getElementById("file_foto_kegiatan").files[0];
+        const file = document.getElementById("foto_kabar").files[0];
         if (file) {
           const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
           const namaFile = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
@@ -448,24 +401,24 @@
         }
 
         const { error: errIns } = await db.from("kegiatan_natatoto").insert([{
-          judul: document.getElementById("judul_kegiatan").value.trim(),
-          kategori: document.getElementById("kategori_kegiatan").value,
-          tanggal_kegiatan: document.getElementById("tanggal_kegiatan").value,
-          lokasi: document.getElementById("lokasi_kegiatan").value.trim() || null,
-          deskripsi: document.getElementById("deskripsi_kegiatan").value.trim(),
+          judul: document.getElementById("judul_kabar").value.trim(),
+          kategori: document.getElementById("kategori_kabar").value,
+          tanggal_kegiatan: document.getElementById("tanggal_kabar").value,
+          lokasi: document.getElementById("lokasi_kabar").value.trim() || null,
+          deskripsi: document.getElementById("deskripsi_kabar").value.trim(),
           foto_url: fotoUrl,
         }]);
 
         if (errIns) throw new Error("Gagal menyimpan kabar: " + errIns.message);
 
-        formKegiatanPortal.reset();
-        document.getElementById("tanggal_kegiatan").value = new Date().toISOString().slice(0, 10);
+        formPosting.reset();
+        document.getElementById("tanggal_kabar").value = new Date().toISOString().slice(0, 10);
         muatKabar();
       } catch (err) {
         alert(err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "Publikasikan Sekarang";
+        btn.textContent = "Simpan & Tayangkan";
       }
     });
 
@@ -476,7 +429,9 @@
       else muatKabar();
     }
 
-    cekSesiPortal();
+    cariKabarEl.addEventListener("input", renderKabar);
+
+    cekSesi();
     muatKabar();
   </script>
 </body>
