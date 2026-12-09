@@ -22,7 +22,7 @@
 </head>
 <body class="bg-[#faf6f0] text-stone-800 min-h-screen flex flex-col">
 
-  <!-- Top Bar Sederhana -->
+  <!-- Header Publik -->
   <header class="motif-nagekeo text-amber-50 border-b-4 border-amber-400">
     <div class="max-w-5xl mx-auto px-4 py-8 sm:py-10">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-amber-300/20">
@@ -41,113 +41,26 @@
             Kas &amp; Arisan
           </a>
           <a href="admin.html" class="px-3.5 py-2 rounded-full bg-white/10 text-amber-100 hover:bg-white/20 border border-amber-200/25 transition">
-            Admin
+            Panel Admin
           </a>
         </div>
       </div>
 
-      <!-- Hero Editorial -->
-      <div class="pt-7 grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
-        <div class="md:col-span-2 space-y-2.5">
-          <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-semibold">
-            Kabar Perantauan &bull; Jejak Kebersamaan
-          </p>
-          <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight text-white">
-            Catatan Kegiatan &amp; Galeri Foto Keluarga Natatoto Bali
-          </h1>
-          <p class="text-sm text-amber-100/85 max-w-xl leading-relaxed">
-            Ruang berbagi cerita kumpul keluarga, arisan, kegiatan sosial, dan dokumentasi foto basudara di tanah rantau Bali.
-          </p>
-        </div>
-
-        <div class="md:text-right">
-          <button type="button" onclick="togglePanelUpload()"
-            class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs px-4 py-3 rounded-2xl shadow transition">
-            <span>+ Unggah Info &amp; Foto</span>
-          </button>
-        </div>
+      <div class="pt-7 space-y-2.5">
+        <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-semibold">
+          Kabar Perantauan &bull; Jejak Kebersamaan
+        </p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight text-white">
+          Catatan Kegiatan &amp; Galeri Foto Keluarga Natatoto Bali
+        </h1>
+        <p class="text-sm text-amber-100/85 max-w-2xl leading-relaxed">
+          Ruang berbagi cerita kumpul keluarga, arisan, kegiatan sosial, dan dokumentasi foto basudara di tanah rantau Bali.
+        </p>
       </div>
     </div>
   </header>
 
   <main class="max-w-5xl mx-auto px-4 py-8 w-full space-y-7 flex-1">
-
-    <!-- Panel Pengurus: Login & Unggah Informasi / Multi-Foto -->
-    <section id="panel-upload" class="hidden bg-white rounded-3xl border border-amber-900/15 shadow-sm p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
-        <div>
-          <h2 class="text-base font-bold text-stone-900">Unggah Informasi &amp; Foto Kegiatan</h2>
-          <p class="text-xs text-stone-500">Bisa memilih satu atau beberapa foto sekaligus dalam satu postingan.</p>
-        </div>
-        <button type="button" onclick="togglePanelUpload()" class="text-xs font-medium text-stone-500 hover:text-stone-800">
-          Tutup
-        </button>
-      </div>
-
-      <form id="form-login-pengurus" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <input type="email" id="login-email-kabar" required placeholder="Email Pengurus"
-          class="text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5" />
-        <input type="password" id="login-pass-kabar" required placeholder="Password"
-          class="text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5" />
-        <button type="submit" class="bg-[#3d0c14] hover:bg-red-950 text-amber-200 text-sm font-semibold rounded-xl px-4 py-2.5">
-          Masuk Pengurus
-        </button>
-      </form>
-
-      <form id="form-posting-kabar" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Judul Informasi / Kegiatan *</label>
-          <input type="text" id="judul_kabar" required placeholder="Contoh: Kumpul & Arisan Bulanan Denpasar"
-            class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Kategori *</label>
-          <select id="kategori_kabar" class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5">
-            <option value="Kumpul Rutin">Kumpul Rutin</option>
-            <option value="Arisan">Arisan</option>
-            <option value="Budaya & Silaturahmi">Budaya &amp; Silaturahmi</option>
-            <option value="Sosial & Duka">Sosial &amp; Duka</option>
-            <option value="Pengumuman">Pengumuman</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Tanggal Kegiatan *</label>
-          <input type="date" id="tanggal_kabar" required
-            class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Lokasi (Opsional)</label>
-          <input type="text" id="lokasi_kabar" placeholder="Contoh: Renon, Denpasar"
-            class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Foto Kegiatan (Bisa Pilih Banyak)</label>
-          <input type="file" id="foto_kabar" accept="image/*" multiple
-            class="w-full text-xs bg-stone-50 border border-stone-300 rounded-xl px-3 py-2" />
-          <p id="info-file-terpilih" class="text-[11px] text-stone-500 mt-1">Belum ada foto dipilih.</p>
-        </div>
-
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Isi Informasi / Cerita *</label>
-          <textarea id="deskripsi_kabar" rows="3" required placeholder="Tuliskan detail acara, pengumuman, atau cerita dokumentasi..."
-            class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5"></textarea>
-        </div>
-
-        <div class="sm:col-span-2 flex items-center justify-between gap-2 pt-1">
-          <button type="button" onclick="keluarPengurus()" class="text-xs font-semibold text-stone-500 hover:text-stone-800 px-3 py-2">
-            Keluar Sesi
-          </button>
-          <button type="submit" id="btn-simpan-kabar"
-            class="bg-[#3d0c14] hover:bg-red-950 text-amber-200 font-semibold text-sm px-6 py-2.5 rounded-xl transition">
-            Simpan &amp; Tayangkan
-          </button>
-        </div>
-      </form>
-    </section>
 
     <!-- Bilah Filter Kategori & Pencarian -->
     <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -235,18 +148,12 @@
 
     let dataKabar = [];
     let kategoriDipilih = "";
-    let statusLogin = false;
 
     let galeriLightboxAktif = [];
     let indeksLightboxAktif = 0;
     let judulLightboxAktif = "";
     let metaLightboxAktif = "";
 
-    const panelUpload = document.getElementById("panel-upload");
-    const formLogin = document.getElementById("form-login-pengurus");
-    const formPosting = document.getElementById("form-posting-kabar");
-    const inputFotoKabar = document.getElementById("foto_kabar");
-    const infoFileTerpilih = document.getElementById("info-file-terpilih");
     const daftarKabarEl = document.getElementById("daftar-kabar");
     const cariKabarEl = document.getElementById("cari-kabar");
     const lightboxModal = document.getElementById("lightbox-modal");
@@ -273,21 +180,6 @@
       return urls;
     }
 
-    inputFotoKabar.addEventListener("change", () => {
-      const jumlah = inputFotoKabar.files ? inputFotoKabar.files.length : 0;
-      if (jumlah === 0) {
-        infoFileTerpilih.textContent = "Belum ada foto dipilih.";
-      } else if (jumlah === 1) {
-        infoFileTerpilih.textContent = `1 foto dipilih: ${inputFotoKabar.files[0].name}`;
-      } else {
-        infoFileTerpilih.textContent = `${jumlah} foto dipilih sekaligus.`;
-      }
-    });
-
-    function togglePanelUpload() {
-      panelUpload.classList.toggle("hidden");
-    }
-
     function pilihKategori(kat) {
       kategoriDipilih = kat;
       document.querySelectorAll(".kategori-btn").forEach((btn) => {
@@ -303,8 +195,7 @@
       const total = galeriLightboxAktif.length;
       if (total === 0) return;
 
-      const urlAktif = galeriLightboxAktif[indeksLightboxAktif];
-      document.getElementById("lb-gambar").src = urlAktif;
+      document.getElementById("lb-gambar").src = galeriLightboxAktif[indeksLightboxAktif];
       document.getElementById("lb-gambar").alt = judulLightboxAktif;
       document.getElementById("lb-judul").textContent = judulLightboxAktif;
       document.getElementById("lb-info").textContent = metaLightboxAktif;
@@ -360,37 +251,6 @@
       if (e.key === "ArrowRight") geserFotoLightbox(1);
     });
 
-    async function cekSesi() {
-      const { data: { session } } = await db.auth.getSession();
-      statusLogin = Boolean(session);
-      if (statusLogin) {
-        formLogin.classList.add("hidden");
-        formPosting.classList.remove("hidden");
-        document.getElementById("tanggal_kabar").value = new Date().toISOString().slice(0, 10);
-      } else {
-        formLogin.classList.remove("hidden");
-        formPosting.classList.add("hidden");
-      }
-      renderKabar();
-    }
-
-    formLogin.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("login-email-kabar").value.trim();
-      const password = document.getElementById("login-pass-kabar").value;
-      const { error } = await db.auth.signInWithPassword({ email, password });
-      if (error) {
-        alert("Login gagal: " + error.message);
-        return;
-      }
-      cekSesi();
-    });
-
-    async function keluarPengurus() {
-      await db.auth.signOut();
-      cekSesi();
-    }
-
     async function muatKabar() {
       const { data, error } = await db
         .from("kegiatan_natatoto")
@@ -421,7 +281,6 @@
       }
 
       const fotoUtama = daftarFoto[0];
-      const sisaFoto = daftarFoto.length - 1;
       const thumbs = daftarFoto.slice(0, 4).map((url, idx) => {
         const isLast = idx === 3 && daftarFoto.length > 4;
         return `
@@ -487,79 +346,13 @@
                 <p class="text-sm text-stone-600 leading-relaxed whitespace-pre-line">${escapeHTML(item.deskripsi)}</p>
               </div>
             </div>
-            ${
-              statusLogin
-                ? `<div class="px-5 py-2.5 bg-stone-50 border-t border-stone-100 flex justify-end">
-                    <button type="button" onclick="hapusKabar('${escapeHTML(item.id)}')" class="text-xs font-medium text-rose-600 hover:underline">
-                      Hapus Postingan
-                    </button>
-                  </div>`
-                : ""
-            }
           </article>
         `;
       }).join("");
     }
 
-    formPosting.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("btn-simpan-kabar");
-      btn.disabled = true;
-      btn.textContent = "Mengunggah Foto...";
-
-      try {
-        const daftarFile = Array.from(inputFotoKabar.files || []);
-        const daftarUrlTerunggah = [];
-
-        for (let i = 0; i < daftarFile.length; i++) {
-          const file = daftarFile[i];
-          btn.textContent = `Mengunggah (${i + 1}/${daftarFile.length})...`;
-          const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-          const namaFile = `${Date.now()}-${i}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-
-          const { error: errUp } = await db.storage.from("foto-kegiatan").upload(namaFile, file);
-          if (errUp) throw new Error(`Gagal upload foto ke-${i + 1}: ${errUp.message}`);
-
-          const { data: pub } = db.storage.from("foto-kegiatan").getPublicUrl(namaFile);
-          if (pub?.publicUrl) {
-            daftarUrlTerunggah.push(pub.publicUrl);
-          }
-        }
-
-        const { error: errIns } = await db.from("kegiatan_natatoto").insert([{
-          judul: document.getElementById("judul_kabar").value.trim(),
-          kategori: document.getElementById("kategori_kabar").value,
-          tanggal_kegiatan: document.getElementById("tanggal_kabar").value,
-          lokasi: document.getElementById("lokasi_kabar").value.trim() || null,
-          deskripsi: document.getElementById("deskripsi_kabar").value.trim(),
-          foto_url: daftarUrlTerunggah[0] || null,
-          foto_urls: daftarUrlTerunggah,
-        }]);
-
-        if (errIns) throw new Error("Gagal menyimpan kabar: " + errIns.message);
-
-        formPosting.reset();
-        infoFileTerpilih.textContent = "Belum ada foto dipilih.";
-        document.getElementById("tanggal_kabar").value = new Date().toISOString().slice(0, 10);
-        muatKabar();
-      } catch (err) {
-        alert(err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Simpan & Tayangkan";
-      }
-    });
-
-    async function hapusKabar(id) {
-      if (!confirm("Hapus postingan kegiatan ini?")) return;
-      const { error } = await db.from("kegiatan_natatoto").delete().eq("id", id);
-      if (error) alert("Gagal menghapus: " + error.message);
-      else muatKabar();
-    }
-
     cariKabarEl.addEventListener("input", renderKabar);
 
-    cekSesi();
     muatKabar();
   </script>
 </body>
