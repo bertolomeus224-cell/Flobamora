@@ -72,12 +72,12 @@
 
   <main class="max-w-5xl mx-auto px-4 py-8 w-full space-y-7 flex-1">
 
-    <!-- Panel Pengurus: Login & Unggah Informasi / Foto -->
+    <!-- Panel Pengurus: Login & Unggah Informasi / Multi-Foto -->
     <section id="panel-upload" class="hidden bg-white rounded-3xl border border-amber-900/15 shadow-sm p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-stone-100 pb-3">
         <div>
           <h2 class="text-base font-bold text-stone-900">Unggah Informasi &amp; Foto Kegiatan</h2>
-          <p class="text-xs text-stone-500">Khusus pengurus Natatoto Bali untuk memposting kabar dan foto.</p>
+          <p class="text-xs text-stone-500">Bisa memilih satu atau beberapa foto sekaligus dalam satu postingan.</p>
         </div>
         <button type="button" onclick="togglePanelUpload()" class="text-xs font-medium text-stone-500 hover:text-stone-800">
           Tutup
@@ -125,9 +125,10 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Foto Kegiatan (Opsional)</label>
-          <input type="file" id="foto_kabar" accept="image/*"
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Foto Kegiatan (Bisa Pilih Banyak)</label>
+          <input type="file" id="foto_kabar" accept="image/*" multiple
             class="w-full text-xs bg-stone-50 border border-stone-300 rounded-xl px-3 py-2" />
+          <p id="info-file-terpilih" class="text-[11px] text-stone-500 mt-1">Belum ada foto dipilih.</p>
         </div>
 
         <div class="sm:col-span-2">
@@ -185,22 +186,34 @@
     <section id="daftar-kabar" class="grid grid-cols-1 md:grid-cols-2 gap-5"></section>
   </main>
 
-  <!-- Lightbox Pratinjau Foto -->
+  <!-- Lightbox Pratinjau Multi-Foto -->
   <div id="lightbox-modal" onclick="tutupLightbox(event)"
     class="hidden fixed inset-0 z-50 bg-stone-950/90 flex items-center justify-center p-4">
-    <div class="max-w-3xl w-full bg-stone-900 text-white rounded-2xl overflow-hidden border border-stone-700 shadow-2xl">
+    <div class="max-w-4xl w-full bg-stone-900 text-white rounded-2xl overflow-hidden border border-stone-700 shadow-2xl">
       <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-stone-800">
         <div class="min-w-0">
           <h3 id="lb-judul" class="text-sm font-bold truncate"></h3>
           <p id="lb-info" class="text-xs text-stone-400 truncate"></p>
         </div>
-        <button type="button" onclick="tutupLightbox()" aria-label="Tutup foto"
-          class="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center text-lg leading-none">
-          &times;
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="lb-counter" class="text-xs font-semibold text-amber-300 bg-stone-800 px-2.5 py-1 rounded-lg"></span>
+          <button type="button" onclick="tutupLightbox()" aria-label="Tutup foto"
+            class="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center text-lg leading-none">
+            &times;
+          </button>
+        </div>
       </div>
-      <div class="bg-black flex items-center justify-center max-h-[75vh]">
+
+      <div class="relative bg-black flex items-center justify-center min-h-[260px] max-h-[75vh]">
+        <button type="button" id="lb-prev" onclick="geserFotoLightbox(-1)" aria-label="Foto sebelumnya"
+          class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-black/85 text-white flex items-center justify-center text-xl">
+          &lsaquo;
+        </button>
         <img id="lb-gambar" src="" alt="" class="max-h-[75vh] w-auto max-w-full object-contain" />
+        <button type="button" id="lb-next" onclick="geserFotoLightbox(1)" aria-label="Foto berikutnya"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-black/85 text-white flex items-center justify-center text-xl">
+          &rsaquo;
+        </button>
       </div>
     </div>
   </div>
@@ -224,9 +237,16 @@
     let kategoriDipilih = "";
     let statusLogin = false;
 
+    let galeriLightboxAktif = [];
+    let indeksLightboxAktif = 0;
+    let judulLightboxAktif = "";
+    let metaLightboxAktif = "";
+
     const panelUpload = document.getElementById("panel-upload");
     const formLogin = document.getElementById("form-login-pengurus");
     const formPosting = document.getElementById("form-posting-kabar");
+    const inputFotoKabar = document.getElementById("foto_kabar");
+    const infoFileTerpilih = document.getElementById("info-file-terpilih");
     const daftarKabarEl = document.getElementById("daftar-kabar");
     const cariKabarEl = document.getElementById("cari-kabar");
     const lightboxModal = document.getElementById("lightbox-modal");
@@ -239,6 +259,30 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
+
+    function ambilDaftarFotoItem(item) {
+      const urls = [];
+      if (Array.isArray(item.foto_urls)) {
+        item.foto_urls.forEach((u) => {
+          if (u && !urls.includes(u)) urls.push(u);
+        });
+      }
+      if (item.foto_url && !urls.includes(item.foto_url)) {
+        urls.unshift(item.foto_url);
+      }
+      return urls;
+    }
+
+    inputFotoKabar.addEventListener("change", () => {
+      const jumlah = inputFotoKabar.files ? inputFotoKabar.files.length : 0;
+      if (jumlah === 0) {
+        infoFileTerpilih.textContent = "Belum ada foto dipilih.";
+      } else if (jumlah === 1) {
+        infoFileTerpilih.textContent = `1 foto dipilih: ${inputFotoKabar.files[0].name}`;
+      } else {
+        infoFileTerpilih.textContent = `${jumlah} foto dipilih sekaligus.`;
+      }
+    });
 
     function togglePanelUpload() {
       panelUpload.classList.toggle("hidden");
@@ -255,15 +299,50 @@
       renderKabar();
     }
 
-    function bukaLightbox(id) {
+    function perbaruiTampilanLightbox() {
+      const total = galeriLightboxAktif.length;
+      if (total === 0) return;
+
+      const urlAktif = galeriLightboxAktif[indeksLightboxAktif];
+      document.getElementById("lb-gambar").src = urlAktif;
+      document.getElementById("lb-gambar").alt = judulLightboxAktif;
+      document.getElementById("lb-judul").textContent = judulLightboxAktif;
+      document.getElementById("lb-info").textContent = metaLightboxAktif;
+      document.getElementById("lb-counter").textContent = `${indeksLightboxAktif + 1} / ${total}`;
+
+      const btnPrev = document.getElementById("lb-prev");
+      const btnNext = document.getElementById("lb-next");
+      if (total > 1) {
+        btnPrev.classList.remove("hidden");
+        btnNext.classList.remove("hidden");
+      } else {
+        btnPrev.classList.add("hidden");
+        btnNext.classList.add("hidden");
+      }
+    }
+
+    function bukaLightbox(id, mulaiIdx = 0) {
       const item = dataKabar.find((k) => String(k.id) === String(id));
-      if (!item || !item.foto_url) return;
-      document.getElementById("lb-gambar").src = item.foto_url;
-      document.getElementById("lb-gambar").alt = item.judul || "Foto kegiatan";
-      document.getElementById("lb-judul").textContent = item.judul || "Dokumentasi Kegiatan";
-      document.getElementById("lb-info").textContent = [item.kategori, item.tanggal_kegiatan, item.lokasi].filter(Boolean).join(" • ");
+      if (!item) return;
+
+      const daftarFoto = ambilDaftarFotoItem(item);
+      if (daftarFoto.length === 0) return;
+
+      galeriLightboxAktif = daftarFoto;
+      indeksLightboxAktif = Math.max(0, Math.min(mulaiIdx, daftarFoto.length - 1));
+      judulLightboxAktif = item.judul || "Dokumentasi Kegiatan";
+      metaLightboxAktif = [item.kategori, item.tanggal_kegiatan, item.lokasi].filter(Boolean).join(" • ");
+
+      perbaruiTampilanLightbox();
       lightboxModal.classList.remove("hidden");
       document.body.classList.add("overflow-hidden");
+    }
+
+    function geserFotoLightbox(langkah) {
+      const total = galeriLightboxAktif.length;
+      if (total <= 1) return;
+      indeksLightboxAktif = (indeksLightboxAktif + langkah + total) % total;
+      perbaruiTampilanLightbox();
     }
 
     function tutupLightbox(e) {
@@ -271,12 +350,14 @@
       lightboxModal.classList.add("hidden");
       document.body.classList.remove("overflow-hidden");
       document.getElementById("lb-gambar").src = "";
+      galeriLightboxAktif = [];
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !lightboxModal.classList.contains("hidden")) {
-        tutupLightbox();
-      }
+      if (lightboxModal.classList.contains("hidden")) return;
+      if (e.key === "Escape") tutupLightbox();
+      if (e.key === "ArrowLeft") geserFotoLightbox(-1);
+      if (e.key === "ArrowRight") geserFotoLightbox(1);
     });
 
     async function cekSesi() {
@@ -325,6 +406,50 @@
       renderKabar();
     }
 
+    function renderGaleriKartu(item, daftarFoto) {
+      if (daftarFoto.length === 0) return "";
+
+      if (daftarFoto.length === 1) {
+        return `
+          <button type="button" onclick="bukaLightbox('${escapeHTML(item.id)}', 0)" class="block w-full text-left group relative overflow-hidden bg-stone-100">
+            <img src="${escapeHTML(daftarFoto[0])}" alt="${escapeHTML(item.judul)}" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
+            <span class="absolute bottom-2.5 right-2.5 text-[11px] font-medium bg-black/70 text-amber-100 px-2.5 py-1 rounded-full">
+              Lihat Foto
+            </span>
+          </button>
+        `;
+      }
+
+      const fotoUtama = daftarFoto[0];
+      const sisaFoto = daftarFoto.length - 1;
+      const thumbs = daftarFoto.slice(0, 4).map((url, idx) => {
+        const isLast = idx === 3 && daftarFoto.length > 4;
+        return `
+          <button type="button" onclick="bukaLightbox('${escapeHTML(item.id)}', ${idx})"
+            class="relative h-14 rounded-lg overflow-hidden bg-stone-200 border border-white/80 hover:opacity-90 transition">
+            <img src="${escapeHTML(url)}" alt="${escapeHTML(item.judul)} ${idx + 1}" class="w-full h-full object-cover" loading="lazy" />
+            ${
+              isLast
+                ? `<span class="absolute inset-0 bg-black/65 text-white text-xs font-bold flex items-center justify-center">+${daftarFoto.length - 4}</span>`
+                : ""
+            }
+          </button>
+        `;
+      }).join("");
+
+      return `
+        <div class="bg-stone-100 p-2.5 space-y-2 border-b border-stone-100">
+          <button type="button" onclick="bukaLightbox('${escapeHTML(item.id)}', 0)" class="block w-full text-left group relative overflow-hidden rounded-xl bg-stone-200">
+            <img src="${escapeHTML(fotoUtama)}" alt="${escapeHTML(item.judul)}" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
+            <span class="absolute bottom-2.5 right-2.5 text-[11px] font-semibold bg-black/75 text-amber-200 px-2.5 py-1 rounded-full">
+              ${daftarFoto.length} Foto &bull; Klik Perbesar
+            </span>
+          </button>
+          <div class="grid grid-cols-4 gap-1.5">${thumbs}</div>
+        </div>
+      `;
+    }
+
     function renderKabar() {
       const q = cariKabarEl.value.toLowerCase().trim();
       const hasil = dataKabar.filter((item) => {
@@ -343,14 +468,8 @@
       }
 
       daftarKabarEl.innerHTML = hasil.map((item) => {
-        const fotoBlock = item.foto_url
-          ? `<button type="button" onclick="bukaLightbox('${escapeHTML(item.id)}')" class="block w-full text-left group relative overflow-hidden bg-stone-100">
-               <img src="${escapeHTML(item.foto_url)}" alt="${escapeHTML(item.judul)}" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
-               <span class="absolute bottom-2.5 right-2.5 text-[11px] font-medium bg-black/70 text-amber-100 px-2.5 py-1 rounded-full">
-                 Lihat Foto
-               </span>
-             </button>`
-          : "";
+        const daftarFoto = ambilDaftarFotoItem(item);
+        const fotoBlock = renderGaleriKartu(item, daftarFoto);
 
         return `
           <article class="bg-white rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden flex flex-col justify-between">
@@ -386,18 +505,25 @@
       e.preventDefault();
       const btn = document.getElementById("btn-simpan-kabar");
       btn.disabled = true;
-      btn.textContent = "Mengunggah...";
+      btn.textContent = "Mengunggah Foto...";
 
       try {
-        let fotoUrl = null;
-        const file = document.getElementById("foto_kabar").files[0];
-        if (file) {
+        const daftarFile = Array.from(inputFotoKabar.files || []);
+        const daftarUrlTerunggah = [];
+
+        for (let i = 0; i < daftarFile.length; i++) {
+          const file = daftarFile[i];
+          btn.textContent = `Mengunggah (${i + 1}/${daftarFile.length})...`;
           const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-          const namaFile = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+          const namaFile = `${Date.now()}-${i}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
           const { error: errUp } = await db.storage.from("foto-kegiatan").upload(namaFile, file);
-          if (errUp) throw new Error("Gagal upload foto: " + errUp.message);
+          if (errUp) throw new Error(`Gagal upload foto ke-${i + 1}: ${errUp.message}`);
+
           const { data: pub } = db.storage.from("foto-kegiatan").getPublicUrl(namaFile);
-          fotoUrl = pub?.publicUrl || null;
+          if (pub?.publicUrl) {
+            daftarUrlTerunggah.push(pub.publicUrl);
+          }
         }
 
         const { error: errIns } = await db.from("kegiatan_natatoto").insert([{
@@ -406,12 +532,14 @@
           tanggal_kegiatan: document.getElementById("tanggal_kabar").value,
           lokasi: document.getElementById("lokasi_kabar").value.trim() || null,
           deskripsi: document.getElementById("deskripsi_kabar").value.trim(),
-          foto_url: fotoUrl,
+          foto_url: daftarUrlTerunggah[0] || null,
+          foto_urls: daftarUrlTerunggah,
         }]);
 
         if (errIns) throw new Error("Gagal menyimpan kabar: " + errIns.message);
 
         formPosting.reset();
+        infoFileTerpilih.textContent = "Belum ada foto dipilih.";
         document.getElementById("tanggal_kabar").value = new Date().toISOString().slice(0, 10);
         muatKabar();
       } catch (err) {
