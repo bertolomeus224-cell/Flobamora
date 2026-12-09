@@ -237,6 +237,28 @@
       }).join("");
     }
 
+    async function insertKegiatanAman(payloadUtama) {
+      const { error } = await db.from("kegiatan_natatoto").insert([payloadUtama]);
+      if (!error) return;
+
+      const pesanError = (error.message || "").toLowerCase();
+      const kolomBelumAda =
+        pesanError.includes("foto_urls") || pesanError.includes("schema cache");
+
+      if (!kolomBelumAda) {
+        throw new Error("Gagal menyimpan informasi: " + error.message);
+      }
+
+      const { foto_urls, ...payloadTanpaArray } = payloadUtama;
+      const { error: fallbackError } = await db
+        .from("kegiatan_natatoto")
+        .insert([payloadTanpaArray]);
+
+      if (fallbackError) {
+        throw new Error("Gagal menyimpan informasi: " + fallbackError.message);
+      }
+    }
+
     formUploadKegiatan.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("btn-upload-kegiatan");
@@ -260,7 +282,7 @@
           if (pub?.publicUrl) urls.push(pub.publicUrl);
         }
 
-        const { error: errIns } = await db.from("kegiatan_natatoto").insert([{
+        const payload = {
           judul: document.getElementById("judul_kegiatan").value.trim(),
           kategori: document.getElementById("kategori_kegiatan").value,
           tanggal_kegiatan: document.getElementById("tanggal_kegiatan").value,
@@ -268,9 +290,9 @@
           deskripsi: document.getElementById("deskripsi_kegiatan").value.trim(),
           foto_url: urls[0] || null,
           foto_urls: urls,
-        }]);
+        };
 
-        if (errIns) throw new Error("Gagal menyimpan informasi: " + errIns.message);
+        await insertKegiatanAman(payload);
 
         formUploadKegiatan.reset();
         infoFotoAdmin.textContent = "Belum ada foto dipilih.";
