@@ -101,20 +101,6 @@
       </div>
     </section>
 
-    <!-- Daftar Anggota Singkat & Pendaftaran -->
-    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-lg font-bold text-stone-900">Daftar Anggota Terdaftar (<span id="jumlah-anggota-portal">0</span>)</h2>
-          <p class="text-xs text-stone-500">Data anggota aktif perantauan Natatoto Bali.</p>
-        </div>
-        <a href="kartu-anggota.html" class="text-xs font-semibold text-[#3d0c14] hover:underline">
-          Lihat &amp; Unduh Kartu Anggota &rarr;
-        </a>
-      </div>
-      <div id="daftar-anggota-portal" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-    </section>
-
     <!-- Informasi & Galeri Kegiatan -->
     <section id="galeri-kegiatan" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -164,36 +150,6 @@
     function tutupLightbox() {
       document.getElementById("modal-lightbox").classList.add("hidden");
       document.getElementById("lightbox-img").removeAttribute("src");
-    }
-
-    async function muatAnggotaPortal() {
-      const { data, error } = await db
-        .from("anggota_komunitas")
-        .select("*")
-        .order("nama_lengkap", { ascending: true });
-
-      const wadah = document.getElementById("daftar-anggota-portal");
-      const counter = document.getElementById("jumlah-anggota-portal");
-
-      if (error) {
-        wadah.innerHTML = `<p class="text-xs text-rose-600 col-span-full">Gagal memuat anggota: ${escapeHTML(error.message)}</p>`;
-        return;
-      }
-
-      const daftar = data || [];
-      counter.textContent = daftar.length;
-
-      if (daftar.length === 0) {
-        wadah.innerHTML = `<p class="text-xs text-stone-500 col-span-full bg-stone-50 p-4 rounded-2xl">Belum ada data anggota terdaftar.</p>`;
-        return;
-      }
-
-      wadah.innerHTML = daftar.map((a) => `
-        <div class="border border-stone-200 rounded-2xl p-3.5 bg-stone-50/70">
-          <p class="font-bold text-sm text-stone-900">${escapeHTML(a.nama_lengkap)}</p>
-          <p class="text-xs text-stone-500 mt-0.5">${escapeHTML(a.domisili_bali || "-")} &bull; ${escapeHTML(a.asal_daerah || "-")}</p>
-        </div>
-      `).join("");
     }
 
     async function muatKegiatanPortal() {
@@ -246,7 +202,6 @@
       }).join("");
     }
 
-    muatAnggotaPortal();
     muatKegiatanPortal();
   </script>
 </body>
