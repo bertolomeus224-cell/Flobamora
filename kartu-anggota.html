@@ -8,26 +8,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
-    .bg-kartu-nagekeo {
-      background-color: #2e070e;
-      background-image:
-        linear-gradient(160deg, rgba(20, 4, 8, 0.72) 0%, rgba(58, 9, 18, 0.82) 55%, rgba(24, 5, 9, 0.88) 100%),
-        repeating-linear-gradient(
-          45deg,
-          rgba(217, 167, 60, 0.06) 0px,
-          rgba(217, 167, 60, 0.06) 2px,
-          transparent 2px,
-          transparent 18px
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(251, 191, 36, 0.05) 0px,
-          rgba(251, 191, 36, 0.05) 2px,
-          transparent 2px,
-          transparent 18px
-        );
-    }
-
     @media print {
       .no-print {
         display: none !important;
@@ -44,12 +24,12 @@
     }
   </style>
 </head>
-<body class="bg-[#f6f1ea] text-stone-800 min-h-screen py-8 px-4">
+<body class="bg-stone-100 text-stone-800 min-h-screen py-8 px-4">
 
   <div class="max-w-2xl mx-auto space-y-6">
 
     <!-- Panel Kontrol Pencarian, Foto Profil, Unduh PNG & Cetak -->
-    <div class="no-print bg-white p-5 rounded-3xl shadow-sm border border-stone-200/90 space-y-4">
+    <div class="no-print bg-white p-5 rounded-3xl shadow-sm border border-stone-200 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 class="text-lg font-bold text-stone-900">Kartu Tanda Anggota Natatoto Bali</h1>
@@ -57,7 +37,7 @@
         </div>
         <div class="flex items-center gap-3 text-xs font-semibold">
           <a href="daftar.html" class="text-amber-800 hover:underline">+ Daftar Baru</a>
-          <a href="index.html" class="text-[#3a0912] hover:underline">&larr; Beranda</a>
+          <a href="index.html" class="text-[#4a0e17] hover:underline">&larr; Beranda</a>
         </div>
       </div>
 
@@ -72,7 +52,7 @@
 
         <div>
           <label for="cari-kartu" class="block text-xs font-semibold text-stone-600 mb-1">Cari Nama / No. WA</label>
-          <input type="text" id="cari-kartu" oninput="cariAnggotaKartu()" placeholder="Contoh: Nesi atau 0851..."
+          <input type="text" id="cari-kartu" oninput="cariAnggotaKartu()" placeholder="Contoh: Andi atau 0851..."
             class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
       </div>
@@ -100,106 +80,104 @@
             Unduh PNG
           </button>
           <button type="button" onclick="window.print()"
-            class="bg-[#3a0912] hover:bg-red-950 text-amber-200 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+            class="bg-[#4a0e17] hover:bg-red-950 text-amber-200 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
             Cetak / Simpan PDF
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Desain Kartu Anggota Horizontal -->
-    <div id="kartu-anggota-box" class="area-cetak bg-kartu-nagekeo text-amber-50 rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-amber-400/80 relative overflow-hidden">
-      <!-- Baris Atas: Identitas Komunitas & Status -->
-      <div class="flex items-start justify-between gap-4 border-b border-amber-300/25 pb-4">
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-amber-400 text-[#3a0912] font-black text-lg flex items-center justify-center shadow shrink-0">
+    <!-- Desain Kartu Anggota (Latar Putih Bersih + Header Marun-Emas) -->
+    <div id="kartu-anggota-box" class="area-cetak bg-white text-stone-800 rounded-3xl shadow-lg border border-stone-300 overflow-hidden">
+      
+      <!-- Header Kartu -->
+      <div class="bg-[#4a0e17] text-white px-6 py-4 border-b-4 border-amber-400 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-400 text-[#4a0e17] font-black text-base flex items-center justify-center shadow-sm shrink-0">
             NB
           </div>
           <div>
-            <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300 font-semibold">
-              Kartu Anggota Resmi
+            <p class="text-[10px] uppercase tracking-[0.2em] text-amber-300 font-semibold">
+              Kartu Tanda Anggota
             </p>
-            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
               KELUARGA NATATOTO BALI
             </h2>
-            <p class="text-[11px] text-amber-100/85">
-              Wadah Silaturahmi &bull; Rukun &bull; Solidaritas Perantauan Bali
-            </p>
           </div>
         </div>
 
         <div class="text-right shrink-0 space-y-1">
-          <span id="kartu-status" class="inline-block text-[11px] font-bold uppercase bg-amber-400 text-stone-950 px-3 py-1 rounded-full">
+          <span id="kartu-status" class="inline-block text-[11px] font-bold uppercase bg-emerald-500 text-white px-2.5 py-0.5 rounded-full">
             Aktif
           </span>
           <p id="kartu-id" class="text-xs font-mono text-amber-200">NB-000000</p>
         </div>
       </div>
 
-      <!-- Bagian Tengah: Foto Profil, Identitas & Ringkasan -->
-      <div class="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+      <!-- Isi Kartu (Latar Terang Sangat Jelas Dibaca) -->
+      <div class="p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-start bg-gradient-to-br from-white via-stone-50 to-amber-50/40">
+        
         <!-- Kolom Foto Profil -->
         <div class="sm:col-span-3 flex flex-col items-center sm:items-start">
-          <div class="w-24 h-24 rounded-2xl border-2 border-amber-300/80 bg-black/45 overflow-hidden flex items-center justify-center shadow-md shrink-0">
+          <div class="w-24 h-28 rounded-2xl border-2 border-stone-200 bg-stone-100 overflow-hidden flex items-center justify-center shadow-xs shrink-0">
             <img id="kartu-foto" src="" alt="Foto profil anggota" class="hidden w-full h-full object-cover" />
-            <span id="kartu-inisial" class="text-2xl font-extrabold text-amber-300 tracking-wider">NB</span>
+            <span id="kartu-inisial" class="text-2xl font-extrabold text-[#4a0e17] tracking-wider">NB</span>
           </div>
-          <span class="text-[10px] uppercase tracking-wider text-amber-200/80 mt-2">Foto Anggota</span>
         </div>
 
-        <!-- Kolom Data Diri -->
+        <!-- Kolom Data Utama -->
         <div class="sm:col-span-5 space-y-3">
           <div>
-            <p class="text-[11px] uppercase tracking-wider text-amber-200/80">Nama Lengkap</p>
-            <p id="kartu-nama" class="text-xl sm:text-2xl font-extrabold text-amber-300 leading-tight">
+            <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Nama Lengkap</p>
+            <p id="kartu-nama" class="text-xl font-extrabold text-stone-900 leading-tight">
               Nama Anggota
             </p>
-            <p id="kartu-panggilan" class="text-xs text-amber-100/90 mt-0.5"></p>
+            <p id="kartu-panggilan" class="text-xs text-stone-500 mt-0.5"></p>
           </div>
 
-          <div class="grid grid-cols-1 gap-2.5 pt-2 border-t border-amber-300/20 text-xs">
+          <div class="space-y-2 pt-2 border-t border-stone-200 text-xs">
             <div>
-              <p class="text-amber-200/80">Asal Daerah / Kampung</p>
-              <p id="kartu-asal" class="font-semibold text-white mt-0.5">-</p>
+              <p class="text-stone-400">Asal Daerah / Kampung</p>
+              <p id="kartu-asal" class="font-semibold text-stone-800">-</p>
             </div>
             <div>
-              <p class="text-amber-200/80">Domisili di Bali</p>
-              <p id="kartu-domisili" class="font-semibold text-white mt-0.5">-</p>
+              <p class="text-stone-400">Domisili di Bali</p>
+              <p id="kartu-domisili" class="font-semibold text-stone-800">-</p>
             </div>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
               <div>
-                <p class="text-amber-200/80">No. WhatsApp</p>
-                <p id="kartu-wa" class="font-semibold text-white mt-0.5 break-all">-</p>
+                <p class="text-stone-400">No. WhatsApp</p>
+                <p id="kartu-wa" class="font-semibold text-stone-800 break-all">-</p>
               </div>
               <div>
-                <p class="text-amber-200/80">Pekerjaan</p>
-                <p id="kartu-pekerjaan" class="font-semibold text-white mt-0.5">-</p>
+                <p class="text-stone-400">Pekerjaan</p>
+                <p id="kartu-pekerjaan" class="font-semibold text-stone-800">-</p>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Kolom Ringkasan Keanggotaan -->
-        <div class="sm:col-span-4 bg-black/45 border border-amber-300/35 rounded-2xl p-3.5 text-xs space-y-2.5">
+        <div class="sm:col-span-4 bg-stone-100/80 border border-stone-200 rounded-2xl p-3.5 text-xs space-y-2.5">
           <div>
-            <p class="text-[10px] uppercase tracking-wider text-amber-200/80">Keterangan / Unit</p>
-            <p id="kartu-catatan" class="font-semibold text-amber-100 mt-0.5 leading-snug">-</p>
+            <p class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Keterangan / Unit</p>
+            <p id="kartu-catatan" class="font-semibold text-stone-800 mt-0.5 leading-snug">-</p>
           </div>
-          <div class="pt-2 border-t border-amber-300/20">
-            <p class="text-[10px] uppercase tracking-wider text-amber-200/80">Terdaftar Sejak</p>
-            <p id="kartu-terdaftar" class="font-semibold text-white mt-0.5">-</p>
+          <div class="pt-2 border-t border-stone-200">
+            <p class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Terdaftar Sejak</p>
+            <p id="kartu-terdaftar" class="font-semibold text-stone-800 mt-0.5">-</p>
           </div>
-          <div class="pt-2 border-t border-amber-300/20">
-            <p class="text-[10px] uppercase tracking-wider text-amber-200/80">Kode Anggota</p>
-            <p id="kartu-kode-verif" class="font-mono text-[11px] text-amber-300 mt-0.5 break-all">-</p>
+          <div class="pt-2 border-t border-stone-200">
+            <p class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Kode Anggota</p>
+            <p id="kartu-kode-verif" class="font-mono text-[11px] font-bold text-[#4a0e17] mt-0.5 break-all">-</p>
           </div>
         </div>
       </div>
 
       <!-- Footer Kartu -->
-      <div class="mt-6 pt-3 border-t border-amber-300/20 flex flex-wrap items-center justify-between gap-2 text-[11px] text-amber-100/80">
-        <span>Pertemuan Rutin: Minggu Ke-2 Setiap Bulan</span>
-        <span>Natatoto Bali</span>
+      <div class="px-6 py-3 bg-stone-50 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500">
+        <span>Rukun &bull; Silaturahmi &bull; Solidaritas</span>
+        <span class="font-semibold text-stone-700">Pertemuan Rutin: Minggu Ke-2</span>
       </div>
     </div>
 
@@ -280,7 +258,7 @@
       perbaruiTampilanFoto(anggota.foto_url || "", anggota.nama_lengkap || "");
       document.getElementById("kartu-nama").textContent = anggota.nama_lengkap || "-";
       document.getElementById("kartu-panggilan").textContent = anggota.nama_panggilan
-        ? `Nama Panggilan: ${anggota.nama_panggilan}`
+        ? `Panggilan: ${anggota.nama_panggilan}`
         : "Anggota Keluarga Natatoto Bali";
       document.getElementById("kartu-asal").textContent = anggota.asal_daerah || "-";
       document.getElementById("kartu-domisili").textContent = anggota.domisili_bali || "-";
@@ -293,7 +271,7 @@
       document.getElementById("kartu-status").textContent = anggota.status_keaktifan || "Aktif";
     }
 
-    function renderDropdown(list) {
+    function renderDropdown(list, pertahankanId = null) {
       const jumlah = list ? list.length : 0;
       document.getElementById("jumlah-hasil-kartu").textContent = `Menampilkan ${jumlah} anggota`;
 
@@ -307,7 +285,12 @@
         .map((a) => `<option value="${a.id}">${a.nama_lengkap} (${a.domisili_bali || "-"})</option>`)
         .join("");
 
-      isiKartu(list[0]);
+      const target = pertahankanId
+        ? list.find((a) => String(a.id) === String(pertahankanId)) || list[0]
+        : list[0];
+
+      pilihEl.value = target.id;
+      isiKartu(target);
     }
 
     function tampilkanKartuDariDropdown() {
@@ -418,7 +401,7 @@
         const canvas = await html2canvas(targetEl, {
           scale: 2,
           useCORS: true,
-          backgroundColor: null,
+          backgroundColor: "#ffffff",
         });
 
         const namaAman = String(anggotaAktif.nama_lengkap || "Anggota")
