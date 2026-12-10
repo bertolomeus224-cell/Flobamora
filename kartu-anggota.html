@@ -8,6 +8,25 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
+    .pita-tenun-nagekeo {
+      background-color: #3a0912;
+      background-image:
+        linear-gradient(135deg, rgba(217, 167, 60, 0.34) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(217, 167, 60, 0.34) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(245, 196, 81, 0.24) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(245, 196, 81, 0.24) 25%, #3a0912 25%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 224, 130, 0.14) 0px,
+          rgba(255, 224, 130, 0.14) 2px,
+          transparent 2px,
+          transparent 12px
+        );
+      background-position: 10px 0, 10px 0, 0 0, 0 0, 0 0;
+      background-size: 20px 20px, 20px 20px, 20px 20px, 20px 20px, 12px 100%;
+      background-repeat: repeat;
+    }
+
     @media print {
       .no-print {
         display: none !important;
@@ -87,9 +106,9 @@
       </div>
     </div>
 
-    <!-- Desain Kartu Anggota (Latar Putih Bersih + Header Marun-Emas) -->
+    <!-- Desain Kartu Anggota -->
     <div id="kartu-anggota-box" class="area-cetak bg-white text-stone-800 rounded-3xl shadow-lg border border-stone-300 overflow-hidden">
-      
+
       <!-- Header Kartu -->
       <div class="bg-[#4a0e17] text-white px-6 py-4 border-b-4 border-amber-400 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -114,9 +133,9 @@
         </div>
       </div>
 
-      <!-- Isi Kartu (Latar Terang Sangat Jelas Dibaca) -->
+      <!-- Isi Kartu -->
       <div class="p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-start bg-gradient-to-br from-white via-stone-50 to-amber-50/40">
-        
+
         <!-- Kolom Foto Profil -->
         <div class="sm:col-span-3 flex flex-col items-center sm:items-start">
           <div class="w-24 h-28 rounded-2xl border-2 border-stone-200 bg-stone-100 overflow-hidden flex items-center justify-center shadow-xs shrink-0">
@@ -174,10 +193,13 @@
         </div>
       </div>
 
+      <!-- Strip Motif Tenun Nagekeo di Bagian Bawah -->
+      <div class="pita-tenun-nagekeo h-5 border-t-2 border-b-2 border-amber-400"></div>
+
       <!-- Footer Kartu -->
-      <div class="px-6 py-3 bg-stone-50 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500">
-        <span>Rukun &bull; Silaturahmi &bull; Solidaritas</span>
-        <span class="font-semibold text-stone-700">Pertemuan Rutin: Minggu Ke-2</span>
+      <div class="px-6 py-3 bg-[#24050b] text-amber-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <span class="text-amber-200/90">Rukun &bull; Silaturahmi &bull; Solidaritas</span>
+        <span class="font-semibold text-amber-300">Pertemuan Rutin: Minggu Ke-2</span>
       </div>
     </div>
 
