@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rekap Kas &amp; Arisan - Komunitas Anak Rantau Bali</title>
+  <title>Rekap Kas &amp; Arisan — Natatoto Bali</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -13,18 +13,18 @@
   <div id="box-login" class="max-w-sm mx-auto pt-16 px-4">
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
       <h1 class="text-xl font-bold text-slate-900">Login Bendahara / Pengurus</h1>
-      <p class="text-xs text-slate-500">Masuk untuk mencatat dan merekap iuran kas serta arisan bulanan.</p>
+      <p class="text-xs text-slate-500">Masuk untuk mencatat dan merekap iuran kas, suka duka, serta arisan Natatoto Bali.</p>
       <form id="form-login" class="space-y-3">
         <input type="email" id="login-email" required placeholder="Email Pengurus"
-          class="w-full text-base border rounded-xl px-3.5 py-2.5" />
+          class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
         <input type="password" id="login-password" required placeholder="Password"
-          class="w-full text-base border rounded-xl px-3.5 py-2.5" />
+          class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
         <button type="submit"
-          class="w-full bg-slate-900 text-white font-medium py-3 rounded-xl hover:bg-slate-800">
+          class="w-full bg-[#3d0c14] hover:bg-red-950 text-amber-200 font-semibold py-3 rounded-xl transition">
           Masuk
         </button>
       </form>
-      <a href="admin.html" class="block text-center text-xs text-blue-600 pt-2">&larr; Kembali ke Data Anggota</a>
+      <a href="index.html" class="block text-center text-xs text-blue-600 pt-2">&larr; Kembali ke Portal Natatoto Bali</a>
     </div>
   </div>
 
@@ -32,12 +32,15 @@
   <div id="box-dashboard" class="hidden max-w-4xl mx-auto p-4 pb-16 space-y-4">
     <header class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
       <div>
-        <h1 class="font-bold text-lg text-slate-900">Rekap Kas &amp; Arisan Bulanan</h1>
-        <p class="text-xs text-slate-500">Komunitas Anak Rantau Bali</p>
+        <h1 class="font-bold text-lg text-slate-900">Rekap Kas &amp; Arisan — Natatoto Bali</h1>
+        <p class="text-xs text-slate-500">Bendahara: Rolin (didampingi Azi Mira) &bull; Pertemuan Wajib Minggu Ke-2</p>
       </div>
       <div class="flex flex-wrap gap-2">
+        <a href="index.html" class="bg-stone-100 text-stone-700 text-xs font-medium px-3 py-2 rounded-lg hover:bg-stone-200">
+          Portal Info
+        </a>
         <a href="admin.html" class="bg-blue-50 text-blue-700 text-xs font-medium px-3 py-2 rounded-lg hover:bg-blue-100">
-          Data Anggota
+          Panel Admin
         </a>
         <button type="button" onclick="salinRekapBulanan(this)" class="bg-amber-500 text-white text-xs font-medium px-3 py-2 rounded-lg hover:bg-amber-600">
           Salin Rekap Bulanan
@@ -50,6 +53,49 @@
         </button>
       </div>
     </header>
+
+    <!-- Aturan Perhitungan Per Kepala (Hasil Rapat 5 Des 2026) & Kalkulator Cepat -->
+    <section class="bg-white p-4 rounded-2xl shadow-sm border border-amber-200 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
+            Hasil Rapat 5 Des 2026
+          </span>
+          <h2 class="text-base font-bold text-slate-900 mt-1">
+            Kalkulator Iuran &amp; Suka Duka Per Kepala
+          </h2>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">Pertemuan: Minggu Ke-2</span>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Berlaku <strong>per kepala</strong>: pasangan <strong>sudah menikah = 1 kepala</strong>, sedangkan <strong>kakak beradik kandung = per kepala</strong> masing-masing.
+        Iuran <strong>Rp 5.000 / kepala</strong>; Suka Duka <strong>Rp 10.000 / kepala</strong> <em>(masih menyesuaikan kondisi keuangan &amp; belum difinalkan)</em>.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100 items-end">
+        <div>
+          <label for="input-jumlah-kepala" class="block text-xs font-semibold text-slate-600 mb-1">
+            Jumlah Kepala
+          </label>
+          <input type="number" id="input-jumlah-kepala" min="1" value="1" oninput="updateKalkulatorKepala()"
+            class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2" />
+        </div>
+
+        <label class="flex items-center gap-2 text-xs font-medium text-slate-700 pb-2 cursor-pointer">
+          <input type="checkbox" id="cek-sertakan-sukaduka" onchange="updateKalkulatorKepala()"
+            class="rounded border-slate-300 text-[#3d0c14] focus:ring-amber-500" />
+          <span>Sertakan Suka Duka (Rp 10.000/kepala, tentatif)</span>
+        </label>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2 text-xs">
+          <p class="text-slate-500">Estimasi Tagihan</p>
+          <p id="hasil-kalkulator-kepala" class="font-extrabold text-sm text-[#3d0c14] mt-0.5">
+            Rp 5.000 (1 kepala x Rp 5.000)
+          </p>
+        </div>
+      </div>
+    </section>
 
     <!-- Ringkasan Kas Masuk, Pengeluaran, Saldo Kas Bersih & Arisan -->
     <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -85,9 +131,9 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Setoran *</label>
-          <select id="jenis" required
+          <select id="jenis" required onchange="sinkronkanNominalJenis()"
             class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white">
-            <option value="Kas">Iuran Kas</option>
+            <option value="Kas">Iuran Kas (Rp 5.000/kepala)</option>
             <option value="Arisan">Arisan Bulanan</option>
           </select>
         </div>
@@ -100,7 +146,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Nominal (Rp) *</label>
-          <input type="number" id="nominal" min="1000" step="500" required placeholder="Contoh: 20000"
+          <input type="number" id="nominal" min="1000" step="500" required placeholder="Contoh: 5000"
             class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
         </div>
 
@@ -122,7 +168,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Catatan (Opsional)</label>
-          <input type="text" id="catatan" placeholder="Mis. Transfer BCA / Titip pengurus"
+          <input type="text" id="catatan" placeholder="Mis. 1 kepala menikah / 2 kakak-adik / Transfer"
             class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
         </div>
 
@@ -141,7 +187,7 @@
       <form id="form-pengeluaran" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="sm:col-span-2">
           <label class="block text-xs font-medium text-slate-600 mb-1">Keperluan / Nama Pengeluaran *</label>
-          <input type="text" id="judul_pengeluaran" required placeholder="Contoh: Konsumsi Kumpul Bulanan / Santunan Duka"
+          <input type="text" id="judul_pengeluaran" required placeholder="Contoh: Konsumsi Kumpul Minggu Ke-2 / Suka Duka"
             class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
         </div>
 
@@ -150,7 +196,7 @@
           <select id="kategori_pengeluaran" required
             class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white">
             <option value="Kegiatan">Kegiatan / Kumpul</option>
-            <option value="Sosial / Duka">Sosial / Duka Cita</option>
+            <option value="Sosial / Duka">Sosial / Suka Duka (Tentatif Rp 10.000/kepala)</option>
             <option value="Konsumsi">Konsumsi</option>
             <option value="Perlengkapan">Perlengkapan / Administrasi</option>
             <option value="Lainnya">Lainnya</option>
@@ -177,7 +223,7 @@
 
         <div class="sm:col-span-2">
           <label class="block text-xs font-medium text-slate-600 mb-1">Catatan (Opsional)</label>
-          <input type="text" id="catatan_pengeluaran" placeholder="Mis. Nota warung / Penerima dana"
+          <input type="text" id="catatan_pengeluaran" placeholder="Mis. Nota / Penyesuaian keuangan"
             class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
         </div>
 
@@ -253,6 +299,9 @@
   <script>
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const TARIF_IURAN_PER_KEPALA = 5000;
+    const TARIF_SUKA_DUKA_PER_KEPALA = 10000;
+
     let daftarAnggota = [];
     let semuaTransaksi = [];
     let semuaPengeluaran = [];
@@ -271,6 +320,68 @@
     const containerBelumBayar = document.getElementById("container-belum-bayar");
     const btnToggleBelumBayar = document.getElementById("btn-toggle-belum-bayar");
     const btnSalinSemua = document.getElementById("btn-salin-semua");
+    const inputNominal = document.getElementById("nominal");
+
+    function escapeHTML(teks) {
+      return String(teks || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalisasiJumlahKepala(nilai) {
+      const angka = Number(nilai);
+      return Number.isFinite(angka) && angka >= 1 ? Math.floor(angka) : 1;
+    }
+
+    function hitungTagihanKepala(jumlahKepala, { hitungSukaDuka = false } = {}) {
+      const kepala = normalisasiJumlahKepala(jumlahKepala);
+      const iuran = kepala * TARIF_IURAN_PER_KEPALA;
+      const sukaDuka = hitungSukaDuka ? kepala * TARIF_SUKA_DUKA_PER_KEPALA : 0;
+      return {
+        kepala,
+        iuran,
+        sukaDuka,
+        total: iuran + sukaDuka,
+      };
+    }
+
+    function updateKalkulatorKepala() {
+      const inputKepala = document.getElementById("input-jumlah-kepala");
+      const cekSukaDuka = document.getElementById("cek-sertakan-sukaduka");
+      const hasilEl = document.getElementById("hasil-kalkulator-kepala");
+      const jenisDipilih = document.getElementById("jenis")?.value || "Kas";
+
+      if (!inputKepala || !hasilEl) return;
+
+      const rincian = hitungTagihanKepala(inputKepala.value, {
+        hitungSukaDuka: Boolean(cekSukaDuka && cekSukaDuka.checked),
+      });
+
+      const detailTambahan = rincian.sukaDuka > 0
+        ? ` (Iuran ${formatRupiah(rincian.iuran)} + Suka Duka tentatif ${formatRupiah(rincian.sukaDuka)})`
+        : ` (${rincian.kepala} kepala x Rp 5.000)`;
+
+      hasilEl.textContent = `${formatRupiah(rincian.total)}${detailTambahan}`;
+
+      if (jenisDipilih === "Kas" && inputNominal && !inputNominal.dataset.manualEdited) {
+        inputNominal.value = rincian.total;
+      }
+    }
+
+    function sinkronkanNominalJenis() {
+      const jenisDipilih = document.getElementById("jenis").value;
+      if (jenisDipilih === "Kas") {
+        delete inputNominal.dataset.manualEdited;
+        updateKalkulatorKepala();
+      }
+    }
+
+    inputNominal.addEventListener("input", () => {
+      inputNominal.dataset.manualEdited = "true";
+    });
 
     function setDefaultTanggal() {
       const sekarang = new Date();
@@ -286,6 +397,8 @@
       document.getElementById("bulan_pengeluaran").value = bulanIni;
       document.getElementById("tanggal_keluar").value = tanggalIni;
       filterBulan.value = bulanIni;
+      delete inputNominal.dataset.manualEdited;
+      updateKalkulatorKepala();
     }
 
     function formatRupiah(angka) {
@@ -320,12 +433,12 @@
       const jenisDipilih = filterJenis.value;
       const jenisLabel =
         jenisDipilih === "Kas"
-          ? "iuran kas"
+          ? "iuran kas (Rp 5.000/kepala)"
           : jenisDipilih === "Arisan"
             ? "arisan bulanan"
-            : "iuran kas / arisan bulanan";
+            : "iuran kas (Rp 5.000/kepala) / arisan bulanan";
 
-      return `Halo kak ${sapaan}, pengingat ramah dari pengurus Komunitas Anak Rantau Bali untuk ${jenisLabel} periode ${periodeLabel} yang belum tercatat. Apabila sudah setor atau transfer, silakan kabari pengurus agar bisa segera direkap. Terima kasih.`;
+      return `Halo kak ${sapaan}, pengingat ramah dari pengurus Natatoto Bali untuk ${jenisLabel} periode ${periodeLabel} (pertemuan wajib minggu ke-2). Apabila sudah setor atau transfer, silakan kabari bendahara agar segera direkap. Terima kasih.`;
     }
 
     async function salinKeClipboard(teks) {
@@ -365,8 +478,8 @@
         : "- Semua anggota aktif sudah tercatat membayar";
 
       const teksRekap = [
-        `Rekap Kas & Arisan — ${periodeLabel}`,
-        `Komunitas Anak Rantau Bali`,
+        `Rekap Kas & Arisan Natatoto Bali — ${periodeLabel}`,
+        `Aturan: Per kepala (menikah = 1 kepala, kakak-adik kandung = per kepala; iuran Rp 5.000/kepala; suka duka Rp 10.000/kepala tentatif)`,
         ``,
         `• Kas Masuk: ${formatRupiah(totalKasMasuk)}`,
         `• Pengeluaran Kas: ${formatRupiah(totalPengeluaranKas)}`,
@@ -397,7 +510,7 @@
     }
 
     async function salinPesanWA(idAnggota, tombolEl) {
-      const anggota = anggotaBelumBayar.find((a) => a.id === idAnggota);
+      const anggota = anggotaBelumBayar.find((a) => String(a.id) === String(idAnggota));
       if (!anggota) return;
 
       const pesan = buatPesanPengingat(anggota);
@@ -505,7 +618,7 @@
         daftarAnggota
           .map((a) => {
             const labelPanggilan = a.nama_panggilan ? ` (${a.nama_panggilan})` : "";
-            return `<option value="${a.id}">${a.nama_lengkap}${labelPanggilan} - ${a.domisili_bali}</option>`;
+            return `<option value="${escapeHTML(a.id)}">${escapeHTML(a.nama_lengkap)}${escapeHTML(labelPanggilan)} - ${escapeHTML(a.domisili_bali)}</option>`;
           })
           .join("");
     }
@@ -553,6 +666,86 @@
 
       semuaPengeluaran = data || [];
       terapkanFilter();
+    }
+
+    formTransaksi.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btnSimpan.disabled = true;
+      btnSimpan.textContent = "Menyimpan...";
+
+      const jumlahKepala = normalisasiJumlahKepala(document.getElementById("input-jumlah-kepala")?.value);
+      const catatanInput = document.getElementById("catatan").value.trim();
+      const catatanFinal = catatanInput
+        ? `${catatanInput} (${jumlahKepala} kepala)`
+        : `${jumlahKepala} kepala`;
+
+      const payload = {
+        anggota_id: selectAnggota.value,
+        jenis: document.getElementById("jenis").value,
+        bulan_periode: document.getElementById("bulan_periode").value,
+        nominal: Number(document.getElementById("nominal").value),
+        status_bayar: document.getElementById("status_bayar").value,
+        tanggal_bayar: document.getElementById("tanggal_bayar").value,
+        catatan: catatanFinal,
+      };
+
+      const { error } = await db.from("transaksi_bulanan").insert([payload]);
+
+      btnSimpan.disabled = false;
+      btnSimpan.textContent = "Simpan Catatan Setoran";
+
+      if (error) {
+        alert("Gagal menyimpan setoran: " + error.message);
+        return;
+      }
+
+      document.getElementById("catatan").value = "";
+      delete inputNominal.dataset.manualEdited;
+      updateKalkulatorKepala();
+      await muatTransaksi();
+    });
+
+    formPengeluaran.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btnSimpanPengeluaran.disabled = true;
+      btnSimpanPengeluaran.textContent = "Menyimpan...";
+
+      const payload = {
+        judul_pengeluaran: document.getElementById("judul_pengeluaran").value.trim(),
+        kategori: document.getElementById("kategori_pengeluaran").value,
+        bulan_periode: document.getElementById("bulan_pengeluaran").value,
+        nominal: Number(document.getElementById("nominal_pengeluaran").value),
+        tanggal_keluar: document.getElementById("tanggal_keluar").value,
+        catatan: document.getElementById("catatan_pengeluaran").value.trim() || null,
+      };
+
+      const { error } = await db.from("pengeluaran_kas").insert([payload]);
+
+      btnSimpanPengeluaran.disabled = false;
+      btnSimpanPengeluaran.textContent = "Simpan Pengeluaran Kas";
+
+      if (error) {
+        alert("Gagal menyimpan pengeluaran: " + error.message);
+        return;
+      }
+
+      formPengeluaran.reset();
+      setDefaultTanggal();
+      await muatPengeluaran();
+    });
+
+    async function hapusTransaksi(id) {
+      if (!confirm("Hapus catatan setoran ini?")) return;
+      const { error } = await db.from("transaksi_bulanan").delete().eq("id", id);
+      if (error) alert("Gagal menghapus: " + error.message);
+      else muatTransaksi();
+    }
+
+    async function hapusPengeluaran(id) {
+      if (!confirm("Hapus catatan pengeluaran ini?")) return;
+      const { error } = await db.from("pengeluaran_kas").delete().eq("id", id);
+      if (error) alert("Gagal menghapus: " + error.message);
+      else muatPengeluaran();
     }
 
     function hitungBelumBayar(bulan, jenis, q) {
@@ -604,23 +797,23 @@
           return `
             <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="font-semibold text-sm text-slate-900 truncate">${a.nama_lengkap}${panggilan}</div>
-                <div class="text-xs text-slate-500 truncate">📍 ${a.domisili_bali}</div>
+                <div class="font-semibold text-sm text-slate-900 truncate">${escapeHTML(a.nama_lengkap)}${escapeHTML(panggilan)}</div>
+                <div class="text-xs text-slate-500 truncate">📍 ${escapeHTML(a.domisili_bali)}</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="salinPesanWA('${a.id}', this)"
+                <button type="button" onclick="salinPesanWA('${escapeHTML(a.id)}', this)"
                   class="text-xs font-medium bg-white text-slate-700 border border-slate-300 px-2.5 py-1.5 rounded-lg hover:bg-slate-50">
                   Salin Pesan
                 </button>
                 ${
                   linkWA
-                    ? `<a href="${linkWA}" target="_blank"
+                    ? `<a href="${escapeHTML(linkWA)}" target="_blank"
                         class="text-xs font-medium bg-white text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-lg hover:bg-emerald-50">
                         WA
                       </a>`
                     : ""
                 }
-                <button type="button" onclick="pilihCepatAnggota('${a.id}')"
+                <button type="button" onclick="pilihCepatAnggota('${escapeHTML(a.id)}')"
                   class="text-xs font-semibold bg-rose-600 text-white px-2.5 py-1.5 rounded-lg hover:bg-rose-700">
                   Catat
                 </button>
@@ -706,10 +899,10 @@
             <div>
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <h3 class="font-bold text-slate-900 text-base">${p.judul_pengeluaran}</h3>
-                  <p class="text-xs text-slate-500">Periode: ${p.bulan_periode} &bull; Tgl: ${p.tanggal_keluar}</p>
+                  <h3 class="font-bold text-slate-900 text-base">${escapeHTML(p.judul_pengeluaran)}</h3>
+                  <p class="text-xs text-slate-500">Periode: ${escapeHTML(p.bulan_periode)} &bull; Tgl: ${escapeHTML(p.tanggal_keluar)}</p>
                 </div>
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 shrink-0">${p.kategori}</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 shrink-0">${escapeHTML(p.kategori)}</span>
               </div>
 
               <div class="mt-2 flex items-center justify-between">
@@ -717,11 +910,11 @@
                 <span class="text-xs text-slate-400">Kas Keluar</span>
               </div>
 
-              ${p.catatan ? `<p class="text-xs text-slate-400 italic mt-1.5">"${p.catatan}"</p>` : ""}
+              ${p.catatan ? `<p class="text-xs text-slate-400 italic mt-1.5">"${escapeHTML(p.catatan)}"</p>` : ""}
             </div>
 
             <div class="pt-2 border-t border-slate-100 flex justify-end">
-              <button onclick="hapusPengeluaran('${p.id}')" class="text-xs text-red-500 hover:underline">
+              <button type="button" onclick="hapusPengeluaran('${escapeHTML(p.id)}')" class="text-xs text-red-500 hover:underline">
                 Hapus Pengeluaran
               </button>
             </div>
@@ -742,33 +935,33 @@
         .map((t) => {
           const namaAnggota = t.anggota_komunitas?.nama_lengkap || "Anggota Terhapus";
           const panggilan = t.anggota_komunitas?.nama_panggilan ? ` (${t.anggota_komunitas.nama_panggilan})` : "";
-          const badgeJenis =
-            t.jenis === "Arisan"
-              ? "bg-blue-50 text-blue-700"
-              : "bg-emerald-50 text-emerald-700";
+          const domisili = t.anggota_komunitas?.domisili_bali || "-";
+          const badgeJenis = t.jenis === "Arisan"
+            ? "bg-blue-50 text-blue-700"
+            : "bg-emerald-50 text-emerald-700";
 
           return `
             <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-2.5">
               <div>
                 <div class="flex items-start justify-between gap-2">
                   <div>
-                    <h3 class="font-bold text-slate-900 text-base">${namaAnggota}${panggilan}</h3>
-                    <p class="text-xs text-slate-500">Periode: ${t.bulan_periode} &bull; Tgl: ${t.tanggal_bayar}</p>
+                    <h3 class="font-bold text-slate-900 text-base">${escapeHTML(namaAnggota)}${escapeHTML(panggilan)}</h3>
+                    <p class="text-xs text-slate-500">📍 ${escapeHTML(domisili)} &bull; Periode: ${escapeHTML(t.bulan_periode)}</p>
                   </div>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${badgeJenis}">${t.jenis}</span>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${badgeJenis} shrink-0">${escapeHTML(t.jenis)}</span>
                 </div>
 
                 <div class="mt-2 flex items-center justify-between">
                   <span class="text-base font-bold text-slate-900">${formatRupiah(t.nominal)}</span>
-                  <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-medium">${t.status_bayar}</span>
+                  <span class="text-xs font-medium text-slate-600">${escapeHTML(t.status_bayar)} &bull; ${escapeHTML(t.tanggal_bayar)}</span>
                 </div>
 
-                ${t.catatan ? `<p class="text-xs text-slate-400 italic mt-1.5">"${t.catatan}"</p>` : ""}
+                ${t.catatan ? `<p class="text-xs text-slate-400 italic mt-1.5">"${escapeHTML(t.catatan)}"</p>` : ""}
               </div>
 
               <div class="pt-2 border-t border-slate-100 flex justify-end">
-                <button onclick="hapusTransaksi('${t.id}')" class="text-xs text-red-500 hover:underline">
-                  Hapus Catatan
+                <button type="button" onclick="hapusTransaksi('${escapeHTML(t.id)}')" class="text-xs text-red-500 hover:underline">
+                  Hapus Setoran
                 </button>
               </div>
             </div>
@@ -777,120 +970,37 @@
         .join("");
     }
 
-    formTransaksi.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      btnSimpan.disabled = true;
-      btnSimpan.textContent = "Menyimpan...";
-
-      const payload = {
-        anggota_id: selectAnggota.value,
-        jenis: document.getElementById("jenis").value,
-        bulan_periode: document.getElementById("bulan_periode").value,
-        nominal: Number(document.getElementById("nominal").value),
-        status_bayar: document.getElementById("status_bayar").value,
-        tanggal_bayar: document.getElementById("tanggal_bayar").value,
-        catatan: document.getElementById("catatan").value.trim() || null,
-      };
-
-      const { error } = await db.from("transaksi_bulanan").insert([payload]);
-
-      btnSimpan.disabled = false;
-      btnSimpan.textContent = "Simpan Catatan Setoran";
-
-      if (error) {
-        alert("Gagal menyimpan setoran: " + error.message);
-        return;
-      }
-
-      document.getElementById("nominal").value = "";
-      document.getElementById("catatan").value = "";
-      muatTransaksi();
-    });
-
-    formPengeluaran.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      btnSimpanPengeluaran.disabled = true;
-      btnSimpanPengeluaran.textContent = "Menyimpan...";
-
-      const payload = {
-        judul_pengeluaran: document.getElementById("judul_pengeluaran").value.trim(),
-        kategori: document.getElementById("kategori_pengeluaran").value,
-        bulan_periode: document.getElementById("bulan_pengeluaran").value,
-        nominal: Number(document.getElementById("nominal_pengeluaran").value),
-        tanggal_keluar: document.getElementById("tanggal_keluar").value,
-        catatan: document.getElementById("catatan_pengeluaran").value.trim() || null,
-      };
-
-      const { error } = await db.from("pengeluaran_kas").insert([payload]);
-
-      btnSimpanPengeluaran.disabled = false;
-      btnSimpanPengeluaran.textContent = "Simpan Pengeluaran Kas";
-
-      if (error) {
-        alert("Gagal menyimpan pengeluaran: " + error.message);
-        return;
-      }
-
-      document.getElementById("judul_pengeluaran").value = "";
-      document.getElementById("nominal_pengeluaran").value = "";
-      document.getElementById("catatan_pengeluaran").value = "";
-      muatPengeluaran();
-    });
-
-    async function hapusTransaksi(id) {
-      if (!confirm("Hapus catatan setoran ini?")) return;
-      const { error } = await db.from("transaksi_bulanan").delete().eq("id", id);
-      if (error) alert("Gagal menghapus: " + error.message);
-      else muatTransaksi();
-    }
-
-    async function hapusPengeluaran(id) {
-      if (!confirm("Hapus catatan pengeluaran kas ini?")) return;
-      const { error } = await db.from("pengeluaran_kas").delete().eq("id", id);
-      if (error) alert("Gagal menghapus: " + error.message);
-      else muatPengeluaran();
-    }
-
     function exportRekapCSV() {
-      const sumberSetoran = transaksiTersaring.length > 0 || filterBulan.value || filterJenis.value || cariNama.value
-        ? transaksiTersaring
-        : semuaTransaksi;
-
-      const sumberKeluar = pengeluaranTersaring.length > 0 || filterBulan.value || filterJenis.value || cariNama.value
-        ? pengeluaranTersaring
-        : semuaPengeluaran;
-
-      const header = ["Tipe Arus", "Keterangan / Anggota", "Jenis / Kategori", "Periode Bulan", "Nominal (Rp)", "Status", "Tanggal", "Catatan"];
-      const rowsSetoran = sumberSetoran.map((t) => [
-        "Masuk",
-        t.anggota_komunitas?.nama_lengkap || "",
+      const header = ["Tipe", "Nama / Keperluan", "Jenis / Kategori", "Periode", "Nominal", "Status", "Tanggal", "Catatan"];
+      const rowsSetoran = transaksiTersaring.map((t) => [
+        "Setoran",
+        t.anggota_komunitas?.nama_lengkap || "Anggota",
         t.jenis,
         t.bulan_periode,
-        Number(t.nominal || 0),
+        t.nominal,
         t.status_bayar,
         t.tanggal_bayar,
         t.catatan || "",
       ]);
-
-      const rowsKeluar = sumberKeluar.map((p) => [
-        "Keluar",
+      const rowsKeluar = pengeluaranTersaring.map((p) => [
+        "Pengeluaran",
         p.judul_pengeluaran,
         p.kategori,
         p.bulan_periode,
         -Math.abs(Number(p.nominal || 0)),
-        "Tercatat",
+        "Keluar",
         p.tanggal_keluar,
         p.catatan || "",
       ]);
 
       const csvContent = "data:text/csv;charset=utf-8,"
         + [header, ...rowsSetoran, ...rowsKeluar]
-          .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
-          .join("\n");
+            .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+            .join("\n");
 
       const link = document.createElement("a");
       link.setAttribute("href", encodeURI(csvContent));
-      link.setAttribute("download", "rekap-kas-arisan-komunitas.csv");
+      link.setAttribute("download", "rekap-kas-arisan-natatoto-bali.csv");
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
