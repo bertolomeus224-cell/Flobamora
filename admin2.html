@@ -3,151 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Admin — Natatoto Bali</title>
+  <title>Portal Keluarga Natatoto Bali</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen pb-16">
+<body class="bg-[#f6f1ea] text-stone-800 min-h-screen pb-16">
 
-  <!-- Layar Login Pengurus -->
-  <div id="box-login" class="max-w-sm mx-auto pt-16 px-4">
-    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-      <h1 class="text-xl font-bold text-slate-900">Login Pengurus Natatoto Bali</h1>
-      <p class="text-xs text-slate-500">Masuk untuk mengunggah informasi, foto kegiatan, dan mengelola data anggota.</p>
-      <form id="form-login" class="space-y-3">
-        <input type="email" id="login-email" required placeholder="Email Pengurus"
-          class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
-        <input type="password" id="login-password" required placeholder="Password"
-          class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
-        <button type="submit"
-          class="w-full bg-[#3d0c14] hover:bg-red-950 text-amber-200 font-semibold py-3 rounded-xl transition">
-          Masuk
-        </button>
-      </form>
-      <a href="index.html" class="block text-center text-xs text-blue-600 pt-2">&larr; Kembali ke Halaman Informasi</a>
-    </div>
-  </div>
-
-  <!-- Dashboard Admin -->
-  <div id="box-admin" class="hidden max-w-5xl mx-auto p-4 space-y-6">
-    <header class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-      <div>
-        <h1 class="font-bold text-lg text-slate-900">Panel Admin Natatoto Bali</h1>
-        <p class="text-xs text-slate-500">Unggah informasi &amp; foto kegiatan serta kelola data anggota.</p>
+  <!-- Navigasi Atas -->
+  <header class="bg-[#3d0c14] text-amber-50 border-b-4 border-amber-400">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-400 text-[#3d0c14] font-black text-base flex items-center justify-center shadow">
+          NB
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-amber-300 font-semibold">Portal Komunitas</p>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">KELUARGA NATATOTO BALI</h1>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <a href="index.html" class="bg-stone-100 text-stone-700 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-stone-200">
-          Lihat Web Info
+
+      <nav class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <a href="#aturan-rapat" class="bg-white/10 hover:bg-white/20 text-amber-100 px-3 py-2 rounded-xl transition">
+          Hasil Rapat
         </a>
-        <a href="kas-arisan.html" class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-emerald-100">
+        <a href="#galeri-kegiatan" class="bg-white/10 hover:bg-white/20 text-amber-100 px-3 py-2 rounded-xl transition">
+          Info &amp; Galeri
+        </a>
+        <a href="kartu-anggota.html" class="bg-amber-400 hover:bg-amber-300 text-stone-950 px-3 py-2 rounded-xl transition">
+          Kartu Anggota
+        </a>
+        <a href="kas-arisan.html" class="bg-emerald-400 hover:bg-emerald-300 text-stone-950 px-3 py-2 rounded-xl transition">
           Kas &amp; Arisan
         </a>
-        <button type="button" onclick="logout()" class="bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-slate-300">
-          Keluar
-        </button>
+        <a href="admin.html" class="bg-stone-900 hover:bg-stone-950 text-amber-200 border border-amber-300/30 px-3 py-2 rounded-xl transition">
+          Panel Admin
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- Ringkasan Hasil Rapat Sabtu, 5 Desember 2026 -->
+    <section id="aturan-rapat" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">
+            Keputusan Rapat Keluarga
+          </span>
+          <h2 class="text-xl font-extrabold text-stone-900 mt-1.5">
+            Hasil Rapat — Sabtu, 5 Desember 2026
+          </h2>
+          <p class="text-xs text-stone-500 mt-0.5">
+            Pedoman kepengurusan, jadwal pertemuan, perhitungan kepala, iuran, dan suka duka Natatoto Bali.
+          </p>
+        </div>
+        <span class="text-xs font-semibold text-stone-500">05 Des 2026</span>
       </div>
-    </header>
 
-    <!-- Bagian Unggah Informasi & Multi-Foto Kegiatan -->
-    <section class="bg-white p-5 rounded-2xl shadow-sm border border-amber-200 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-bold text-slate-900">Unggah Informasi &amp; Foto Kegiatan</h2>
-          <p class="text-xs text-slate-500">Bisa memilih satu atau beberapa foto sekaligus.</p>
-        </div>
-        <span class="text-xs font-semibold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">
-          Galeri &amp; Info
-        </span>
-      </div>
-
-      <form id="form-upload-kegiatan" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Judul Kegiatan / Informasi *</label>
-          <input type="text" id="judul_kegiatan" required placeholder="Contoh: Kumpul & Arisan Keluarga Natatoto Bali"
-            class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Kategori *</label>
-          <select id="kategori_kegiatan" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white">
-            <option value="Kumpul Rutin">Kumpul Rutin</option>
-            <option value="Arisan">Arisan</option>
-            <option value="Budaya & Silaturahmi">Budaya &amp; Silaturahmi</option>
-            <option value="Sosial & Duka">Sosial &amp; Duka</option>
-            <option value="Pengumuman">Pengumuman</option>
-          </select>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Susunan Pengurus & Pendamping -->
+        <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">
+            1. Susunan Pengurus &amp; Pendamping
+          </h3>
+          <ul class="text-sm text-stone-700 space-y-1.5">
+            <li><span class="font-semibold text-stone-900">Pendamping:</span> Om Berto</li>
+            <li><span class="font-semibold text-stone-900">Ketua:</span> Andi</li>
+            <li>
+              <span class="font-semibold text-stone-900">Sekretaris:</span> Anita
+              <span class="text-xs text-stone-500">(didampingi Nona Erni bila berhalangan)</span>
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Bendahara:</span> Rolin
+              <span class="text-xs text-stone-500">(didampingi Azi Mira bila berhalangan)</span>
+            </li>
+          </ul>
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Kegiatan *</label>
-          <input type="date" id="tanggal_kegiatan" required
-            class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
+        <!-- Pertemuan, Aturan Kepala & Nominal -->
+        <div class="bg-amber-50/50 border border-amber-200/80 rounded-2xl p-4 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">
+            2. Jadwal, Perhitungan Kepala &amp; Nominal
+          </h3>
+          <ul class="text-sm text-stone-700 space-y-1.5">
+            <li><span class="font-semibold text-stone-900">Pertemuan:</span> Wajib setiap <span class="font-semibold">minggu kedua</span>.</li>
+            <li><span class="font-semibold text-stone-900">Sistem Perhitungan:</span> Iuran &amp; suka duka berlaku <span class="font-semibold">per kepala</span>.</li>
+            <li><span class="font-semibold text-stone-900">Sudah Menikah:</span> Dihitung <span class="font-semibold">1 kepala</span>.</li>
+            <li><span class="font-semibold text-stone-900">Kakak Beradik Kandung:</span> Tetap dihitung <span class="font-semibold">per kepala</span> masing-masing.</li>
+            <li><span class="font-semibold text-stone-900">Iuran:</span> <span class="font-bold text-stone-900">Rp 5.000</span> / kepala.</li>
+            <li>
+              <span class="font-semibold text-stone-900">Suka Duka:</span> <span class="font-bold text-stone-900">Rp 10.000</span> / kepala
+              <span class="text-xs text-amber-900/80">(masih disesuaikan dengan kondisi keuangan &amp; belum difinalkan)</span>.
+            </li>
+          </ul>
         </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Lokasi (Opsional)</label>
-          <input type="text" id="lokasi_kegiatan" placeholder="Contoh: Denpasar / Kuta"
-            class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Pilih Foto (Bisa Banyak Sekaligus)</label>
-          <input type="file" id="foto_kegiatan" accept="image/*" multiple
-            class="w-full text-xs border border-slate-300 rounded-xl px-3 py-2 bg-slate-50" />
-          <p id="info-foto-admin" class="text-[11px] text-slate-500 mt-1">Belum ada foto dipilih.</p>
-        </div>
-
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-medium text-slate-600 mb-1">Deskripsi / Cerita Kegiatan *</label>
-          <textarea id="deskripsi_kegiatan" rows="3" required placeholder="Tuliskan isi informasi atau ringkasan kegiatan..."
-            class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5"></textarea>
-        </div>
-
-        <div class="sm:col-span-2">
-          <button type="submit" id="btn-upload-kegiatan"
-            class="w-full bg-[#3d0c14] hover:bg-red-950 text-amber-200 font-semibold py-3 rounded-xl transition">
-            Publikasikan Info &amp; Foto
-          </button>
-        </div>
-      </form>
-
-      <!-- Daftar Postingan Kegiatan untuk Kelola/Hapus -->
-      <div class="pt-3 border-t border-slate-100 space-y-2.5">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-          Postingan Kegiatan Tersimpan (<span id="jumlah-postingan-admin">0</span>)
-        </h3>
-        <div id="list-kegiatan-admin" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
     </section>
 
-    <!-- Bagian Kelola Data Anggota -->
-    <section class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+    <!-- Daftar Anggota Singkat & Pendaftaran -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-bold text-slate-900">
-          Data Anggota Terdaftar (<span id="jumlah-anggota">0</span>)
-        </h2>
-        <input type="text" id="cari-anggota" placeholder="Cari nama, domisili, atau WA..."
-          class="text-sm border border-slate-300 rounded-xl px-3.5 py-2 w-full sm:w-64" />
+        <div>
+          <h2 class="text-lg font-bold text-stone-900">Daftar Anggota Terdaftar (<span id="jumlah-anggota-portal">0</span>)</h2>
+          <p class="text-xs text-stone-500">Data anggota aktif perantauan Natatoto Bali.</p>
+        </div>
+        <a href="kartu-anggota.html" class="text-xs font-semibold text-[#3d0c14] hover:underline">
+          Lihat &amp; Unduh Kartu Anggota &rarr;
+        </a>
       </div>
-
-      <div id="list-anggota" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <div id="daftar-anggota-portal" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
+
+    <!-- Informasi & Galeri Kegiatan -->
+    <section id="galeri-kegiatan" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-stone-900">Informasi &amp; Galeri Kegiatan</h2>
+          <p class="text-xs text-stone-500">Dokumentasi pertemuan, arisan, dan kegiatan kebersamaan Natatoto Bali.</p>
+        </div>
+        <a href="admin.html" class="text-xs font-semibold text-amber-800 hover:underline">
+          + Unggah Info / Foto
+        </a>
+      </div>
+      <div id="galeri-kegiatan-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Modal Lightbox Foto -->
+  <div id="modal-lightbox" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4" onclick="tutupLightbox()">
+    <div class="max-w-3xl w-full space-y-2" onclick="event.stopPropagation()">
+      <div class="flex justify-end">
+        <button type="button" onclick="tutupLightbox()" class="text-white text-2xl font-bold px-2">&times;</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Preview foto kegiatan" class="w-full max-h-[80vh] object-contain rounded-2xl bg-black" />
+      <p id="lightbox-caption" class="text-center text-xs text-amber-100"></p>
+    </div>
   </div>
 
   <script src="config.js"></script>
   <script>
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    let semuaAnggota = [];
-    let semuaPostingan = [];
-
-    const formLogin = document.getElementById("form-login");
-    const formUploadKegiatan = document.getElementById("form-upload-kegiatan");
-    const inputFotoKegiatan = document.getElementById("foto_kegiatan");
-    const infoFotoAdmin = document.getElementById("info-foto-admin");
-    const listKegiatanAdmin = document.getElementById("list-kegiatan-admin");
-    const listAnggota = document.getElementById("list-anggota");
-    const cariAnggota = document.getElementById("cari-anggota");
 
     function escapeHTML(teks) {
       return String(teks || "")
@@ -158,217 +155,99 @@
         .replace(/'/g, "&#39;");
     }
 
-    inputFotoKegiatan.addEventListener("change", () => {
-      const jumlah = inputFotoKegiatan.files ? inputFotoKegiatan.files.length : 0;
-      if (jumlah === 0) infoFotoAdmin.textContent = "Belum ada foto dipilih.";
-      else if (jumlah === 1) infoFotoAdmin.textContent = `1 foto dipilih: ${inputFotoKegiatan.files[0].name}`;
-      else infoFotoAdmin.textContent = `${jumlah} foto dipilih sekaligus.`;
-    });
-
-    async function cekSesi() {
-      const { data: { session } } = await db.auth.getSession();
-      if (session) {
-        document.getElementById("box-login").classList.add("hidden");
-        document.getElementById("box-admin").classList.remove("hidden");
-        document.getElementById("tanggal_kegiatan").value = new Date().toISOString().slice(0, 10);
-        await Promise.all([muatPostinganAdmin(), muatAnggota()]);
-      }
+    function bukaLightbox(url, caption) {
+      document.getElementById("lightbox-img").src = url;
+      document.getElementById("lightbox-caption").textContent = caption || "";
+      document.getElementById("modal-lightbox").classList.remove("hidden");
     }
 
-    formLogin.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
-      const { error } = await db.auth.signInWithPassword({ email, password });
+    function tutupLightbox() {
+      document.getElementById("modal-lightbox").classList.add("hidden");
+      document.getElementById("lightbox-img").removeAttribute("src");
+    }
+
+    async function muatAnggotaPortal() {
+      const { data, error } = await db
+        .from("anggota_komunitas")
+        .select("*")
+        .order("nama_lengkap", { ascending: true });
+
+      const wadah = document.getElementById("daftar-anggota-portal");
+      const counter = document.getElementById("jumlah-anggota-portal");
+
       if (error) {
-        alert("Login gagal: " + error.message);
+        wadah.innerHTML = `<p class="text-xs text-rose-600 col-span-full">Gagal memuat anggota: ${escapeHTML(error.message)}</p>`;
         return;
       }
-      cekSesi();
-    });
 
-    async function logout() {
-      await db.auth.signOut();
-      location.reload();
+      const daftar = data || [];
+      counter.textContent = daftar.length;
+
+      if (daftar.length === 0) {
+        wadah.innerHTML = `<p class="text-xs text-stone-500 col-span-full bg-stone-50 p-4 rounded-2xl">Belum ada data anggota terdaftar.</p>`;
+        return;
+      }
+
+      wadah.innerHTML = daftar.map((a) => `
+        <div class="border border-stone-200 rounded-2xl p-3.5 bg-stone-50/70">
+          <p class="font-bold text-sm text-stone-900">${escapeHTML(a.nama_lengkap)}</p>
+          <p class="text-xs text-stone-500 mt-0.5">${escapeHTML(a.domisili_bali || "-")} &bull; ${escapeHTML(a.asal_daerah || "-")}</p>
+        </div>
+      `).join("");
     }
 
-    async function muatPostinganAdmin() {
+    async function muatKegiatanPortal() {
       const { data, error } = await db
         .from("kegiatan_natatoto")
         .select("*")
         .order("tanggal_kegiatan", { ascending: false })
         .order("created_at", { ascending: false });
 
+      const wadah = document.getElementById("galeri-kegiatan-list");
       if (error) {
-        listKegiatanAdmin.innerHTML = `<p class="text-xs text-rose-600 col-span-full">Gagal memuat postingan: ${escapeHTML(error.message)}</p>`;
+        wadah.innerHTML = `<p class="text-xs text-rose-600 col-span-full">Gagal memuat kegiatan: ${escapeHTML(error.message)}</p>`;
         return;
       }
 
-      semuaPostingan = data || [];
-      document.getElementById("jumlah-postingan-admin").textContent = semuaPostingan.length;
-
-      if (semuaPostingan.length === 0) {
-        listKegiatanAdmin.innerHTML = `<p class="text-xs text-slate-500 col-span-full bg-slate-50 p-4 rounded-xl">Belum ada informasi atau foto yang diunggah.</p>`;
+      const daftar = data || [];
+      if (daftar.length === 0) {
+        wadah.innerHTML = `<p class="text-xs text-stone-500 col-span-full bg-stone-50 p-4 rounded-2xl">Belum ada informasi atau foto kegiatan yang dipublikasikan.</p>`;
         return;
       }
 
-      listKegiatanAdmin.innerHTML = semuaPostingan.map((p) => {
-        const jumlahFoto = Array.isArray(p.foto_urls) && p.foto_urls.length > 0
-          ? p.foto_urls.length
-          : (p.foto_url ? 1 : 0);
+      wadah.innerHTML = daftar.map((item) => {
+        const fotoList = Array.isArray(item.foto_urls) && item.foto_urls.length > 0
+          ? item.foto_urls
+          : (item.foto_url ? [item.foto_url] : []);
+
+        const galeriHTML = fotoList.length > 0
+          ? `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
+              ${fotoList.map((u) => `
+                <button type="button" onclick="bukaLightbox('${escapeHTML(u)}', '${escapeHTML(item.judul)}')"
+                  class="aspect-video rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
+                  <img src="${escapeHTML(u)}" alt="${escapeHTML(item.judul)}" class="w-full h-full object-cover" />
+                </button>
+              `).join("")}
+            </div>`
+          : "";
 
         return `
-          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 flex flex-col justify-between gap-2">
-            <div>
-              <div class="flex items-center justify-between gap-2 text-xs">
-                <span class="font-semibold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full">${escapeHTML(p.kategori)}</span>
-                <span class="text-slate-400">${escapeHTML(p.tanggal_kegiatan)} &bull; ${jumlahFoto} foto</span>
-              </div>
-              <h4 class="font-bold text-sm text-slate-900 mt-1.5">${escapeHTML(p.judul)}</h4>
-              <p class="text-xs text-slate-600 line-clamp-2 mt-1">${escapeHTML(p.deskripsi)}</p>
+          <article class="border border-stone-200 rounded-2xl p-4 bg-stone-50/60 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">${escapeHTML(item.kategori)}</span>
+              <span class="text-stone-400">${escapeHTML(item.tanggal_kegiatan)}</span>
             </div>
-            <div class="flex justify-end pt-1">
-              <button type="button" onclick="hapusPostingan('${escapeHTML(p.id)}')" class="text-xs text-rose-600 hover:underline">
-                Hapus
-              </button>
-            </div>
-          </div>
+            <h3 class="font-bold text-base text-stone-900">${escapeHTML(item.judul)}</h3>
+            ${item.lokasi ? `<p class="text-xs text-stone-500">Lokasi: ${escapeHTML(item.lokasi)}</p>` : ""}
+            <p class="text-sm text-stone-700 whitespace-pre-line">${escapeHTML(item.deskripsi)}</p>
+            ${galeriHTML}
+          </article>
         `;
       }).join("");
     }
 
-    async function insertKegiatanAman(payloadUtama) {
-      const { error } = await db.from("kegiatan_natatoto").insert([payloadUtama]);
-      if (!error) return;
-
-      const pesanError = (error.message || "").toLowerCase();
-      const kolomBelumAda =
-        pesanError.includes("foto_urls") || pesanError.includes("schema cache");
-
-      if (!kolomBelumAda) {
-        throw new Error("Gagal menyimpan informasi: " + error.message);
-      }
-
-      const { foto_urls, ...payloadTanpaArray } = payloadUtama;
-      const { error: fallbackError } = await db
-        .from("kegiatan_natatoto")
-        .insert([payloadTanpaArray]);
-
-      if (fallbackError) {
-        throw new Error("Gagal menyimpan informasi: " + fallbackError.message);
-      }
-    }
-
-    formUploadKegiatan.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("btn-upload-kegiatan");
-      btn.disabled = true;
-      btn.textContent = "Mengunggah...";
-
-      try {
-        const files = Array.from(inputFotoKegiatan.files || []);
-        const urls = [];
-
-        for (let i = 0; i < files.length; i++) {
-          const file = files[i];
-          btn.textContent = `Mengunggah (${i + 1}/${files.length})...`;
-          const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-          const namaFile = `${Date.now()}-${i}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-
-          const { error: errUp } = await db.storage.from("foto-kegiatan").upload(namaFile, file);
-          if (errUp) throw new Error(`Gagal upload foto ke-${i + 1}: ${errUp.message}`);
-
-          const { data: pub } = db.storage.from("foto-kegiatan").getPublicUrl(namaFile);
-          if (pub?.publicUrl) urls.push(pub.publicUrl);
-        }
-
-        const payload = {
-          judul: document.getElementById("judul_kegiatan").value.trim(),
-          kategori: document.getElementById("kategori_kegiatan").value,
-          tanggal_kegiatan: document.getElementById("tanggal_kegiatan").value,
-          lokasi: document.getElementById("lokasi_kegiatan").value.trim() || null,
-          deskripsi: document.getElementById("deskripsi_kegiatan").value.trim(),
-          foto_url: urls[0] || null,
-          foto_urls: urls,
-        };
-
-        await insertKegiatanAman(payload);
-
-        formUploadKegiatan.reset();
-        infoFotoAdmin.textContent = "Belum ada foto dipilih.";
-        document.getElementById("tanggal_kegiatan").value = new Date().toISOString().slice(0, 10);
-        await muatPostinganAdmin();
-      } catch (err) {
-        alert(err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Publikasikan Info & Foto";
-      }
-    });
-
-    async function hapusPostingan(id) {
-      if (!confirm("Hapus postingan kegiatan ini?")) return;
-      const { error } = await db.from("kegiatan_natatoto").delete().eq("id", id);
-      if (error) alert("Gagal menghapus: " + error.message);
-      else muatPostinganAdmin();
-    }
-
-    async function muatAnggota() {
-      const { data, error } = await db
-        .from("anggota_komunitas")
-        .select("*")
-        .order("nama_lengkap", { ascending: true });
-
-      if (error) {
-        listAnggota.innerHTML = `<p class="text-xs text-rose-600 col-span-full">Gagal memuat anggota: ${escapeHTML(error.message)}</p>`;
-        return;
-      }
-
-      semuaAnggota = data || [];
-      renderAnggota();
-    }
-
-    function renderAnggota() {
-      const q = cariAnggota.value.toLowerCase().trim();
-      const hasil = semuaAnggota.filter((a) =>
-        !q ||
-        (a.nama_lengkap || "").toLowerCase().includes(q) ||
-        (a.domisili_bali || "").toLowerCase().includes(q) ||
-        (a.no_wa || "").toLowerCase().includes(q)
-      );
-
-      document.getElementById("jumlah-anggota").textContent = hasil.length;
-
-      if (hasil.length === 0) {
-        listAnggota.innerHTML = `<p class="text-xs text-slate-500 col-span-full bg-slate-50 p-4 rounded-xl">Tidak ada data anggota yang cocok.</p>`;
-        return;
-      }
-
-      listAnggota.innerHTML = hasil.map((a) => `
-        <div class="border border-slate-200 rounded-xl p-3.5 bg-white flex items-start justify-between gap-2">
-          <div>
-            <div class="font-bold text-sm text-slate-900">
-              ${escapeHTML(a.nama_lengkap)} ${a.nama_panggilan ? `<span class="font-normal text-slate-500">(${escapeHTML(a.nama_panggilan)})</span>` : ""}
-            </div>
-            <div class="text-xs text-slate-500 mt-0.5">📍 ${escapeHTML(a.domisili_bali)} &bull; WA: ${escapeHTML(a.no_wa || "-")}</div>
-          </div>
-          <button type="button" onclick="hapusAnggota('${escapeHTML(a.id)}')" class="text-xs text-rose-600 hover:underline shrink-0">
-            Hapus
-          </button>
-        </div>
-      `).join("");
-    }
-
-    async function hapusAnggota(id) {
-      if (!confirm("Hapus data anggota ini?")) return;
-      const { error } = await db.from("anggota_komunitas").delete().eq("id", id);
-      if (error) alert("Gagal menghapus: " + error.message);
-      else muatAnggota();
-    }
-
-    cariAnggota.addEventListener("input", renderAnggota);
-
-    cekSesi();
+    muatAnggotaPortal();
+    muatKegiatanPortal();
   </script>
 </body>
 </html>
