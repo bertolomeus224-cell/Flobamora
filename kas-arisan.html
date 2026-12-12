@@ -24,7 +24,7 @@
           Masuk
         </button>
       </form>
-      <a href="index.html" class="block text-center text-xs text-blue-600 pt-2">&larr; Kembali ke Portal Natatoto Bali</a>
+      <a href="admin2.html" class="block text-center text-xs text-blue-600 pt-2">&larr; Kembali ke Portal Natatoto Bali</a>
     </div>
   </div>
 
@@ -36,7 +36,7 @@
         <p class="text-xs text-slate-500">Bendahara: Rolin (didampingi Azi Mira) &bull; Pertemuan Wajib Minggu Ke-2</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <a href="index.html" class="bg-stone-100 text-stone-700 text-xs font-medium px-3 py-2 rounded-lg hover:bg-stone-200">
+        <a href="admin2.html" class="bg-stone-100 text-stone-700 text-xs font-medium px-3 py-2 rounded-lg hover:bg-stone-200">
           Portal Info
         </a>
         <a href="admin.html" class="bg-blue-50 text-blue-700 text-xs font-medium px-3 py-2 rounded-lg hover:bg-blue-100">
@@ -760,68 +760,177 @@
         return cocokBulan && cocokJenis && dianggapBayar;
       });
 
-      const idSudahBayar = new Set(transaksiPeriode.map((t) => t.anggota_id));
+      const idSudahBayar = new Set(
+        transaksiPeriode.map((t) => String(t.anggota_id))
+      );
 
-      anggotaBelumBayar = anggotaAktif.filter((a) => {
-        const sudah = idSudahBayar.has(a.id);
-        if (sudah) return false;
-
-        const nama = (a.nama_lengkap || "").toLowerCase();
-        const panggilan = (a.nama_panggilan || "").toLowerCase();
-        const domisili = (a.domisili_bali || "").toLowerCase();
-        return !q || nama.includes(q) || panggilan.includes(q) || domisili.includes(q);
+      return anggotaAktif.filter((a) => {
+        if (idSudahBayar.has(String(a.id))) return false;
+        if (!q) return true;
+        return (
+          (a.nama_lengkap || "").toLowerCase().includes(q) ||
+          (a.nama_panggilan && a.nama_panggilan.toLowerCase().includes(q)) ||
+          (a.domisili_bali || "").toLowerCase().includes(q) ||
+          (a.no_wa && a.no_wa.toLowerCase().includes(q))
+        );
       });
+    }
 
-      const labelJenis = jenis ? `Jenis: ${jenis}` : "Semua Jenis (Kas & Arisan)";
-      const labelBulan = bulan ? `Periode: ${bulan}` : "Semua Periode";
-      const infoPeriodeEl = document.getElementById("info-periode-belum-bayar");
-      if (infoPeriodeEl) {
-        infoPeriodeEl.textContent = `${labelBulan} • ${labelJenis}`;
-      }
+    function renderBelumBayar(daftar) {
+      anggotaBelumBayar = daftar;
+      document.getElementById("badge-belum-bayar").textContent = daftar.length;
+      document.getElementById("info-periode-belum-bayar").textContent =
+        `Periode: ${formatPeriodeTeks(filterBulan.value)} • Anggota aktif belum tercatat bayar`;
 
-      const badgeBelumBayarEl = document.getElementById("badge-belum-bayar");
-      if (badgeBelumBayarEl) {
-        badgeBelumBayarEl.textContent = anggotaBelumBayar.length;
-      }
-
-      if (anggotaBelumBayar.length === 0) {
-        containerBelumBayar.innerHTML = `<p class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 col-span-full">Semua anggota aktif sudah tercatat membayar pada filter ini.</p>`;
+      if (daftar.length === 0) {
+        containerBelumBayar.innerHTML = `<p class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 p-3 rounded-xl col-span-full">Semua anggota aktif sudah tercatat membayar pada periode/filter ini.</p>`;
         return;
       }
 
-      containerBelumBayar.innerHTML = anggotaBelumBayar
-        .map((a) => {
-          const panggilan = a.nama_panggilan ? ` (${a.nama_panggilan})` : "";
-          const linkWA = formatLinkWA(a.no_wa);
-
-          return `
-            <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="font-semibold text-sm text-slate-900 truncate">${escapeHTML(a.nama_lengkap)}${escapeHTML(panggilan)}</div>
-                <div class="text-xs text-slate-500 truncate">📍 ${escapeHTML(a.domisili_bali)}</div>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="salinPesanWA('${escapeHTML(a.id)}', this)"
-                  class="text-xs font-medium bg-white text-slate-700 border border-slate-300 px-2.5 py-1.5 rounded-lg hover:bg-slate-50">
-                  Salin Pesan
-                </button>
-                ${
-                  linkWA
-                    ? `<a href="${escapeHTML(linkWA)}" target="_blank"
-                        class="text-xs font-medium bg-white text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-lg hover:bg-emerald-50">
-                        WA
-                      </a>`
-                    : ""
-                }
-                <button type="button" onclick="pilihCepatAnggota('${escapeHTML(a.id)}')"
-                  class="text-xs font-semibold bg-rose-600 text-white px-2.5 py-1.5 rounded-lg hover:bg-rose-700">
-                  Catat
-                </button>
-              </div>
+      containerBelumBayar.innerHTML = daftar.map((a) => {
+        const linkWA = formatLinkWA(a.no_wa);
+        return `
+          <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/70 flex flex-col justify-between gap-2">
+            <div>
+              <p class="font-bold text-sm text-slate-900">
+                ${escapeHTML(a.nama_lengkap)}
+                ${a.nama_panggilan ? `<span class="font-normal text-slate-500">(${escapeHTML(a.nama_panggilan)})</span>` : ""}
+              </p>
+              <p class="text-xs text-slate-500 mt-0.5">${escapeHTML(a.domisili_bali)} • ${escapeHTML(a.no_wa || "Tanpa WA")}</p>
             </div>
-          `;
-        })
-        .join("");
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button type="button" onclick="pilihCepatAnggota('${escapeHTML(a.id)}')"
+                class="text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 px-2.5 py-1 rounded-lg">
+                Catat Bayar
+              </button>
+              <button type="button" onclick="salinPesanWA('${escapeHTML(a.id)}', this)"
+                class="text-xs font-medium bg-amber-50 text-amber-800 hover:bg-amber-100 px-2.5 py-1 rounded-lg">
+                Salin Pesan
+              </button>
+              ${
+                linkWA
+                  ? `<a href="${escapeHTML(linkWA)}" target="_blank"
+                      class="text-xs font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-2.5 py-1 rounded-lg">
+                      WA
+                    </a>`
+                  : ""
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRingkasan(daftarTransaksi, daftarPengeluaran) {
+      const kasMasuk = daftarTransaksi
+        .filter((t) => t.jenis === "Kas" && t.status_bayar !== "Belum Bayar")
+        .reduce((acc, t) => acc + Number(t.nominal || 0), 0);
+
+      const pengeluaranKas = daftarPengeluaran
+        .reduce((acc, p) => acc + Number(p.nominal || 0), 0);
+
+      const saldoBersih = kasMasuk - pengeluaranKas;
+
+      const totalArisan = daftarTransaksi
+        .filter((t) => t.jenis === "Arisan" && t.status_bayar !== "Belum Bayar")
+        .reduce((acc, t) => acc + Number(t.nominal || 0), 0);
+
+      document.getElementById("total-kas").textContent = formatRupiah(kasMasuk);
+      document.getElementById("total-pengeluaran").textContent = formatRupiah(pengeluaranKas);
+      document.getElementById("saldo-kas-bersih").textContent = formatRupiah(saldoBersih);
+      document.getElementById("total-arisan").textContent = formatRupiah(totalArisan);
+    }
+
+    function renderTransaksi(daftar) {
+      document.getElementById("jumlah-transaksi").textContent = daftar.length;
+      const container = document.getElementById("list-transaksi");
+
+      if (daftar.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full bg-white p-6 rounded-2xl border border-slate-200 text-center">Belum ada data setoran yang sesuai filter.</p>`;
+        return;
+      }
+
+      container.innerHTML = daftar.map((t) => {
+        const anggota = t.anggota_komunitas || {};
+        const namaAnggota = anggota.nama_lengkap || "Anggota";
+        const panggilan = anggota.nama_panggilan ? ` (${anggota.nama_panggilan})` : "";
+        const warnaJenis = t.jenis === "Kas"
+          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+          : "bg-blue-50 text-blue-700 border-blue-200";
+        const warnaStatus = t.status_bayar === "Lunas"
+          ? "bg-emerald-100 text-emerald-800"
+          : t.status_bayar === "Cicil"
+            ? "bg-amber-100 text-amber-800"
+            : "bg-rose-100 text-rose-800";
+
+        return `
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">
+                  ${escapeHTML(namaAnggota)}${escapeHTML(panggilan)}
+                </h3>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${warnaJenis}">
+                  ${escapeHTML(t.jenis)}
+                </span>
+              </div>
+              <p class="text-lg font-extrabold text-slate-900 mt-1">${formatRupiah(t.nominal)}</p>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Periode: <strong>${escapeHTML(formatPeriodeTeks(t.bulan_periode))}</strong> • Bayar: ${escapeHTML(t.tanggal_bayar || "-")}
+              </p>
+              ${anggota.domisili_bali ? `<p class="text-xs text-slate-500">Domisili: ${escapeHTML(anggota.domisili_bali)}</p>` : ""}
+              ${t.catatan ? `<p class="text-xs text-slate-600 italic mt-1">"${escapeHTML(t.catatan)}"</p>` : ""}
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${warnaStatus}">
+                ${escapeHTML(t.status_bayar)}
+              </span>
+              <button type="button" onclick="hapusTransaksi('${escapeHTML(t.id)}')"
+                class="text-xs text-rose-600 hover:underline">
+                Hapus
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPengeluaran(daftar) {
+      document.getElementById("jumlah-pengeluaran").textContent = daftar.length;
+      const container = document.getElementById("list-pengeluaran");
+
+      if (daftar.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full bg-white p-6 rounded-2xl border border-slate-200 text-center">Belum ada catatan pengeluaran kas yang sesuai filter.</p>`;
+        return;
+      }
+
+      container.innerHTML = daftar.map((p) => {
+        return `
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-rose-200 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHTML(p.judul_pengeluaran)}</h3>
+                <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2.5 py-0.5 rounded-full shrink-0">
+                  ${escapeHTML(p.kategori)}
+                </span>
+              </div>
+              <p class="text-lg font-extrabold text-rose-700 mt-1">-${formatRupiah(p.nominal)}</p>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Periode: <strong>${escapeHTML(formatPeriodeTeks(p.bulan_periode))}</strong> • Keluar: ${escapeHTML(p.tanggal_keluar || "-")}
+              </p>
+              ${p.catatan ? `<p class="text-xs text-slate-600 italic mt-1">"${escapeHTML(p.catatan)}"</p>` : ""}
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex justify-end">
+              <button type="button" onclick="hapusPengeluaran('${escapeHTML(p.id)}')"
+                class="text-xs text-rose-600 hover:underline">
+                Hapus
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function terapkanFilter() {
@@ -830,145 +939,34 @@
       const q = cariNama.value.toLowerCase().trim();
 
       transaksiTersaring = semuaTransaksi.filter((t) => {
-        const nama = (t.anggota_komunitas?.nama_lengkap || "").toLowerCase();
-        const panggilan = (t.anggota_komunitas?.nama_panggilan || "").toLowerCase();
-        const domisili = (t.anggota_komunitas?.domisili_bali || "").toLowerCase();
-
         const cocokBulan = !bulan || t.bulan_periode === bulan;
         const cocokJenis = !jenis || t.jenis === jenis;
-        const cocokNama = !q || nama.includes(q) || panggilan.includes(q) || domisili.includes(q);
-
-        return cocokBulan && cocokJenis && cocokNama;
-      });
-
-      pengeluaranTersaring = semuaPengeluaran.filter((p) => {
-        const judul = (p.judul_pengeluaran || "").toLowerCase();
-        const kategori = (p.kategori || "").toLowerCase();
-        const catatan = (p.catatan || "").toLowerCase();
-
-        const cocokBulan = !bulan || p.bulan_periode === bulan;
-        const cocokJenis = !jenis || jenis === "Kas";
-        const cocokTeks = !q || judul.includes(q) || kategori.includes(q) || catatan.includes(q);
-
+        const nama = (t.anggota_komunitas?.nama_lengkap || "").toLowerCase();
+        const panggilan = (t.anggota_komunitas?.nama_panggilan || "").toLowerCase();
+        const catatan = (t.catatan || "").toLowerCase();
+        const cocokTeks = !q || nama.includes(q) || panggilan.includes(q) || catatan.includes(q);
         return cocokBulan && cocokJenis && cocokTeks;
       });
 
-      hitungBelumBayar(bulan, jenis, q);
-      updateRingkasan(transaksiTersaring, pengeluaranTersaring);
-      renderPengeluaran(pengeluaranTersaring);
+      pengeluaranTersaring = semuaPengeluaran.filter((p) => {
+        const cocokBulan = !bulan || p.bulan_periode === bulan;
+        const cocokJenis = jenis !== "Arisan";
+        const judul = (p.judul_pengeluaran || "").toLowerCase();
+        const kategori = (p.kategori || "").toLowerCase();
+        const catatan = (p.catatan || "").toLowerCase();
+        const cocokTeks = !q || judul.includes(q) || kategori.includes(q) || catatan.includes(q);
+        return cocokBulan && cocokJenis && cocokTeks;
+      });
+
+      renderRingkasan(transaksiTersaring, pengeluaranTersaring);
+      renderBelumBayar(hitungBelumBayar(bulan, jenis, q));
       renderTransaksi(transaksiTersaring);
+      renderPengeluaran(pengeluaranTersaring);
     }
 
-    function updateRingkasan(daftarTransaksi, daftarPengeluaran) {
-      const totalKasMasuk = daftarTransaksi
-        .filter((item) => item.jenis === "Kas" && item.status_bayar !== "Belum Bayar")
-        .reduce((acc, item) => acc + Number(item.nominal || 0), 0);
-
-      const totalPengeluaranKas = daftarPengeluaran
-        .reduce((acc, item) => acc + Number(item.nominal || 0), 0);
-
-      const saldoKasBersih = totalKasMasuk - totalPengeluaranKas;
-
-      const totalArisan = daftarTransaksi
-        .filter((item) => item.jenis === "Arisan" && item.status_bayar !== "Belum Bayar")
-        .reduce((acc, item) => acc + Number(item.nominal || 0), 0);
-
-      const saldoEl = document.getElementById("saldo-kas-bersih");
-      document.getElementById("total-kas").textContent = formatRupiah(totalKasMasuk);
-      document.getElementById("total-pengeluaran").textContent = formatRupiah(totalPengeluaranKas);
-      saldoEl.textContent = formatRupiah(saldoKasBersih);
-      saldoEl.className = `text-lg sm:text-xl font-bold mt-1 ${
-        saldoKasBersih < 0 ? "text-rose-700" : "text-emerald-800"
-      }`;
-      document.getElementById("total-arisan").textContent = formatRupiah(totalArisan);
-      document.getElementById("jumlah-transaksi").textContent = daftarTransaksi.length;
-      document.getElementById("jumlah-pengeluaran").textContent = daftarPengeluaran.length;
-    }
-
-    function renderPengeluaran(daftar) {
-      const container = document.getElementById("list-pengeluaran");
-
-      if (daftar.length === 0) {
-        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full text-center py-6 bg-white rounded-2xl border border-slate-200">Belum ada pengeluaran kas pada filter ini.</p>`;
-        return;
-      }
-
-      container.innerHTML = daftar
-        .map((p) => `
-          <div class="bg-white p-4 rounded-2xl shadow-sm border border-rose-100 flex flex-col justify-between space-y-2.5">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h3 class="font-bold text-slate-900 text-base">${escapeHTML(p.judul_pengeluaran)}</h3>
-                  <p class="text-xs text-slate-500">Periode: ${escapeHTML(p.bulan_periode)} &bull; Tgl: ${escapeHTML(p.tanggal_keluar)}</p>
-                </div>
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 shrink-0">${escapeHTML(p.kategori)}</span>
-              </div>
-
-              <div class="mt-2 flex items-center justify-between">
-                <span class="text-base font-bold text-rose-700">-${formatRupiah(p.nominal)}</span>
-                <span class="text-xs text-slate-400">Kas Keluar</span>
-              </div>
-
-              ${p.catatan ? `<p class="text-xs text-slate-400 italic mt-1.5">"${escapeHTML(p.catatan)}"</p>` : ""}
-            </div>
-
-            <div class="pt-2 border-t border-slate-100 flex justify-end">
-              <button type="button" onclick="hapusPengeluaran('${escapeHTML(p.id)}')" class="text-xs text-red-500 hover:underline">
-                Hapus Pengeluaran
-              </button>
-            </div>
-          </div>
-        `)
-        .join("");
-    }
-
-    function renderTransaksi(daftar) {
-      const container = document.getElementById("list-transaksi");
-
-      if (daftar.length === 0) {
-        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full text-center py-8 bg-white rounded-2xl border border-slate-200">Belum ada catatan setoran pada filter ini.</p>`;
-        return;
-      }
-
-      container.innerHTML = daftar
-        .map((t) => {
-          const namaAnggota = t.anggota_komunitas?.nama_lengkap || "Anggota Terhapus";
-          const panggilan = t.anggota_komunitas?.nama_panggilan ? ` (${t.anggota_komunitas.nama_panggilan})` : "";
-          const domisili = t.anggota_komunitas?.domisili_bali || "-";
-          const badgeJenis = t.jenis === "Arisan"
-            ? "bg-blue-50 text-blue-700"
-            : "bg-emerald-50 text-emerald-700";
-
-          return `
-            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-2.5">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 class="font-bold text-slate-900 text-base">${escapeHTML(namaAnggota)}${escapeHTML(panggilan)}</h3>
-                    <p class="text-xs text-slate-500">📍 ${escapeHTML(domisili)} &bull; Periode: ${escapeHTML(t.bulan_periode)}</p>
-                  </div>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${badgeJenis} shrink-0">${escapeHTML(t.jenis)}</span>
-                </div>
-
-                <div class="mt-2 flex items-center justify-between">
-                  <span class="text-base font-bold text-slate-900">${formatRupiah(t.nominal)}</span>
-                  <span class="text-xs font-medium text-slate-600">${escapeHTML(t.status_bayar)} &bull; ${escapeHTML(t.tanggal_bayar)}</span>
-                </div>
-
-                ${t.catatan ? `<p class="text-xs text-slate-400 italic mt-1.5">"${escapeHTML(t.catatan)}"</p>` : ""}
-              </div>
-
-              <div class="pt-2 border-t border-slate-100 flex justify-end">
-                <button type="button" onclick="hapusTransaksi('${escapeHTML(t.id)}')" class="text-xs text-red-500 hover:underline">
-                  Hapus Setoran
-                </button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
+    filterBulan.addEventListener("change", terapkanFilter);
+    filterJenis.addEventListener("change", terapkanFilter);
+    cariNama.addEventListener("input", terapkanFilter);
 
     function exportRekapCSV() {
       const header = ["Tipe", "Nama / Keperluan", "Jenis / Kategori", "Periode", "Nominal", "Status", "Tanggal", "Catatan"];
@@ -979,7 +977,7 @@
         t.bulan_periode,
         t.nominal,
         t.status_bayar,
-        t.tanggal_bayar,
+        t.tanggal_bayar || "",
         t.catatan || "",
       ]);
       const rowsKeluar = pengeluaranTersaring.map((p) => [
@@ -989,7 +987,7 @@
         p.bulan_periode,
         -Math.abs(Number(p.nominal || 0)),
         "Keluar",
-        p.tanggal_keluar,
+        p.tanggal_keluar || "",
         p.catatan || "",
       ]);
 
@@ -1000,15 +998,11 @@
 
       const link = document.createElement("a");
       link.setAttribute("href", encodeURI(csvContent));
-      link.setAttribute("download", "rekap-kas-arisan-natatoto-bali.csv");
+      link.setAttribute("download", `rekap-kas-arisan-natatoto-bali-${filterBulan.value || "semua"}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
     }
-
-    filterBulan.addEventListener("change", terapkanFilter);
-    filterJenis.addEventListener("change", terapkanFilter);
-    cariNama.addEventListener("input", terapkanFilter);
 
     cekSesi();
   </script>
