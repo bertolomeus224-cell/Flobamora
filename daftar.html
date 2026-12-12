@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Pendataan Anggota - Keluarga Besar Nagekeo Bali</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    /* Latar belakang bernuansa tenun ikat Nagekeo (merah marun, hitam, emas) */
+    .bg-tenun-nagekeo {
+      background-color: #2b0a0d;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(245, 158, 11, 0.14) 0px,
+          rgba(245, 158, 11, 0.14) 2px,
+          transparent 2px,
+          transparent 10px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(153, 27, 27, 0.45) 10px,
+          rgba(153, 27, 27, 0.45) 26px,
+          rgba(17, 24, 39, 0.65) 26px,
+          rgba(17, 24, 39, 0.65) 32px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 4px,
+          transparent 4px,
+          transparent 12px
+        );
+    }
+
+    .header-tenun-nagekeo {
+      background:
+        linear-gradient(135deg, rgba(127, 29, 29, 0.94), rgba(15, 23, 42, 0.92)),
+        repeating-linear-gradient(
+          0deg,
+          rgba(251, 191, 36, 0.22) 0px,
+          rgba(251, 191, 36, 0.22) 2px,
+          transparent 2px,
+          transparent 8px
+        );
+    }
+  </style>
+</head>
+<body class="bg-tenun-nagekeo text-slate-800 min-h-screen antialiased">
+
+  <div class="max-w-md mx-auto min-h-screen bg-[#fffdfb] sm:my-6 sm:min-h-0 sm:rounded-2xl sm:shadow-2xl border border-amber-400/30 overflow-hidden flex flex-col">
+
+    <!-- Header Budaya Nagekeo -->
+    <div class="header-tenun-nagekeo text-white px-6 py-7 border-b-4 border-amber-400">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <span class="inline-block bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-medium px-2.5 py-1 rounded-full">
+          Formulir Resmi Anggota
+        </span>
+        <span class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">
+          Nagekeo &bull; Bali
+        </span>
+      </div>
+      <h1 class="text-xl font-bold leading-snug tracking-tight">Keluarga Besar Nagekeo Bali</h1>
+      <p class="text-amber-100/90 text-sm mt-1">
+        Silakan isi data diri Anda untuk pendataan &amp; koordinasi kegiatan komunitas di Bali.
+      </p>
+    </div>
+
+    <!-- Form Pendaftaran -->
+    <form id="form-pendaftaran" class="p-6 space-y-4 flex-1">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">
+          Nama Lengkap <span class="text-red-600">*</span>
+        </label>
+        <input type="text" id="nama_lengkap" required placeholder="Contoh: Yohanes Bere"
+          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">
+          Nama Panggilan
+        </label>
+        <input type="text" id="nama_panggilan" placeholder="Contoh: Yohan"
+          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">
+          Asal Daerah / Kabupaten <span class="text-red-600">*</span>
+        </label>
+        <input type="text" id="asal_daerah" required placeholder="Contoh: Mbay / Boawae, Nagekeo"
+          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">
+          Wilayah Domisili di Bali <span class="text-red-600">*</span>
+        </label>
+        <select id="wilayah_bali" required
+          class="w-full text-base border border-slate-300 rounded-xl px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700">
+          <option value="">-- Pilih Kabupaten / Kota --</option>
+          <option value="Denpasar">Kota Denpasar</option>
+          <option value="Badung">Kab. Badung (Kuta, Canggu, Jimbaran, dll)</option>
+          <option value="Gianyar">Kab. Gianyar (Ubud, Sukawati, dll)</option>
+          <option value="Tabanan">Kab. Tabanan</option>
+          <option value="Buleleng">Kab. Buleleng (Singaraja)</option>
+          <option value="Klungkung">Kab. Klungkung / Nusa Penida</option>
+          <option value="Karangasem">Kab. Karangasem</option>
+          <option value="Bangli">Kab. Bangli</option>
+          <option value="Jembrana">Kab. Jembrana (Negara)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">
+          Alamat Lengkap / Kos / Banjar <span class="text-red-600">*</span>
+        </label>
+        <input type="text" id="alamat_detail" required placeholder="Contoh: Jl. Tukad Badung, Renon"
+          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">
+          Nomor WhatsApp Aktif <span class="text-red-600">*</span>
+        </label>
+        <input type="tel" id="no_wa" required placeholder="Contoh: 081234567890"
+          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
+        <p id="pesan-wa" class="hidden text-xs mt-1.5 font-medium"></p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">
+          Pekerjaan / Tempat Kerja / Usaha
+        </label>
+        <input type="text" id="pekerjaan" placeholder="Contoh: Staff Hotel / Wiraswasta / Mahasiswa"
+          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">
+          Catatan Tambahan (Opsional)
+        </label>
+        <textarea id="catatan" rows="2" placeholder="Info darurat atau saran kegiatan..."
+          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700"></textarea>
+      </div>
+
+      <div class="pt-2">
+        <button type="submit" id="btn-submit"
+          class="w-full bg-red-800 active:bg-red-950 hover:bg-red-900 text-amber-50 font-semibold text-base py-3.5 rounded-xl shadow-md border border-amber-400/40 transition">
+          Kirim Data Anggota
+        </button>
+      </div>
+    </form>
+
+    <!-- Tampilan Sukses setelah Submit -->
+    <div id="layar-sukses" class="hidden p-8 text-center space-y-4 my-auto">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        &#10003;
+      </div>
+      <h2 class="text-xl font-bold text-slate-900">Terima Kasih!</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Data Anda berhasil tercatat di database <strong>Komunitas Anak Rantau Bali</strong>.
+      </p>
+      <button onclick="resetForm()"
+        class="mt-4 inline-block text-sm font-semibold text-red-800 hover:underline">
+        + Isi data anggota lain
+      </button>
+    </div>
+
+    <!-- Footer kecil -->
+    <div class="px-6 py-4 bg-amber-50/60 border-t border-amber-200/70 flex justify-between items-center text-xs text-slate-500">
+      <span>Data dilindungi pengurus</span>
+      <a href="admin.html" class="font-medium text-red-800 hover:underline">Login Pengurus</a>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const form = document.getElementById("form-pendaftaran");
+    const layarSukses = document.getElementById("layar-sukses");
+    const btnSubmit = document.getElementById("btn-submit");
+    const inputWA = document.getElementById("no_wa");
+    const pesanWA = document.getElementById("pesan-wa");
+
+    function normalisasiWA(nomor) {
+      let clean = (nomor || "").replace(/\D/g, "");
+      if (clean.startsWith("0")) clean = "62" + clean.slice(1);
+      return clean;
+    }
+
+    function tampilkanPesanWA(teks, tipe = "error") {
+      pesanWA.textContent = teks;
+      pesanWA.classList.remove("hidden", "text-red-600", "text-emerald-600", "text-slate-500");
+      if (tipe === "error") pesanWA.classList.add("text-red-600");
+      else if (tipe === "ok") pesanWA.classList.add("text-emerald-600");
+      else pesanWA.classList.add("text-slate-500");
+    }
+
+    async function cekDuplikatWA(nomorMentah) {
+      const bersih = normalisasiWA(nomorMentah);
+      if (bersih.length < 9) {
+        pesanWA.classList.add("hidden");
+        return false;
+      }
+
+      const { data, error } = await db.rpc("cek_wa_terdaftar", {
+        nomor_input: bersih,
+      });
+
+      if (error) {
+        console.error("Gagal mengecek nomor WA:", error);
+        return false;
+      }
+
+      if (data === true) {
+        tampilkanPesanWA(
+          "Nomor WhatsApp ini sudah terdaftar. Jika ingin mengubah data, hubungi pengurus.",
+          "error"
+        );
+        return true;
+      }
+
+      tampilkanPesanWA("Nomor WhatsApp tersedia.", "ok");
+      return false;
+    }
+
+    inputWA.addEventListener("blur", () => {
+      cekDuplikatWA(inputWA.value);
+    });
+
+    inputWA.addEventListener("input", () => {
+      pesanWA.classList.add("hidden");
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Memeriksa nomor WA...";
+
+      const nomorBersih = normalisasiWA(inputWA.value);
+      if (nomorBersih.length < 9) {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Kirim Data Anggota";
+        tampilkanPesanWA("Masukkan nomor WhatsApp aktif yang valid.", "error");
+        inputWA.focus();
+        return;
+      }
+
+      const sudahAda = await cekDuplikatWA(nomorBersih);
+      if (sudahAda) {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Kirim Data Anggota";
+        inputWA.focus();
+        return;
+      }
+
+      btnSubmit.textContent = "Menyimpan data...";
+      const wilayah = document.getElementById("wilayah_bali").value;
+      const alamat = document.getElementById("alamat_detail").value.trim();
+
+      const payload = {
+        nama_lengkap: document.getElementById("nama_lengkap").value.trim(),
+        nama_panggilan: document.getElementById("nama_panggilan").value.trim() || null,
+        asal_daerah: document.getElementById("asal_daerah").value.trim(),
+        domisili_bali: `${wilayah} - ${alamat}`,
+        no_wa: nomorBersih,
+        pekerjaan: document.getElementById("pekerjaan").value.trim() || null,
+        status_keaktifan: "Aktif",
+        catatan: document.getElementById("catatan").value.trim() || null,
+      };
+
+      const { error } = await db.from("anggota_komunitas").insert([payload]);
+
+      btnSubmit.disabled = false;
+      btnSubmit.textContent = "Kirim Data Anggota";
+
+      if (error) {
+        alert("Gagal mengirim data: " + error.message);
+        return;
+      }
+
+      form.classList.add("hidden");
+      layarSukses.classList.remove("hidden");
+    });
+
+    function resetForm() {
+      form.reset();
+      pesanWA.classList.add("hidden");
+      layarSukses.classList.add("hidden");
+      form.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
