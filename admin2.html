@@ -7,48 +7,113 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="bg-[#f6f1ea] text-stone-800 min-h-screen pb-16">
+<body class="bg-[#f2f4f7] text-stone-800 min-h-screen pb-16">
 
-  <!-- Navigasi Atas -->
-  <header class="bg-[#3d0c14] text-amber-50 border-b-4 border-amber-400">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-amber-400 text-[#3d0c14] font-black text-base flex items-center justify-center shadow">
-          NB
-        </div>
-        <div>
-          <p class="text-[10px] uppercase tracking-[0.2em] text-amber-300 font-semibold">Portal Komunitas</p>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">KELUARGA NATATOTO BALI</h1>
+  <!-- Header Utama Bergaya Portal Resmi -->
+  <header class="bg-[#151517] text-white border-b-4 border-amber-400">
+    <div class="max-w-6xl mx-auto px-4 pt-3 pb-0">
+      <!-- Baris Atas: Logo, Pencarian & Jadwal Rutin -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-3">
+        <a href="admin2.html" class="flex items-center gap-3.5 group">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#3d0c14] border-2 border-amber-400 text-amber-300 font-black text-xl sm:text-2xl flex items-center justify-center shadow-md shrink-0">
+            NB
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.22em] text-amber-300 font-bold">
+              Wadah Silaturahmi &bull; Rukun &bull; Solidaritas
+            </span>
+            <span class="block text-lg sm:text-2xl font-black tracking-tight text-white">
+              KELUARGA NATATOTO BALI
+            </span>
+            <span class="block text-[11px] text-stone-400">
+              Portal Informasi, Kepengurusan &amp; Galeri Kegiatan
+            </span>
+          </div>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
+          <div class="relative flex-1 sm:w-64">
+            <input type="text" id="cari-info-portal" oninput="renderGaleriTersaring()"
+              placeholder="Cari info, rapat, atau kegiatan..."
+              class="w-full text-xs sm:text-sm bg-[#26262a] text-white placeholder-stone-400 border border-stone-700 rounded-full pl-4 pr-9 py-2 focus:outline-none focus:border-amber-400" />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs">&#128269;</span>
+          </div>
+
+          <a href="#aturan-rapat" class="flex items-center gap-2 bg-[#232328] hover:bg-[#2e2e35] border border-stone-700 px-3 py-1.5 rounded-xl transition">
+            <span class="w-6 h-6 rounded-full bg-amber-400 text-[#151517] font-black text-xs flex items-center justify-center">
+              2
+            </span>
+            <div class="text-left leading-tight">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Minggu Ke-2</span>
+              <span class="block text-[10px] text-stone-300">Pertemuan Wajib</span>
+            </div>
+          </a>
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-        <a href="#struktur-organisasi" class="bg-white/10 hover:bg-white/20 text-amber-100 px-3 py-2 rounded-xl transition">
-          Struktur Organisasi
-        </a>
-        <a href="#aturan-rapat" class="bg-white/10 hover:bg-white/20 text-amber-100 px-3 py-2 rounded-xl transition">
-          Hasil Rapat
-        </a>
-        <a href="#galeri-kegiatan" class="bg-white/10 hover:bg-white/20 text-amber-100 px-3 py-2 rounded-xl transition">
-          Info &amp; Galeri
-        </a>
-        <a href="kartu-anggota.html" class="bg-amber-400 hover:bg-amber-300 text-stone-950 px-3 py-2 rounded-xl transition">
-          Kartu Anggota
-        </a>
-        <a href="kas-arisan.html" class="bg-emerald-400 hover:bg-emerald-300 text-stone-950 px-3 py-2 rounded-xl transition">
-          Kas &amp; Arisan
-        </a>
-        <a href="admin.html" class="bg-stone-900 hover:bg-stone-950 text-amber-200 border border-amber-300/30 px-3 py-2 rounded-xl transition">
-          Panel Admin
-        </a>
+      <!-- Baris Navigasi Menu -->
+      <nav class="flex flex-wrap items-center justify-between gap-2 bg-[#202024] border-t border-white/10 px-3 sm:px-5 py-2.5 rounded-t-2xl text-xs font-bold uppercase tracking-wider">
+        <div class="flex flex-wrap items-center gap-1 sm:gap-2.5">
+          <a href="#struktur-organisasi" class="px-2.5 py-1.5 rounded-lg text-stone-200 hover:text-amber-300 hover:bg-white/5 transition">
+            Struktur Organisasi
+          </a>
+          <a href="#aturan-rapat" class="px-2.5 py-1.5 rounded-lg text-stone-200 hover:text-amber-300 hover:bg-white/5 transition">
+            Hasil Rapat
+          </a>
+          <a href="#galeri-kegiatan" class="px-2.5 py-1.5 rounded-lg text-stone-200 hover:text-amber-300 hover:bg-white/5 transition">
+            Info &amp; Galeri
+          </a>
+          <a href="kartu-anggota.html" class="px-2.5 py-1.5 rounded-lg text-amber-300 hover:bg-white/5 transition">
+            Kartu Anggota
+          </a>
+          <a href="kas-arisan.html" class="px-2.5 py-1.5 rounded-lg text-emerald-300 hover:bg-white/5 transition">
+            Kas &amp; Arisan
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2 normal-case font-semibold">
+          <a href="admin.html" class="bg-amber-400 hover:bg-amber-300 text-stone-950 px-3 py-1.5 rounded-lg transition">
+            Panel Admin
+          </a>
+          <a href="index.html" class="bg-white/10 hover:bg-white/20 text-stone-200 px-3 py-1.5 rounded-lg transition">
+            Beranda
+          </a>
+        </div>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+  <!-- Banner Utama Lebar (Hero Showcase) -->
+  <section class="bg-gradient-to-r from-[#3d0c14] via-[#6b1522] to-[#b45309] text-white border-b border-amber-400/50">
+    <div class="max-w-6xl mx-auto px-4 py-7 sm:py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+      <div class="space-y-2 max-w-2xl">
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-amber-400 text-stone-950 px-3 py-1 rounded-full">
+          Hasil Rapat — Sabtu, 5 Desember 2026
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-snug">
+          Keluarga Natatoto Bali
+        </h1>
+        <p class="text-xs sm:text-sm text-amber-50/90 leading-relaxed">
+          Pertemuan wajib setiap <strong>minggu kedua</strong>. Iuran &amp; suka duka berlaku <strong>per kepala</strong>
+          (sudah menikah = <strong>1 kepala</strong>; kakak beradik kandung = <strong>per kepala</strong>):
+          Iuran <strong>Rp 5.000/kepala</strong> &bull; Suka Duka <strong>Rp 10.000/kepala</strong> <em>(masih menyesuaikan kondisi keuangan &amp; belum difinalkan)</em>.
+        </p>
+      </div>
+
+      <div class="bg-black/30 backdrop-blur-xs border border-amber-300/35 rounded-2xl p-4 w-full md:w-auto shrink-0 space-y-1.5 text-xs">
+        <p class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Susunan Pengurus</p>
+        <p><span class="text-amber-100/75">Pendamping:</span> <strong class="text-white">Om Berto</strong></p>
+        <p><span class="text-amber-100/75">Ketua:</span> <strong class="text-white">Andi</strong></p>
+        <p><span class="text-amber-100/75">Sekretaris:</span> <strong class="text-white">Anita</strong> <span class="text-amber-200/80">(Nona Erni)</span></p>
+        <p><span class="text-amber-100/75">Bendahara:</span> <strong class="text-white">Rolin</strong> <span class="text-amber-200/80">(Azi Mira)</span></p>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
 
     <!-- Struktur Organisasi Keluarga Natatoto Bali -->
-    <section id="struktur-organisasi" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200 space-y-5">
+    <section id="struktur-organisasi" class="bg-white rounded-2xl shadow-sm border border-stone-200 border-l-4 border-l-emerald-600 p-5 sm:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
         <div>
           <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">
@@ -112,7 +177,7 @@
     </section>
 
     <!-- Ringkasan Hasil Rapat Sabtu, 5 Desember 2026 -->
-    <section id="aturan-rapat" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200 space-y-5">
+    <section id="aturan-rapat" class="bg-white rounded-2xl shadow-sm border border-stone-200 border-l-4 border-l-amber-500 p-5 sm:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
         <div>
           <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">
@@ -169,8 +234,8 @@
     </section>
 
     <!-- Informasi & Galeri Kegiatan -->
-    <section id="galeri-kegiatan" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+    <section id="galeri-kegiatan" class="bg-white rounded-2xl shadow-sm border border-stone-200 border-l-4 border-l-[#3d0c14] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
         <div>
           <h2 class="text-lg font-bold text-stone-900">Informasi &amp; Galeri Kegiatan</h2>
           <p class="text-xs text-stone-500">Dokumentasi pertemuan, arisan, dan kegiatan kebersamaan Natatoto Bali.</p>
@@ -198,6 +263,7 @@
   <script src="config.js"></script>
   <script>
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let daftarKegiatanPortal = [];
 
     function escapeHTML(teks) {
       return String(teks || "")
@@ -219,20 +285,19 @@
       document.getElementById("lightbox-img").removeAttribute("src");
     }
 
-    async function muatKegiatanPortal() {
-      const { data, error } = await db
-        .from("kegiatan_natatoto")
-        .select("*")
-        .order("tanggal_kegiatan", { ascending: false })
-        .order("created_at", { ascending: false });
-
+    function renderGaleriTersaring() {
       const wadah = document.getElementById("galeri-kegiatan-list");
-      if (error) {
-        wadah.innerHTML = `<p class="text-xs text-rose-600 col-span-full">Gagal memuat kegiatan: ${escapeHTML(error.message)}</p>`;
-        return;
-      }
+      const q = (document.getElementById("cari-info-portal")?.value || "").toLowerCase().trim();
 
-      const daftar = data || [];
+      const daftar = !q
+        ? daftarKegiatanPortal
+        : daftarKegiatanPortal.filter((item) =>
+            (item.judul || "").toLowerCase().includes(q) ||
+            (item.kategori || "").toLowerCase().includes(q) ||
+            (item.lokasi || "").toLowerCase().includes(q) ||
+            (item.deskripsi || "").toLowerCase().includes(q)
+          );
+
       if (daftar.length === 0) {
         wadah.innerHTML = `<p class="text-xs text-stone-500 col-span-full bg-stone-50 p-4 rounded-2xl">Belum ada informasi atau foto kegiatan yang dipublikasikan.</p>`;
         return;
@@ -267,6 +332,23 @@
           </article>
         `;
       }).join("");
+    }
+
+    async function muatKegiatanPortal() {
+      const { data, error } = await db
+        .from("kegiatan_natatoto")
+        .select("*")
+        .order("tanggal_kegiatan", { ascending: false })
+        .order("created_at", { ascending: false });
+
+      const wadah = document.getElementById("galeri-kegiatan-list");
+      if (error) {
+        wadah.innerHTML = `<p class="text-xs text-rose-600 col-span-full">Gagal memuat kegiatan: ${escapeHTML(error.message)}</p>`;
+        return;
+      }
+
+      daftarKegiatanPortal = data || [];
+      renderGaleriTersaring();
     }
 
     muatKegiatanPortal();
