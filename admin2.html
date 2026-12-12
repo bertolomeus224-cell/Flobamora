@@ -168,11 +168,11 @@
     function bacaLocalStorage(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
-        if (!raw) return fallback;
+        if (raw === null) return [...fallback];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed : fallback;
+        return Array.isArray(parsed) ? parsed : [...fallback];
       } catch (_) {
-        return fallback;
+        return [...fallback];
       }
     }
 
@@ -303,8 +303,9 @@
           ? k.foto_urls
           : (k.foto_url ? [k.foto_url] : []);
 
+        const kelasGrid = galeri.length > 1 ? "grid-cols-2" : "grid-cols-1";
         const htmlFoto = galeri.length > 0
-          ? `<div class="grid grid-cols-${galeri.length > 1 ? "2" : "1"} gap-1.5 mb-3">
+          ? `<div class="grid ${kelasGrid} gap-1.5 mb-3">
                ${galeri.map((url) => `<img src="${escapeHTML(url)}" alt="${escapeHTML(k.judul)}" class="w-full h-40 object-cover rounded-xl bg-stone-100" />`).join("")}
              </div>`
           : "";
