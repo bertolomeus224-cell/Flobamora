@@ -3,267 +3,158 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Keluarga Natatoto Bali</title>
+  <title>Portal Info &amp; Struktur — Natatoto Bali</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .bg-tenun-nagekeo {
+      background-color: #26070c;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(245, 158, 11, 0.14) 0px,
+          rgba(245, 158, 11, 0.14) 2px,
+          transparent 2px,
+          transparent 10px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(127, 29, 29, 0.45) 10px,
+          rgba(127, 29, 29, 0.45) 26px,
+          rgba(15, 23, 42, 0.7) 26px,
+          rgba(15, 23, 42, 0.7) 32px
+        );
+    }
+  </style>
 </head>
-<body class="bg-[#f2f4f7] text-stone-800 min-h-screen pb-16">
+<body class="bg-tenun-nagekeo text-stone-800 min-h-screen pb-16">
 
-  <!-- Header Utama Bergaya Portal Resmi -->
-  <header class="bg-[#151517] text-white border-b-4 border-amber-400">
-    <div class="max-w-6xl mx-auto px-4 pt-3 pb-0">
-      <!-- Baris Atas: Logo, Pencarian & Jadwal Rutin -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-3">
-        <a href="admin2.html" class="flex items-center gap-3.5 group">
-          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#3d0c14] border-2 border-amber-400 text-amber-300 font-black text-xl sm:text-2xl flex items-center justify-center shadow-md shrink-0">
-            NB
-          </div>
-          <div>
-            <span class="block text-[10px] uppercase tracking-[0.22em] text-amber-300 font-bold">
-              Wadah Silaturahmi &bull; Rukun &bull; Solidaritas
-            </span>
-            <span class="block text-lg sm:text-2xl font-black tracking-tight text-white">
-              KELUARGA NATATOTO BALI
-            </span>
-            <span class="block text-[11px] text-stone-400">
-              Portal Informasi, Kepengurusan &amp; Galeri Kegiatan
-            </span>
-          </div>
-        </a>
+  <div class="max-w-4xl mx-auto px-4 pt-6 space-y-6">
 
-        <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
-          <div class="relative flex-1 sm:w-64">
-            <input type="text" id="cari-info-portal" oninput="renderGaleriTersaring()"
-              placeholder="Cari info, rapat, atau kegiatan..."
-              class="w-full text-xs sm:text-sm bg-[#26262a] text-white placeholder-stone-400 border border-stone-700 rounded-full pl-4 pr-9 py-2 focus:outline-none focus:border-amber-400" />
-            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs">&#128269;</span>
-          </div>
-
-          <a href="#aturan-rapat" class="flex items-center gap-2 bg-[#232328] hover:bg-[#2e2e35] border border-stone-700 px-3 py-1.5 rounded-xl transition">
-            <span class="w-6 h-6 rounded-full bg-amber-400 text-[#151517] font-black text-xs flex items-center justify-center">
-              2
-            </span>
-            <div class="text-left leading-tight">
-              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Minggu Ke-2</span>
-              <span class="block text-[10px] text-stone-300">Pertemuan Wajib</span>
-            </div>
-          </a>
+    <!-- Header Portal -->
+    <header class="bg-[#3d0c14] text-white rounded-3xl p-6 border-b-4 border-amber-400 shadow-lg space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-widest bg-amber-400/20 text-amber-200 border border-amber-300/40 px-3 py-1 rounded-full">
+            Portal Resmi Komunitas
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">
+            Keluarga Natatoto Bali
+          </h1>
+          <p class="text-xs sm:text-sm text-amber-100/90 mt-1">
+            Rukun &bull; Silaturahmi &bull; Solidaritas &mdash; Informasi kegiatan, hasil rapat, dan struktur organisasi.
+          </p>
         </div>
-      </div>
 
-      <!-- Baris Navigasi Menu -->
-      <nav class="flex flex-wrap items-center justify-between gap-2 bg-[#202024] border-t border-white/10 px-3 sm:px-5 py-2.5 rounded-t-2xl text-xs font-bold uppercase tracking-wider">
-        <div class="flex flex-wrap items-center gap-1 sm:gap-2.5">
-          <a href="#struktur-organisasi" class="px-2.5 py-1.5 rounded-lg text-stone-200 hover:text-amber-300 hover:bg-white/5 transition">
-            Struktur Organisasi
+        <nav class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <a href="index.html" class="bg-amber-400 hover:bg-amber-300 text-stone-950 px-3.5 py-2 rounded-xl transition">
+            + Daftar Anggota
           </a>
-          <a href="#aturan-rapat" class="px-2.5 py-1.5 rounded-lg text-stone-200 hover:text-amber-300 hover:bg-white/5 transition">
-            Hasil Rapat
-          </a>
-          <a href="#galeri-kegiatan" class="px-2.5 py-1.5 rounded-lg text-stone-200 hover:text-amber-300 hover:bg-white/5 transition">
-            Info &amp; Galeri
-          </a>
-          <a href="kartu-anggota.html" class="px-2.5 py-1.5 rounded-lg text-amber-300 hover:bg-white/5 transition">
+          <a href="kartu-anggota.html" class="bg-white/10 hover:bg-white/20 text-amber-100 px-3.5 py-2 rounded-xl transition">
             Kartu Anggota
           </a>
-          <a href="kas-arisan.html" class="px-2.5 py-1.5 rounded-lg text-emerald-300 hover:bg-white/5 transition">
+          <a href="kas-arisan.html" class="bg-white/10 hover:bg-white/20 text-amber-100 px-3.5 py-2 rounded-xl transition">
             Kas &amp; Arisan
           </a>
-        </div>
-
-        <div class="flex items-center gap-2 normal-case font-semibold">
-          <a href="admin.html" class="bg-amber-400 hover:bg-amber-300 text-stone-950 px-3 py-1.5 rounded-lg transition">
+          <a href="admin.html" class="bg-stone-900 hover:bg-stone-950 text-amber-300 border border-amber-400/30 px-3.5 py-2 rounded-xl transition">
             Panel Admin
           </a>
-          <a href="index.html" class="bg-white/10 hover:bg-white/20 text-stone-200 px-3 py-1.5 rounded-lg transition">
-            Beranda
-          </a>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Banner Utama Lebar (Hero Showcase) -->
-  <section class="bg-gradient-to-r from-[#3d0c14] via-[#6b1522] to-[#b45309] text-white border-b border-amber-400/50">
-    <div class="max-w-6xl mx-auto px-4 py-7 sm:py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-      <div class="space-y-2 max-w-2xl">
-        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-amber-400 text-stone-950 px-3 py-1 rounded-full">
-          Hasil Rapat — Sabtu, 5 Desember 2026
-        </span>
-        <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-snug">
-          Keluarga Natatoto Bali
-        </h1>
-        <p class="text-xs sm:text-sm text-amber-50/90 leading-relaxed">
-          Pertemuan wajib setiap <strong>minggu kedua</strong>. Iuran &amp; suka duka berlaku <strong>per kepala</strong>
-          (sudah menikah = <strong>1 kepala</strong>; kakak beradik kandung = <strong>per kepala</strong>):
-          Iuran <strong>Rp 5.000/kepala</strong> &bull; Suka Duka <strong>Rp 10.000/kepala</strong> <em>(masih menyesuaikan kondisi keuangan &amp; belum difinalkan)</em>.
-        </p>
+        </nav>
       </div>
+    </header>
 
-      <div class="bg-black/30 backdrop-blur-xs border border-amber-300/35 rounded-2xl p-4 w-full md:w-auto shrink-0 space-y-1.5 text-xs">
-        <p class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Susunan Pengurus</p>
-        <p><span class="text-amber-100/75">Pendamping:</span> <strong class="text-white">Om Berto</strong></p>
-        <p><span class="text-amber-100/75">Ketua:</span> <strong class="text-white">Andi</strong></p>
-        <p><span class="text-amber-100/75">Sekretaris:</span> <strong class="text-white">Anita</strong> <span class="text-amber-200/80">(Nona Erni)</span></p>
-        <p><span class="text-amber-100/75">Bendahara:</span> <strong class="text-white">Rolin</strong> <span class="text-amber-200/80">(Azi Mira)</span></p>
-      </div>
-    </div>
-  </section>
-
-  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
-
-    <!-- Struktur Organisasi Keluarga Natatoto Bali -->
-    <section id="struktur-organisasi" class="bg-white rounded-2xl shadow-sm border border-stone-200 border-l-4 border-l-emerald-600 p-5 sm:p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
+    <!-- Hasil Pertemuan / Rapat -->
+    <section class="bg-[#fffdfb] rounded-3xl p-6 shadow-md border border-amber-200/80 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
         <div>
-          <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">
-            Kepengurusan Natatoto Bali
-          </span>
-          <h2 class="text-xl font-extrabold text-stone-900 mt-1.5">
-            Struktur Organisasi
-          </h2>
-          <p class="text-xs text-stone-500 mt-0.5">
-            Susunan pengurus inti dan pendamping cadangan hasil rapat Sabtu, 5 Desember 2026.
-          </p>
+          <h2 class="text-lg font-bold text-stone-900">Hasil Pertemuan &amp; Rapat</h2>
+          <p class="text-xs text-stone-500">Keputusan rapat dan kesepakatan bersama yang dapat diperbarui dari panel admin.</p>
         </div>
-        <span class="text-xs font-semibold text-[#3d0c14] bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
-          Pertemuan Wajib: Minggu Ke-2
-        </span>
+        <a href="admin.html#kelola-rapat" class="text-xs font-semibold text-[#3d0c14] hover:underline">
+          Kelola di Admin &rarr;
+        </a>
       </div>
 
-      <!-- Jenjang Utama: Pendamping & Ketua -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-1">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Pendamping</p>
-          <p class="text-lg font-extrabold text-stone-900">Om Berto</p>
-          <p class="text-xs text-stone-600">Arahan, pertimbangan, dan penguatan kekeluargaan komunitas.</p>
-        </div>
-
-        <div class="bg-[#3d0c14] text-amber-50 border border-amber-400/50 rounded-2xl p-4 space-y-1">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Ketua</p>
-          <p class="text-lg font-extrabold text-white">Andi</p>
-          <p class="text-xs text-amber-100/85">Koordinasi pertemuan wajib minggu kedua dan pengambilan keputusan bersama.</p>
-        </div>
-      </div>
-
-      <!-- Bidang Administrasi & Keuangan beserta Pendamping Cadangan -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="bg-amber-50/50 border border-amber-200/80 rounded-2xl p-4 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-[#3d0c14]">Sekretaris</p>
-            <span class="text-[11px] font-semibold bg-white text-stone-700 border border-stone-200 px-2 py-0.5 rounded-full">
-              Administrasi
-            </span>
-          </div>
-          <p class="text-lg font-extrabold text-stone-900">Anita</p>
-          <p class="text-xs text-stone-600">
-            Didampingi <span class="font-semibold text-stone-900">Nona Erni</span> apabila berhalangan hadir.
-          </p>
-        </div>
-
-        <div class="bg-amber-50/50 border border-amber-200/80 rounded-2xl p-4 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-[#3d0c14]">Bendahara</p>
-            <span class="text-[11px] font-semibold bg-white text-stone-700 border border-stone-200 px-2 py-0.5 rounded-full">
-              Kas &amp; Arisan
-            </span>
-          </div>
-          <p class="text-lg font-extrabold text-stone-900">Rolin</p>
-          <p class="text-xs text-stone-600">
-            Didampingi <span class="font-semibold text-stone-900">Azi Mira</span> apabila berhalangan hadir.
-          </p>
-        </div>
-      </div>
+      <div id="list-rapat-portal" class="space-y-3"></div>
     </section>
 
-    <!-- Ringkasan Hasil Rapat Sabtu, 5 Desember 2026 -->
-    <section id="aturan-rapat" class="bg-white rounded-2xl shadow-sm border border-stone-200 border-l-4 border-l-amber-500 p-5 sm:p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
+    <!-- Struktur Organisasi -->
+    <section class="bg-[#fffdfb] rounded-3xl p-6 shadow-md border border-amber-200/80 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
         <div>
-          <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">
-            Keputusan Rapat Keluarga
-          </span>
-          <h2 class="text-xl font-extrabold text-stone-900 mt-1.5">
-            Hasil Rapat — Sabtu, 5 Desember 2026
-          </h2>
-          <p class="text-xs text-stone-500 mt-0.5">
-            Pedoman kepengurusan, jadwal pertemuan, perhitungan kepala, iuran, dan suka duka Natatoto Bali.
-          </p>
+          <h2 class="text-lg font-bold text-stone-900">Struktur Organisasi</h2>
+          <p class="text-xs text-stone-500">Susunan pengurus Natatoto Bali yang dapat diubah kapan saja oleh pengurus.</p>
         </div>
-        <span class="text-xs font-semibold text-stone-500">05 Des 2026</span>
+        <a href="admin.html#kelola-struktur" class="text-xs font-semibold text-[#3d0c14] hover:underline">
+          Edit Struktur &rarr;
+        </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Susunan Pengurus & Pendamping -->
-        <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-2.5">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">
-            1. Susunan Pengurus &amp; Pendamping
-          </h3>
-          <ul class="text-sm text-stone-700 space-y-1.5">
-            <li><span class="font-semibold text-stone-900">Pendamping:</span> Om Berto</li>
-            <li><span class="font-semibold text-stone-900">Ketua:</span> Andi</li>
-            <li>
-              <span class="font-semibold text-stone-900">Sekretaris:</span> Anita
-              <span class="text-xs text-stone-500">(didampingi Nona Erni bila berhalangan)</span>
-            </li>
-            <li>
-              <span class="font-semibold text-stone-900">Bendahara:</span> Rolin
-              <span class="text-xs text-stone-500">(didampingi Azi Mira bila berhalangan)</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Pertemuan, Aturan Kepala & Nominal -->
-        <div class="bg-amber-50/50 border border-amber-200/80 rounded-2xl p-4 space-y-2.5">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">
-            2. Jadwal, Perhitungan Kepala &amp; Nominal
-          </h3>
-          <ul class="text-sm text-stone-700 space-y-1.5">
-            <li><span class="font-semibold text-stone-900">Pertemuan:</span> Wajib setiap <span class="font-semibold">minggu kedua</span>.</li>
-            <li><span class="font-semibold text-stone-900">Sistem Perhitungan:</span> Iuran &amp; suka duka berlaku <span class="font-semibold">per kepala</span>.</li>
-            <li><span class="font-semibold text-stone-900">Sudah Menikah:</span> Dihitung <span class="font-semibold">1 kepala</span>.</li>
-            <li><span class="font-semibold text-stone-900">Kakak Beradik Kandung:</span> Tetap dihitung <span class="font-semibold">per kepala</span> masing-masing.</li>
-            <li><span class="font-semibold text-stone-900">Iuran:</span> <span class="font-bold text-stone-900">Rp 5.000</span> / kepala.</li>
-            <li>
-              <span class="font-semibold text-stone-900">Suka Duka:</span> <span class="font-bold text-stone-900">Rp 10.000</span> / kepala
-              <span class="text-xs text-amber-900/80">(masih disesuaikan dengan kondisi keuangan &amp; belum difinalkan)</span>.
-            </li>
-          </ul>
-        </div>
-      </div>
+      <div id="list-struktur-portal" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </section>
 
     <!-- Informasi & Galeri Kegiatan -->
-    <section id="galeri-kegiatan" class="bg-white rounded-2xl shadow-sm border border-stone-200 border-l-4 border-l-[#3d0c14] p-5 sm:p-6 space-y-4">
+    <section class="bg-[#fffdfb] rounded-3xl p-6 shadow-md border border-amber-200/80 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
         <div>
-          <h2 class="text-lg font-bold text-stone-900">Informasi &amp; Galeri Kegiatan</h2>
-          <p class="text-xs text-stone-500">Dokumentasi pertemuan, arisan, dan kegiatan kebersamaan Natatoto Bali.</p>
+          <h2 class="text-lg font-bold text-stone-900">Informasi &amp; Kegiatan Terbaru</h2>
+          <p class="text-xs text-stone-500">Dokumentasi kegiatan dan pengumuman komunitas.</p>
         </div>
-        <a href="admin.html" class="text-xs font-semibold text-amber-800 hover:underline">
-          + Unggah Info / Foto
-        </a>
+        <select id="filter-kategori-portal" onchange="renderKegiatanPortal()"
+          class="text-xs bg-stone-50 border border-stone-300 rounded-xl px-3 py-2">
+          <option value="">Semua Kategori</option>
+          <option value="Kumpul Rutin">Kumpul Rutin</option>
+          <option value="Arisan">Arisan</option>
+          <option value="Budaya & Silaturahmi">Budaya &amp; Silaturahmi</option>
+          <option value="Sosial & Duka">Sosial &amp; Duka</option>
+          <option value="Pengumuman">Pengumuman</option>
+        </select>
       </div>
-      <div id="galeri-kegiatan-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div id="list-kegiatan-portal" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-  </main>
-
-  <!-- Modal Lightbox Foto -->
-  <div id="modal-lightbox" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4" onclick="tutupLightbox()">
-    <div class="max-w-3xl w-full space-y-2" onclick="event.stopPropagation()">
-      <div class="flex justify-end">
-        <button type="button" onclick="tutupLightbox()" class="text-white text-2xl font-bold px-2">&times;</button>
-      </div>
-      <img id="lightbox-img" src="" alt="Preview foto kegiatan" class="w-full max-h-[80vh] object-contain rounded-2xl bg-black" />
-      <p id="lightbox-caption" class="text-center text-xs text-amber-100"></p>
-    </div>
   </div>
 
   <script src="config.js"></script>
   <script>
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    let daftarKegiatanPortal = [];
+
+    const STORAGE_KEY_RAPAT = "natatoto_hasil_rapat_v1";
+    const STORAGE_KEY_STRUKTUR = "natatoto_struktur_organisasi_v1";
+
+    const DEFAULT_RAPAT = [
+      {
+        id: "rapat-2026-12-05-1",
+        judul: "Pertemuan Wajib & Aturan Iuran Per Kepala",
+        tanggal_rapat: "2026-12-05",
+        status: "Disepakati",
+        poin_keputusan: "Pertemuan rutin ditetapkan wajib setiap Minggu Ke-2. Perhitungan berlaku per kepala: pasangan sudah menikah = 1 kepala, sedangkan kakak beradik kandung dihitung per kepala masing-masing. Iuran kas Rp 5.000 / kepala; Suka Duka Rp 10.000 / kepala (masih menyesuaikan kondisi keuangan & belum difinalkan)."
+      }
+    ];
+
+    const DEFAULT_STRUKTUR = [
+      {
+        id: "str-1",
+        jabatan: "Ketua / Koordinator",
+        nama_pengurus: "Pengurus Natatoto Bali",
+        wilayah_unit: "Bali",
+        keterangan: "Koordinasi umum & silaturahmi anggota",
+        urutan: 1
+      },
+      {
+        id: "str-2",
+        jabatan: "Bendahara",
+        nama_pengurus: "Rolin (didampingi Azi Mira)",
+        wilayah_unit: "Kas & Arisan",
+        keterangan: "Pengelolaan iuran kas, suka duka, dan arisan bulanan",
+        urutan: 2
+      }
+    ];
+
+    let dataRapat = [];
+    let dataStruktur = [];
+    let dataKegiatan = [];
 
     function escapeHTML(teks) {
       return String(teks || "")
@@ -274,84 +165,168 @@
         .replace(/'/g, "&#39;");
     }
 
-    function bukaLightbox(url, caption) {
-      document.getElementById("lightbox-img").src = url;
-      document.getElementById("lightbox-caption").textContent = caption || "";
-      document.getElementById("modal-lightbox").classList.remove("hidden");
+    function bacaLocalStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : fallback;
+      } catch (_) {
+        return fallback;
+      }
     }
 
-    function tutupLightbox() {
-      document.getElementById("modal-lightbox").classList.add("hidden");
-      document.getElementById("lightbox-img").removeAttribute("src");
+    function simpanLocalStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
     }
 
-    function renderGaleriTersaring() {
-      const wadah = document.getElementById("galeri-kegiatan-list");
-      const q = (document.getElementById("cari-info-portal")?.value || "").toLowerCase().trim();
+    async function muatRapatPortal() {
+      const lokal = bacaLocalStorage(STORAGE_KEY_RAPAT, DEFAULT_RAPAT);
+      try {
+        const { data, error } = await db
+          .from("rapat_natatoto")
+          .select("*")
+          .order("tanggal_rapat", { ascending: false });
 
-      const daftar = !q
-        ? daftarKegiatanPortal
-        : daftarKegiatanPortal.filter((item) =>
-            (item.judul || "").toLowerCase().includes(q) ||
-            (item.kategori || "").toLowerCase().includes(q) ||
-            (item.lokasi || "").toLowerCase().includes(q) ||
-            (item.deskripsi || "").toLowerCase().includes(q)
-          );
+        if (!error && Array.isArray(data) && data.length > 0) {
+          dataRapat = data;
+          simpanLocalStorage(STORAGE_KEY_RAPAT, dataRapat);
+        } else {
+          dataRapat = lokal;
+        }
+      } catch (_) {
+        dataRapat = lokal;
+      }
+      renderRapatPortal();
+    }
 
-      if (daftar.length === 0) {
-        wadah.innerHTML = `<p class="text-xs text-stone-500 col-span-full bg-stone-50 p-4 rounded-2xl">Belum ada informasi atau foto kegiatan yang dipublikasikan.</p>`;
+    function renderRapatPortal() {
+      const container = document.getElementById("list-rapat-portal");
+      if (!dataRapat || dataRapat.length === 0) {
+        container.innerHTML = `<p class="text-xs text-stone-500 bg-stone-50 p-4 rounded-2xl">Belum ada catatan hasil pertemuan atau rapat.</p>`;
         return;
       }
 
-      wadah.innerHTML = daftar.map((item) => {
-        const fotoList = Array.isArray(item.foto_urls) && item.foto_urls.length > 0
-          ? item.foto_urls
-          : (item.foto_url ? [item.foto_url] : []);
-
-        const galeriHTML = fotoList.length > 0
-          ? `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
-              ${fotoList.map((u) => `
-                <button type="button" onclick="bukaLightbox('${escapeHTML(u)}', '${escapeHTML(item.judul)}')"
-                  class="aspect-video rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
-                  <img src="${escapeHTML(u)}" alt="${escapeHTML(item.judul)}" class="w-full h-full object-cover" />
-                </button>
-              `).join("")}
-            </div>`
-          : "";
+      container.innerHTML = dataRapat.map((item) => {
+        const statusBadge = item.status === "Tentatif"
+          ? "bg-amber-100 text-amber-900"
+          : "bg-emerald-100 text-emerald-800";
 
         return `
-          <article class="border border-stone-200 rounded-2xl p-4 bg-stone-50/60 space-y-2">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">${escapeHTML(item.kategori)}</span>
-              <span class="text-stone-400">${escapeHTML(item.tanggal_kegiatan)}</span>
+          <article class="border border-stone-200 rounded-2xl p-4 bg-white space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-stone-500">${escapeHTML(item.tanggal_rapat || "-")}</span>
+              <span class="font-bold px-2.5 py-0.5 rounded-full ${statusBadge}">${escapeHTML(item.status || "Disepakati")}</span>
             </div>
             <h3 class="font-bold text-base text-stone-900">${escapeHTML(item.judul)}</h3>
-            ${item.lokasi ? `<p class="text-xs text-stone-500">Lokasi: ${escapeHTML(item.lokasi)}</p>` : ""}
-            <p class="text-sm text-stone-700 whitespace-pre-line">${escapeHTML(item.deskripsi)}</p>
-            ${galeriHTML}
+            <p class="text-sm text-stone-700 leading-relaxed whitespace-pre-line">${escapeHTML(item.poin_keputusan)}</p>
           </article>
         `;
       }).join("");
     }
 
-    async function muatKegiatanPortal() {
-      const { data, error } = await db
-        .from("kegiatan_natatoto")
-        .select("*")
-        .order("tanggal_kegiatan", { ascending: false })
-        .order("created_at", { ascending: false });
+    async function muatStrukturPortal() {
+      const lokal = bacaLocalStorage(STORAGE_KEY_STRUKTUR, DEFAULT_STRUKTUR);
+      try {
+        const { data, error } = await db
+          .from("struktur_natatoto")
+          .select("*")
+          .order("urutan", { ascending: true });
 
-      const wadah = document.getElementById("galeri-kegiatan-list");
-      if (error) {
-        wadah.innerHTML = `<p class="text-xs text-rose-600 col-span-full">Gagal memuat kegiatan: ${escapeHTML(error.message)}</p>`;
+        if (!error && Array.isArray(data) && data.length > 0) {
+          dataStruktur = data;
+          simpanLocalStorage(STORAGE_KEY_STRUKTUR, dataStruktur);
+        } else {
+          dataStruktur = lokal;
+        }
+      } catch (_) {
+        dataStruktur = lokal;
+      }
+      renderStrukturPortal();
+    }
+
+    function renderStrukturPortal() {
+      const container = document.getElementById("list-struktur-portal");
+      if (!dataStruktur || dataStruktur.length === 0) {
+        container.innerHTML = `<p class="text-xs text-stone-500 col-span-full bg-stone-50 p-4 rounded-2xl">Struktur organisasi belum diatur.</p>`;
         return;
       }
 
-      daftarKegiatanPortal = data || [];
-      renderGaleriTersaring();
+      const terurut = [...dataStruktur].sort((a, b) => Number(a.urutan || 99) - Number(b.urutan || 99));
+
+      container.innerHTML = terurut.map((item) => `
+        <div class="border border-stone-200 rounded-2xl p-4 bg-white space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">
+              ${escapeHTML(item.jabatan)}
+            </span>
+            ${item.wilayah_unit ? `<span class="text-xs text-stone-400">${escapeHTML(item.wilayah_unit)}</span>` : ""}
+          </div>
+          <p class="font-bold text-base text-stone-900 pt-1">${escapeHTML(item.nama_pengurus)}</p>
+          ${item.keterangan ? `<p class="text-xs text-stone-600">${escapeHTML(item.keterangan)}</p>` : ""}
+        </div>
+      `).join("");
     }
 
-    muatKegiatanPortal();
+    async function muatKegiatanPortal() {
+      try {
+        const { data, error } = await db
+          .from("kegiatan_natatoto")
+          .select("*")
+          .order("tanggal_kegiatan", { ascending: false })
+          .order("created_at", { ascending: false });
+
+        if (!error && Array.isArray(data)) {
+          dataKegiatan = data;
+        }
+      } catch (_) {}
+      renderKegiatanPortal();
+    }
+
+    function renderKegiatanPortal() {
+      const container = document.getElementById("list-kegiatan-portal");
+      const kategori = document.getElementById("filter-kategori-portal").value;
+
+      const list = kategori
+        ? dataKegiatan.filter((k) => k.kategori === kategori)
+        : dataKegiatan;
+
+      if (!list || list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-stone-500 col-span-full bg-stone-50 p-4 rounded-2xl">Belum ada informasi atau kegiatan pada kategori ini.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map((k) => {
+        const galeri = Array.isArray(k.foto_urls) && k.foto_urls.length > 0
+          ? k.foto_urls
+          : (k.foto_url ? [k.foto_url] : []);
+
+        const htmlFoto = galeri.length > 0
+          ? `<div class="grid grid-cols-${galeri.length > 1 ? "2" : "1"} gap-1.5 mb-3">
+               ${galeri.map((url) => `<img src="${escapeHTML(url)}" alt="${escapeHTML(k.judul)}" class="w-full h-40 object-cover rounded-xl bg-stone-100" />`).join("")}
+             </div>`
+          : "";
+
+        return `
+          <article class="border border-stone-200 rounded-2xl p-4 bg-white flex flex-col justify-between">
+            <div>
+              ${htmlFoto}
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">${escapeHTML(k.kategori)}</span>
+                <span class="text-stone-400">${escapeHTML(k.tanggal_kegiatan || "")}</span>
+              </div>
+              <h3 class="font-bold text-base text-stone-900 mt-2">${escapeHTML(k.judul)}</h3>
+              ${k.lokasi ? `<p class="text-xs text-stone-500 mt-0.5">Lokasi: ${escapeHTML(k.lokasi)}</p>` : ""}
+              <p class="text-sm text-stone-700 mt-2 whitespace-pre-line">${escapeHTML(k.deskripsi)}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    Promise.all([muatRapatPortal(), muatStrukturPortal(), muatKegiatanPortal()]);
   </script>
 </body>
 </html>
