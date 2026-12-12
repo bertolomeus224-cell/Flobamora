@@ -187,7 +187,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-bold text-slate-900">Kelola Struktur Organisasi</h2>
-          <p class="text-xs text-slate-500">Tambah, ubah, atau hapus jabatan dan nama pengurus Natatoto Bali.</p>
+          <p class="text-xs text-slate-500">Tambah, ubah, atau hapus jabatan, nama pengurus, dan nomor WA Natatoto Bali.</p>
         </div>
         <span class="text-xs font-semibold bg-blue-100 text-blue-900 px-2.5 py-1 rounded-full">
           Struktur Organisasi (<span id="jumlah-struktur-admin">0</span>)
@@ -210,6 +210,12 @@
         </div>
 
         <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Nomor WA Pengurus (Opsional)</label>
+          <input type="tel" id="no-wa-struktur" placeholder="Contoh: 085119310674"
+            class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
+        </div>
+
+        <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Urutan Tampil</label>
           <input type="number" id="urutan-struktur" min="1" value="1"
             class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
@@ -221,7 +227,7 @@
             class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
         </div>
 
-        <div class="sm:col-span-2">
+        <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Keterangan Tugas (Opsional)</label>
           <input type="text" id="keterangan-struktur" placeholder="Ringkasan peran jabatan..."
             class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5" />
@@ -407,6 +413,7 @@
         id: "str-1",
         jabatan: "Ketua / Koordinator",
         nama_pengurus: "Pengurus Natatoto Bali",
+        no_wa: null,
         wilayah_unit: "Bali",
         keterangan: "Koordinasi umum & silaturahmi anggota",
         urutan: 1
@@ -415,6 +422,7 @@
         id: "str-2",
         jabatan: "Bendahara",
         nama_pengurus: "Rolin (didampingi Azi Mira)",
+        no_wa: null,
         wilayah_unit: "Kas & Arisan",
         keterangan: "Pengelolaan iuran kas, suka duka, dan arisan bulanan",
         urutan: 2
@@ -451,6 +459,9 @@
     const infoFotoAdmin = document.getElementById("info-foto-admin");
     const listKegiatanAdmin = document.getElementById("list-kegiatan-admin");
 
+    document.getElementById("tanggal_kegiatan").value = new Date().toISOString().slice(0, 10);
+    document.getElementById("tanggal-rapat").value = new Date().toISOString().slice(0, 10);
+
     function escapeHTML(teks) {
       return String(teks || "")
         .replace(/&/g, "&amp;")
@@ -463,7 +474,7 @@
     function bacaPenyimpanan(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
-        if (!raw) return [...fallback];
+        if (raw === null) return [...fallback];
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed : [...fallback];
       } catch (_) {
@@ -564,6 +575,37 @@
           tombolEl.classList.remove("bg-emerald-100", "text-emerald-800");
         }, 1600);
       }
+    }
+
+    function renderRingkasanWilayah() {
+      if (!ringkasanEl) return;
+      const basisData = getBasisDataWilayah();
+      const wilayahAktif = filterWilayah.value;
+
+      ringkasanEl.innerHTML = DAFTAR_WILAYAH_BALI.map((wilayah) => {
+        const jumlah = basisData.filter((item) =>
+          (item.domisili_bali || "").toLowerCase().includes(wilayah.toLowerCase())
+        ).length;
+        const aktif = wilayahAktif.toLowerCase() === wilayah.toLowerCase();
+
+        return `
+          <button type="button" onclick="pilihWilayahRingkasan('${wilayah}')"
+            class="text-left p-2.5 rounded-xl border transition ${
+              aktif
+                ? "bg-blue-50 border-blue-400 ring-1 ring-blue-400"
+                : "bg-slate-50 hover:bg-slate-100 border-slate-200"
+            }">
+            <div class="text-[11px] font-medium text-slate-600 truncate">${escapeHTML(wilayah)}</div>
+            <div class="text-base font-bold text-slate-900 mt-0.5">${jumlah}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function pilihWilayahRingkasan(wilayah) {
+      filterWilayah.value = filterWilayah.value === wilayah ? "" : wilayah;
+      renderRingkasanWilayah();
+      saringDanRender();
     }
 
     async function muatRapatAdmin() {
@@ -707,23 +749,27 @@
 
       const terurut = [...daftarStrukturAdmin].sort((a, b) => Number(a.urutan || 99) - Number(b.urutan || 99));
 
-      el.innerHTML = terurut.map((s) => `
-        <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 flex flex-col justify-between gap-2">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-semibold text-blue-900 bg-blue-100 px-2 py-0.5 rounded-full">${escapeHTML(s.jabatan)}</span>
-              <span class="text-slate-400">Urutan #${escapeHTML(s.urutan || 1)}</span>
+      el.innerHTML = terurut.map((s) => {
+        const waBersih = normalisasiWA(s.no_wa);
+        return `
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-blue-900 bg-blue-100 px-2 py-0.5 rounded-full">${escapeHTML(s.jabatan)}</span>
+                <span class="text-slate-400">Urutan #${escapeHTML(s.urutan || 1)}</span>
+              </div>
+              <p class="font-bold text-sm text-slate-900 mt-1.5">${escapeHTML(s.nama_pengurus)}</p>
+              ${waBersih ? `<p class="text-xs font-medium text-emerald-700 mt-0.5">WA: +${escapeHTML(waBersih)}</p>` : ""}
+              ${s.wilayah_unit ? `<p class="text-xs text-slate-500">${escapeHTML(s.wilayah_unit)}</p>` : ""}
+              ${s.keterangan ? `<p class="text-xs text-slate-600 mt-1">${escapeHTML(s.keterangan)}</p>` : ""}
             </div>
-            <p class="font-bold text-sm text-slate-900 mt-1.5">${escapeHTML(s.nama_pengurus)}</p>
-            ${s.wilayah_unit ? `<p class="text-xs text-slate-500">${escapeHTML(s.wilayah_unit)}</p>` : ""}
-            ${s.keterangan ? `<p class="text-xs text-slate-600 mt-1">${escapeHTML(s.keterangan)}</p>` : ""}
+            <div class="flex justify-end gap-2 pt-1">
+              <button type="button" onclick="editStrukturAdmin('${escapeHTML(s.id)}')" class="text-xs font-medium text-blue-600 hover:underline">Edit</button>
+              <button type="button" onclick="hapusStrukturAdmin('${escapeHTML(s.id)}')" class="text-xs font-medium text-rose-600 hover:underline">Hapus</button>
+            </div>
           </div>
-          <div class="flex justify-end gap-2 pt-1">
-            <button type="button" onclick="editStrukturAdmin('${escapeHTML(s.id)}')" class="text-xs font-medium text-blue-600 hover:underline">Edit</button>
-            <button type="button" onclick="hapusStrukturAdmin('${escapeHTML(s.id)}')" class="text-xs font-medium text-rose-600 hover:underline">Hapus</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function editStrukturAdmin(id) {
@@ -732,6 +778,7 @@
       document.getElementById("struktur-edit-id").value = item.id;
       document.getElementById("jabatan-struktur").value = item.jabatan || "";
       document.getElementById("nama-struktur").value = item.nama_pengurus || "";
+      document.getElementById("no-wa-struktur").value = item.no_wa || "";
       document.getElementById("urutan-struktur").value = item.urutan || 1;
       document.getElementById("wilayah-struktur").value = item.wilayah_unit || "";
       document.getElementById("keterangan-struktur").value = item.keterangan || "";
@@ -741,11 +788,12 @@
     function batalEditStruktur() {
       document.getElementById("form-struktur").reset();
       document.getElementById("struktur-edit-id").value = "";
+      document.getElementById("no-wa-struktur").value = "";
       document.getElementById("urutan-struktur").value = String(daftarStrukturAdmin.length + 1);
     }
 
     async function hapusStrukturAdmin(id) {
-      if (!confirm("Hapus posisi ini dari struktur organisasi?")) return;
+      if (!confirm("Hapus posisi struktur organisasi ini?")) return;
       try {
         await db.from("struktur_natatoto").delete().eq("id", id);
       } catch (_) {}
@@ -757,9 +805,11 @@
     document.getElementById("form-struktur").addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("struktur-edit-id").value;
+      const waInput = normalisasiWA(document.getElementById("no-wa-struktur").value);
       const payload = {
         jabatan: document.getElementById("jabatan-struktur").value.trim(),
         nama_pengurus: document.getElementById("nama-struktur").value.trim(),
+        no_wa: waInput || null,
         urutan: Number(document.getElementById("urutan-struktur").value || 1),
         wilayah_unit: document.getElementById("wilayah-struktur").value.trim() || null,
         keterangan: document.getElementById("keterangan-struktur").value.trim() || null,
@@ -787,106 +837,20 @@
       }
     });
 
-    async function cekSesi() {
-      const { data: { session } } = await db.auth.getSession();
-      if (session) {
-        document.getElementById("box-login").classList.add("hidden");
-        document.getElementById("box-dashboard").classList.remove("hidden");
-        const hariIni = new Date().toISOString().slice(0, 10);
-        document.getElementById("tanggal_kegiatan").value = hariIni;
-        document.getElementById("tanggal-rapat").value = hariIni;
-        await Promise.all([
-          muatPostinganAdmin(),
-          muatRapatAdmin(),
-          muatStrukturAdmin(),
-          muatData(),
-        ]);
-      }
-    }
+    async function uploadSatuFoto(file) {
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const fileName = `kegiatan-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error: uploadError } = await db.storage
+        .from("foto-kegiatan")
+        .upload(fileName, file, { upsert: false });
 
-    document.getElementById("form-login").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
+      if (uploadError) throw uploadError;
 
-      const { error } = await db.auth.signInWithPassword({ email, password });
-      if (error) {
-        alert("Login gagal: " + error.message);
-        return;
-      }
-      cekSesi();
-    });
+      const { data: urlData } = db.storage
+        .from("foto-kegiatan")
+        .getPublicUrl(fileName);
 
-    async function logout() {
-      await db.auth.signOut();
-      location.reload();
-    }
-
-    async function muatPostinganAdmin() {
-      const { data, error } = await db
-        .from("kegiatan_natatoto")
-        .select("*")
-        .order("tanggal_kegiatan", { ascending: false })
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        listKegiatanAdmin.innerHTML = `<p class="text-xs text-rose-600 col-span-full">Gagal memuat postingan: ${escapeHTML(error.message)}</p>`;
-        return;
-      }
-
-      semuaPostingan = data || [];
-      document.getElementById("jumlah-postingan-admin").textContent = semuaPostingan.length;
-
-      if (semuaPostingan.length === 0) {
-        listKegiatanAdmin.innerHTML = `<p class="text-xs text-slate-500 col-span-full bg-slate-50 p-4 rounded-xl">Belum ada informasi atau foto kegiatan yang diunggah.</p>`;
-        return;
-      }
-
-      listKegiatanAdmin.innerHTML = semuaPostingan.map((p) => {
-        const jumlahFoto = Array.isArray(p.foto_urls) && p.foto_urls.length > 0
-          ? p.foto_urls.length
-          : (p.foto_url ? 1 : 0);
-
-        return `
-          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 flex flex-col justify-between gap-2">
-            <div>
-              <div class="flex items-center justify-between gap-2 text-xs">
-                <span class="font-semibold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full">${escapeHTML(p.kategori)}</span>
-                <span class="text-slate-400">${escapeHTML(p.tanggal_kegiatan)} &bull; ${jumlahFoto} foto</span>
-              </div>
-              <h4 class="font-bold text-sm text-slate-900 mt-1.5">${escapeHTML(p.judul)}</h4>
-              <p class="text-xs text-slate-600 line-clamp-2 mt-1">${escapeHTML(p.deskripsi)}</p>
-            </div>
-            <div class="flex justify-end pt-1">
-              <button type="button" onclick="hapusPostingan('${escapeHTML(p.id)}')" class="text-xs text-rose-600 hover:underline">
-                Hapus
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function insertKegiatanAman(payloadUtama) {
-      const { error } = await db.from("kegiatan_natatoto").insert([payloadUtama]);
-      if (!error) return;
-
-      const pesanError = (error.message || "").toLowerCase();
-      const kolomBelumAda =
-        pesanError.includes("foto_urls") || pesanError.includes("schema cache");
-
-      if (!kolomBelumAda) {
-        throw new Error("Gagal menyimpan informasi: " + error.message);
-      }
-
-      const { foto_urls, ...payloadTanpaArray } = payloadUtama;
-      const { error: fallbackError } = await db
-        .from("kegiatan_natatoto")
-        .insert([payloadTanpaArray]);
-
-      if (fallbackError) {
-        throw new Error("Gagal menyimpan informasi: " + fallbackError.message);
-      }
+      return urlData.publicUrl;
     }
 
     formUploadKegiatan.addEventListener("submit", async (e) => {
@@ -897,23 +861,11 @@
 
       try {
         const files = Array.from(inputFotoKegiatan.files || []);
-        const urls = [];
+        const uploadedUrls = [];
 
-        for (let i = 0; i < files.length; i++) {
-          const file = files[i];
-          btn.textContent = `Mengunggah (${i + 1}/${files.length})...`;
-          const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-          const namaFile = `${Date.now()}-${i}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-
-          const { error: errUp } = await db.storage
-            .from("foto-kegiatan")
-            .upload(namaFile, file);
-          if (errUp) throw new Error(`Gagal upload foto ke-${i + 1}: ${errUp.message}`);
-
-          const { data: pub } = db.storage
-            .from("foto-kegiatan")
-            .getPublicUrl(namaFile);
-          if (pub?.publicUrl) urls.push(pub.publicUrl);
+        for (const file of files) {
+          const url = await uploadSatuFoto(file);
+          uploadedUrls.push(url);
         }
 
         const payload = {
@@ -922,110 +874,138 @@
           tanggal_kegiatan: document.getElementById("tanggal_kegiatan").value,
           lokasi: document.getElementById("lokasi_kegiatan").value.trim() || null,
           deskripsi: document.getElementById("deskripsi_kegiatan").value.trim(),
-          foto_url: urls[0] || null,
-          foto_urls: urls,
+          foto_url: uploadedUrls[0] || null,
+          foto_urls: uploadedUrls,
         };
 
-        await insertKegiatanAman(payload);
+        let { error } = await db.from("kegiatan_natatoto").insert([payload]);
+        if (error && String(error.message || "").toLowerCase().includes("foto_urls")) {
+          const fallbackPayload = { ...payload };
+          delete fallbackPayload.foto_urls;
+          ({ error } = await db.from("kegiatan_natatoto").insert([fallbackPayload]));
+        }
+        if (error) throw error;
 
         formUploadKegiatan.reset();
-        infoFotoAdmin.textContent = "Belum ada foto dipilih.";
         document.getElementById("tanggal_kegiatan").value = new Date().toISOString().slice(0, 10);
+        infoFotoAdmin.textContent = "Belum ada foto dipilih.";
+        alert("Informasi & foto kegiatan berhasil dipublikasikan!");
         await muatPostinganAdmin();
       } catch (err) {
-        alert(err.message);
+        alert("Gagal mempublikasikan kegiatan: " + (err.message || "Terjadi kesalahan."));
       } finally {
         btn.disabled = false;
         btn.textContent = "Publikasikan Info & Foto";
       }
     });
 
-    async function hapusPostingan(id) {
-      if (!confirm("Hapus postingan kegiatan ini?")) return;
-      const { error } = await db.from("kegiatan_natatoto").delete().eq("id", id);
-      if (error) alert("Gagal menghapus: " + error.message);
-      else muatPostinganAdmin();
+    async function muatPostinganAdmin() {
+      try {
+        const { data, error } = await db
+          .from("kegiatan_natatoto")
+          .select("*")
+          .order("tanggal_kegiatan", { ascending: false })
+          .order("created_at", { ascending: false });
+
+        if (!error && Array.isArray(data)) {
+          semuaPostingan = data;
+          renderPostinganAdmin();
+        }
+      } catch (_) {}
     }
 
-    async function muatData() {
+    function renderPostinganAdmin() {
+      const badge = document.getElementById("jumlah-postingan-admin");
+      if (badge) badge.textContent = semuaPostingan.length;
+      if (!listKegiatanAdmin) return;
+
+      if (!semuaPostingan.length) {
+        listKegiatanAdmin.innerHTML = `<p class="text-xs text-slate-500 col-span-full">Belum ada postingan tersimpan.</p>`;
+        return;
+      }
+
+      listKegiatanAdmin.innerHTML = semuaPostingan.map((k) => {
+        const galeri = Array.isArray(k.foto_urls) && k.foto_urls.length > 0
+          ? k.foto_urls
+          : (k.foto_url ? [k.foto_url] : []);
+
+        return `
+          <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/70 flex flex-col justify-between gap-2">
+            <div>
+              ${galeri.length > 0
+                ? `<div class="grid ${galeri.length > 1 ? "grid-cols-2" : "grid-cols-1"} gap-1.5 mb-2">
+                     ${galeri.map((u) => `<img src="${escapeHTML(u)}" alt="${escapeHTML(k.judul)}" class="w-full h-28 object-cover rounded-lg bg-slate-200" />`).join("")}
+                   </div>`
+                : ""}
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-semibold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full">${escapeHTML(k.kategori)}</span>
+                <span class="text-slate-400">${escapeHTML(k.tanggal_kegiatan || "")}</span>
+              </div>
+              <p class="font-bold text-sm text-slate-900 mt-1">${escapeHTML(k.judul)}</p>
+              <p class="text-xs text-slate-600 line-clamp-2 mt-0.5">${escapeHTML(k.deskripsi)}</p>
+            </div>
+            <div class="flex justify-end pt-1">
+              <button type="button" onclick="hapusPostinganAdmin('${escapeHTML(k.id)}')" class="text-xs font-medium text-rose-600 hover:underline">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function hapusPostinganAdmin(id) {
+      if (!confirm("Hapus postingan kegiatan ini?")) return;
+      const { error } = await db.from("kegiatan_natatoto").delete().eq("id", id);
+      if (error) {
+        alert("Gagal menghapus postingan: " + error.message);
+        return;
+      }
+      await muatPostinganAdmin();
+    }
+
+    async function muatAnggota() {
       const { data, error } = await db
         .from("anggota_komunitas")
         .select("*")
         .order("created_at", { ascending: false });
 
       if (error) {
-        alert("Gagal memuat data: " + error.message);
+        alert("Gagal memuat data anggota: " + error.message);
         return;
       }
+
       semuaAnggota = data || [];
       hitungDuplikatWA(semuaAnggota);
       renderRingkasanWilayah();
-      terapkanFilter();
+      saringDanRender();
     }
 
-    function pilihWilayahDariRingkasan(wilayah) {
-      filterWilayah.value = filterWilayah.value === wilayah ? "" : wilayah;
-      terapkanFilter();
-    }
-
-    function renderRingkasanWilayah() {
-      const wilayahAktif = filterWilayah.value;
-      const basisData = getBasisDataWilayah();
-
-      ringkasanEl.innerHTML = DAFTAR_WILAYAH_BALI.map((wilayah) => {
-        const jumlah = basisData.filter((item) =>
-          (item.domisili_bali || "").toLowerCase().includes(wilayah.toLowerCase())
-        ).length;
-        const sedangDipilih = wilayahAktif === wilayah;
-
-        return `
-          <button type="button" onclick="pilihWilayahDariRingkasan('${wilayah}')"
-            class="text-left p-2.5 rounded-xl border transition ${
-              sedangDipilih
-                ? "bg-blue-600 border-blue-600 text-white shadow-sm"
-                : "bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-800"
-            }">
-            <div class="text-xs font-medium truncate ${sedangDipilih ? "text-blue-100" : "text-slate-500"}">
-              ${wilayah}
-            </div>
-            <div class="text-lg font-bold leading-tight mt-0.5">
-              ${jumlah}
-            </div>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function terapkanFilter() {
+    function saringDanRender() {
       const q = searchInput.value.toLowerCase().trim();
       const wilayah = filterWilayah.value;
       const status = filterStatus.value;
-      const hanyaDuplikat = filterDuplikat.value === "duplikat";
+      const duplikat = filterDuplikat.value;
 
       dataTersaring = semuaAnggota.filter((item) => {
-        const cocokTeks =
-          !q ||
+        const cocokCari = !q ||
           (item.nama_lengkap || "").toLowerCase().includes(q) ||
-          (item.nama_panggilan && item.nama_panggilan.toLowerCase().includes(q)) ||
+          (item.nama_panggilan || "").toLowerCase().includes(q) ||
           (item.asal_daerah || "").toLowerCase().includes(q) ||
           (item.domisili_bali || "").toLowerCase().includes(q) ||
-          (item.no_wa && item.no_wa.toLowerCase().includes(q)) ||
-          (item.pekerjaan && item.pekerjaan.toLowerCase().includes(q));
+          (item.no_wa || "").toLowerCase().includes(q);
 
-        const cocokWilayah =
-          !wilayah ||
+        const cocokWilayah = !wilayah ||
           (item.domisili_bali || "").toLowerCase().includes(wilayah.toLowerCase());
 
-        const itemStatus = item.status_keaktifan || "Aktif";
-        const cocokStatus = !status || itemStatus === status;
+        const cocokStatus = !status ||
+          (item.status_keaktifan || "Aktif") === status;
 
-        const cocokDuplikat = !hanyaDuplikat || isWADuplikat(item);
+        const cocokDuplikat = duplikat !== "duplikat" || isWADuplikat(item);
 
-        return cocokTeks && cocokWilayah && cocokStatus && cocokDuplikat;
+        return cocokCari && cocokWilayah && cocokStatus && cocokDuplikat;
       });
 
-      renderRingkasanWilayah();
-      renderKartu(dataTersaring);
+      document.getElementById("total-anggota").textContent = dataTersaring.length;
+      renderAnggota(dataTersaring);
     }
 
     function resetFilter() {
@@ -1033,79 +1013,53 @@
       filterWilayah.value = "";
       filterStatus.value = "";
       filterDuplikat.value = "";
-      terapkanFilter();
+      renderRingkasanWilayah();
+      saringDanRender();
     }
 
-    searchInput.addEventListener("input", terapkanFilter);
-    filterWilayah.addEventListener("change", terapkanFilter);
-    filterStatus.addEventListener("change", terapkanFilter);
-    filterDuplikat.addEventListener("change", terapkanFilter);
-
-    function formatLinkWA(nomor) {
-      const clean = normalisasiWA(nomor);
-      return `https://wa.me/${clean}`;
-    }
-
-    function renderKartu(daftar) {
-      document.getElementById("total-anggota").textContent = daftar.length;
-      const container = document.getElementById("list-anggota");
-
-      if (daftar.length === 0) {
-        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full text-center py-8">Tidak ada data anggota yang sesuai filter.</p>`;
+    function renderAnggota(list) {
+      const el = document.getElementById("list-anggota");
+      if (!list.length) {
+        el.innerHTML = `<p class="text-slate-500 text-sm col-span-full bg-white p-6 rounded-2xl text-center border border-slate-200">Tidak ada data anggota yang sesuai.</p>`;
         return;
       }
 
-      container.innerHTML = daftar.map((item) => {
+      el.innerHTML = list.map((item) => {
+        const waLink = normalisasiWA(item.no_wa);
         const duplikat = isWADuplikat(item);
-        const jumlahSama = jumlahKemunculanWA[normalisasiWA(item.no_wa)] || 0;
-        const namaAman = escapeHTML(item.nama_lengkap);
-        const panggilanAman = item.nama_panggilan
-          ? `<span class="font-normal text-slate-500 text-sm">(${escapeHTML(item.nama_panggilan)})</span>`
-          : "";
+        const aktif = (item.status_keaktifan || "Aktif") === "Aktif";
+        const badgeStatus = aktif
+          ? "bg-emerald-100 text-emerald-800"
+          : "bg-slate-200 text-slate-600";
 
         return `
-          <div class="bg-white p-4 rounded-2xl shadow-sm border ${duplikat ? "border-rose-300 ring-1 ring-rose-200" : "border-slate-200"} flex flex-col justify-between space-y-3">
+          <div class="bg-white p-4 rounded-2xl shadow-sm border ${duplikat ? "border-rose-300" : "border-slate-200"} flex flex-col justify-between gap-3">
             <div>
-              <div class="flex justify-between items-start gap-2">
-                <h3 class="font-bold text-slate-900 text-base">
-                  ${namaAman}
-                  ${panggilanAman}
-                </h3>
-                <span class="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-medium shrink-0">
-                  ${escapeHTML(item.asal_daerah)}
-                </span>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-slate-900">${escapeHTML(item.nama_lengkap)}</h3>
+                  ${item.nama_panggilan ? `<p class="text-xs text-slate-500">Panggilan: ${escapeHTML(item.nama_panggilan)}</p>` : ""}
+                </div>
+                <div class="flex flex-col items-end gap-1">
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${badgeStatus}">
+                    ${escapeHTML(item.status_keaktifan || "Aktif")}
+                  </span>
+                  ${duplikat
+                    ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">WA Duplikat</span>`
+                    : ""}
+                </div>
               </div>
-              <p class="text-sm text-slate-600 mt-1.5">📍 ${escapeHTML(item.domisili_bali)}</p>
-              ${item.pekerjaan ? `<p class="text-xs text-slate-500 mt-1">💼 ${escapeHTML(item.pekerjaan)}</p>` : ""}
-              <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                <span class="text-xs px-2 py-0.5 rounded-full font-medium ${item.status_keaktifan === "Pasif" ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">
-                  ${escapeHTML(item.status_keaktifan || "Aktif")}
-                </span>
-                ${
-                  duplikat
-                    ? `<span class="text-xs px-2 py-0.5 rounded-full font-semibold bg-rose-100 text-rose-700">
-                        WA Duplikat (${jumlahSama}x)
-                      </span>`
-                    : ""
-                }
-              </div>
-              ${item.catatan ? `<p class="text-xs text-slate-400 italic mt-1">"${escapeHTML(item.catatan)}"</p>` : ""}
+              <p class="text-xs text-slate-600 mt-2">Asal: <strong>${escapeHTML(item.asal_daerah)}</strong> &bull; Bali: <strong>${escapeHTML(item.domisili_bali)}</strong></p>
+              <p class="text-xs text-slate-600 mt-0.5">WA: ${escapeHTML(item.no_wa)} ${item.pekerjaan ? `&bull; ${escapeHTML(item.pekerjaan)}` : ""}</p>
+              ${item.catatan ? `<p class="text-xs text-slate-500 italic mt-1">"${escapeHTML(item.catatan)}"</p>` : ""}
             </div>
-
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-              <a href="${formatLinkWA(item.no_wa)}" target="_blank"
-                class="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-50 text-emerald-700 px-3 py-2 rounded-lg hover:bg-emerald-100">
-                Chat WA (${escapeHTML(item.no_wa)})
-              </a>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="bukaModalEdit('${escapeHTML(item.id)}')"
-                  class="text-xs font-medium bg-amber-50 text-amber-700 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg">
-                  Edit
-                </button>
-                <button type="button" onclick="hapusAnggota('${escapeHTML(item.id)}', '${namaAman}')"
-                  class="text-xs text-red-500 hover:underline px-2 py-1">
-                  Hapus
-                </button>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+              ${waLink
+                ? `<a href="https://wa.me/${waLink}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-semibold hover:underline">Chat WA</a>`
+                : `<span class="text-slate-400">No. WA tidak valid</span>`}
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="bukaModalEdit('${escapeHTML(item.id)}')" class="text-blue-600 font-medium hover:underline">Edit</button>
+                <button type="button" onclick="hapusAnggota('${escapeHTML(item.id)}')" class="text-rose-600 font-medium hover:underline">Hapus</button>
               </div>
             </div>
           </div>
@@ -1114,18 +1068,18 @@
     }
 
     function bukaModalEdit(id) {
-      const anggota = semuaAnggota.find((item) => String(item.id) === String(id));
-      if (!anggota) return;
+      const item = semuaAnggota.find((a) => String(a.id) === String(id));
+      if (!item) return;
 
-      document.getElementById("edit-id").value = anggota.id;
-      document.getElementById("edit-nama-lengkap").value = anggota.nama_lengkap || "";
-      document.getElementById("edit-nama-panggilan").value = anggota.nama_panggilan || "";
-      document.getElementById("edit-asal-daerah").value = anggota.asal_daerah || "";
-      document.getElementById("edit-domisili-bali").value = anggota.domisili_bali || "";
-      document.getElementById("edit-no-wa").value = anggota.no_wa || "";
-      document.getElementById("edit-pekerjaan").value = anggota.pekerjaan || "";
-      document.getElementById("edit-status").value = anggota.status_keaktifan || "Aktif";
-      document.getElementById("edit-catatan").value = anggota.catatan || "";
+      document.getElementById("edit-id").value = item.id;
+      document.getElementById("edit-nama-lengkap").value = item.nama_lengkap || "";
+      document.getElementById("edit-nama-panggilan").value = item.nama_panggilan || "";
+      document.getElementById("edit-asal-daerah").value = item.asal_daerah || "";
+      document.getElementById("edit-domisili-bali").value = item.domisili_bali || "";
+      document.getElementById("edit-no-wa").value = item.no_wa || "";
+      document.getElementById("edit-pekerjaan").value = item.pekerjaan || "";
+      document.getElementById("edit-status").value = item.status_keaktifan || "Aktif";
+      document.getElementById("edit-catatan").value = item.catatan || "";
 
       modalEdit.classList.remove("hidden");
     }
@@ -1135,14 +1089,17 @@
       formEdit.reset();
     }
 
+    modalEdit.addEventListener("click", (e) => {
+      if (e.target === modalEdit) tutupModalEdit();
+    });
+
     formEdit.addEventListener("submit", async (e) => {
       e.preventDefault();
-
-      const id = document.getElementById("edit-id").value;
       btnSimpanEdit.disabled = true;
       btnSimpanEdit.textContent = "Menyimpan...";
 
-      const updatePayload = {
+      const id = document.getElementById("edit-id").value;
+      const payload = {
         nama_lengkap: document.getElementById("edit-nama-lengkap").value.trim(),
         nama_panggilan: document.getElementById("edit-nama-panggilan").value.trim() || null,
         asal_daerah: document.getElementById("edit-asal-daerah").value.trim(),
@@ -1155,35 +1112,32 @@
 
       const { error } = await db
         .from("anggota_komunitas")
-        .update(updatePayload)
+        .update(payload)
         .eq("id", id);
 
       btnSimpanEdit.disabled = false;
       btnSimpanEdit.textContent = "Simpan Perubahan";
 
       if (error) {
-        alert("Gagal memperbarui data: " + error.message);
+        alert("Gagal menyimpan perubahan: " + error.message);
         return;
       }
 
       tutupModalEdit();
-      await muatData();
+      await muatAnggota();
     });
 
-    async function hapusAnggota(id, nama) {
-      if (!confirm(`Hapus data anggota "${nama}"?`)) return;
+    async function hapusAnggota(id) {
+      if (!confirm("Yakin ingin menghapus data anggota ini?")) return;
       const { error } = await db.from("anggota_komunitas").delete().eq("id", id);
-      if (error) alert("Gagal menghapus: " + error.message);
-      else await muatData();
+      if (error) return alert("Gagal menghapus: " + error.message);
+      await muatAnggota();
     }
 
     function exportCSV() {
-      const sumberExport = dataTersaring.length > 0 || searchInput.value || filterWilayah.value || filterStatus.value || filterDuplikat.value
-        ? dataTersaring
-        : semuaAnggota;
-
-      const header = ["Nama Lengkap", "Panggilan", "Asal Daerah", "Domisili Bali", "No WA", "Pekerjaan", "Status", "WA Duplikat", "Catatan"];
-      const rows = sumberExport.map((a) => [
+      if (!dataTersaring.length) return alert("Tidak ada data untuk diexport.");
+      const headers = ["Nama Lengkap", "Panggilan", "Asal Daerah", "Domisili Bali", "No WA", "Pekerjaan", "Status", "Catatan"];
+      const rows = dataTersaring.map((a) => [
         a.nama_lengkap,
         a.nama_panggilan || "",
         a.asal_daerah,
@@ -1191,18 +1145,61 @@
         a.no_wa,
         a.pekerjaan || "",
         a.status_keaktifan || "Aktif",
-        isWADuplikat(a) ? "Ya" : "Tidak",
         a.catatan || "",
       ]);
-      const csvContent = "data:text/csv;charset=utf-8,"
-        + [header, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const csv = [headers, ...rows]
+        .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
 
-      const link = document.createElement("a");
-      link.setAttribute("href", encodeURI(csvContent));
-      link.setAttribute("download", "data-anggota-natatoto-bali.csv");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "anggota-natatoto-bali.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    searchInput.addEventListener("input", saringDanRender);
+    filterWilayah.addEventListener("change", () => {
+      renderRingkasanWilayah();
+      saringDanRender();
+    });
+    filterStatus.addEventListener("change", () => {
+      renderRingkasanWilayah();
+      saringDanRender();
+    });
+    filterDuplikat.addEventListener("change", saringDanRender);
+
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) return alert("Login gagal: " + error.message);
+      cekSesi();
+    });
+
+    async function logout() {
+      await db.auth.signOut();
+      cekSesi();
+    }
+
+    async function cekSesi() {
+      const { data: { session } } = await db.auth.getSession();
+      if (session) {
+        document.getElementById("box-login").classList.add("hidden");
+        document.getElementById("box-dashboard").classList.remove("hidden");
+        await Promise.all([
+          muatAnggota(),
+          muatPostinganAdmin(),
+          muatRapatAdmin(),
+          muatStrukturAdmin(),
+        ]);
+      } else {
+        document.getElementById("box-login").classList.remove("hidden");
+        document.getElementById("box-dashboard").classList.add("hidden");
+      }
     }
 
     cekSesi();
