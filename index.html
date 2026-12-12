@@ -1,296 +1,563 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Pendataan Anggota - Keluarga Besar Nagekeo Bali</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Resmi — Keluarga Natatoto Bali</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    /* Latar belakang bernuansa tenun ikat Nagekeo (merah marun, hitam, emas) */
     .bg-tenun-nagekeo {
-      background-color: #2b0a0d;
+      background-color: #24060b;
       background-image:
         repeating-linear-gradient(
           0deg,
-          rgba(245, 158, 11, 0.14) 0px,
-          rgba(245, 158, 11, 0.14) 2px,
+          rgba(245, 158, 11, 0.13) 0px,
+          rgba(245, 158, 11, 0.13) 2px,
           transparent 2px,
           transparent 10px
         ),
         repeating-linear-gradient(
           0deg,
-          rgba(153, 27, 27, 0.45) 10px,
-          rgba(153, 27, 27, 0.45) 26px,
-          rgba(17, 24, 39, 0.65) 26px,
-          rgba(17, 24, 39, 0.65) 32px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.04) 0px,
-          rgba(255, 255, 255, 0.04) 4px,
-          transparent 4px,
-          transparent 12px
+          rgba(127, 29, 29, 0.42) 10px,
+          rgba(127, 29, 29, 0.42) 26px,
+          rgba(15, 23, 42, 0.72) 26px,
+          rgba(15, 23, 42, 0.72) 32px
         );
     }
 
-    .header-tenun-nagekeo {
+    .hero-tenun {
       background:
-        linear-gradient(135deg, rgba(127, 29, 29, 0.94), rgba(15, 23, 42, 0.92)),
+        linear-gradient(135deg, rgba(61, 12, 20, 0.96), rgba(24, 6, 11, 0.95)),
         repeating-linear-gradient(
-          0deg,
-          rgba(251, 191, 36, 0.22) 0px,
-          rgba(251, 191, 36, 0.22) 2px,
+          90deg,
+          rgba(251, 191, 36, 0.08) 0px,
+          rgba(251, 191, 36, 0.08) 2px,
           transparent 2px,
-          transparent 8px
+          transparent 14px
         );
     }
   </style>
 </head>
-<body class="bg-tenun-nagekeo text-slate-800 min-h-screen antialiased">
+<body class="bg-tenun-nagekeo text-stone-800 min-h-screen pb-16 antialiased">
 
-  <div class="max-w-md mx-auto min-h-screen bg-[#fffdfb] sm:my-6 sm:min-h-0 sm:rounded-2xl sm:shadow-2xl border border-amber-400/30 overflow-hidden flex flex-col">
-
-    <!-- Header Budaya Nagekeo -->
-    <div class="header-tenun-nagekeo text-white px-6 py-7 border-b-4 border-amber-400">
-      <div class="flex items-center justify-between gap-2 mb-2.5">
-        <span class="inline-block bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-medium px-2.5 py-1 rounded-full">
-          Formulir Resmi Anggota
+  <!-- Navbar Sticky -->
+  <header class="sticky top-0 z-40 bg-[#2b070d]/95 backdrop-blur border-b border-amber-400/30 text-white">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#beranda" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-amber-400 text-[#3d0c14] font-black text-sm flex items-center justify-center shadow">
+          NB
         </span>
-        <span class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">
-          Nagekeo &bull; Bali
-        </span>
-      </div>
-      <h1 class="text-xl font-bold leading-snug tracking-tight">Keluarga Besar Nagekeo Bali</h1>
-      <p class="text-amber-100/90 text-sm mt-1">
-        Silakan isi data diri Anda untuk pendataan &amp; koordinasi kegiatan komunitas di Bali.
-      </p>
+        <div>
+          <p class="text-sm font-extrabold tracking-tight leading-none">NATATOTO BALI</p>
+          <p class="text-[11px] text-amber-200/80 mt-0.5">Keluarga Besar Nagekeo di Bali</p>
+        </div>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-1 sm:gap-2 text-xs font-semibold">
+        <a href="#beranda" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Beranda</a>
+        <a href="#visi-misi" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Visi &amp; Misi</a>
+        <a href="#kegiatan" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Kegiatan</a>
+        <a href="#kontak" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Kontak</a>
+        <a href="admin.html" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold transition">
+          Panel Admin
+        </a>
+        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 border border-amber-300/30 font-bold transition">
+          + Daftar Anggota
+        </a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Form Pendaftaran -->
-    <form id="form-pendaftaran" class="p-6 space-y-4 flex-1">
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          Nama Lengkap <span class="text-red-600">*</span>
-        </label>
-        <input type="text" id="nama_lengkap" required placeholder="Contoh: Yohanes Bere"
-          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- 1. BERANDA -->
+    <section id="beranda" class="hero-tenun text-white rounded-3xl p-6 sm:p-8 border-b-4 border-amber-400 shadow-xl space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-widest bg-amber-400/20 text-amber-200 border border-amber-300/40 px-3 py-1 rounded-full">
+            Rukun &bull; Silaturahmi &bull; Solidaritas
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+            Portal Resmi Keluarga Natatoto Bali
+          </h1>
+          <p class="text-sm sm:text-base text-amber-100/90 leading-relaxed">
+            Rumah bersama warga perantau asal Nagekeo di Bali untuk menjaga tali persaudaraan, saling menopang dalam suka dan duka, serta merawat kebersamaan lintas wilayah.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap sm:flex-col gap-2.5 shrink-0">
+          <a href="index.html" class="bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl text-center transition">
+            + Daftar Anggota Baru
+          </a>
+          <a href="kartu-anggota.html" class="bg-white/10 hover:bg-white/20 text-amber-100 border border-white/15 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl text-center transition">
+            Cetak Kartu Anggota
+          </a>
+          <a href="kas-arisan.html" class="bg-white/10 hover:bg-white/20 text-amber-100 border border-white/15 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl text-center transition">
+            Rekap Kas &amp; Arisan
+          </a>
+        </div>
       </div>
 
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          Nama Panggilan
-        </label>
-        <input type="text" id="nama_panggilan" placeholder="Contoh: Yohan"
-          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
+      <!-- Ringkasan Singkat -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-white/15">
+        <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+          <p class="text-xs text-amber-200/80">Jadwal Pertemuan Rutin</p>
+          <p class="text-lg font-extrabold text-amber-300 mt-0.5">Minggu Ke-2</p>
+          <p class="text-xs text-amber-100/75 mt-1">Pertemuan rutin bulanan anggota</p>
+        </div>
+        <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+          <p class="text-xs text-amber-200/80">Hasil Rapat Tercatat</p>
+          <p id="stat-jumlah-rapat" class="text-lg font-extrabold text-white mt-0.5">0 Agenda</p>
+          <p class="text-xs text-amber-100/75 mt-1">Keputusan &amp; kesepakatan bersama</p>
+        </div>
+        <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+          <p class="text-xs text-amber-200/80">Dokumentasi Kegiatan</p>
+          <p id="stat-jumlah-kegiatan" class="text-lg font-extrabold text-white mt-0.5">0 Postingan</p>
+          <p class="text-xs text-amber-100/75 mt-1">Info &amp; galeri kegiatan komunitas</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VISI & MISI -->
+    <section id="visi-misi" class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80 space-y-5">
+      <div class="border-b border-stone-100 pb-3">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Arah &amp; Nilai Bersama</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">Visi &amp; Misi Natatoto Bali</h2>
       </div>
 
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          Asal Daerah / Kabupaten <span class="text-red-600">*</span>
-        </label>
-        <input type="text" id="asal_daerah" required placeholder="Contoh: Mbay / Boawae, Nagekeo"
-          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-2xl bg-[#3d0c14] text-white p-6 space-y-2.5 border-l-4 border-amber-400">
+          <h3 class="text-base font-extrabold uppercase tracking-wider text-amber-300">Visi</h3>
+          <p class="text-sm sm:text-base text-amber-50 leading-relaxed">
+            Menjadi paguyuban keluarga Natatoto di Bali yang rukun, guyub, dan saling menguatkan dalam semangat kekeluargaan perantau agar setiap anggota merasa memiliki rumah bersama di tanah rantau.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-stone-50 border border-stone-200 p-6 space-y-3">
+          <h3 class="text-base font-extrabold uppercase tracking-wider text-[#3d0c14]">Misi</h3>
+          <ul class="space-y-2.5 text-sm text-stone-700 leading-relaxed list-disc pl-5">
+            <li>Merajut silaturahmi rutin setiap Minggu Ke-2 agar warga di berbagai wilayah Bali tetap saling mengenal dan dekat.</li>
+            <li>Hadir saling membantu dan berempati dalam suka maupun duka sebagai wujud solidaritas keluarga besar.</li>
+            <li>Menata pendataan anggota, kas, arisan, dan informasi rapat secara jujur, rapi, dan mudah diakses bersama.</li>
+            <li>Menumbuhkan sikap saling menghormati, bekerja sama, dan menjaga nama baik warga Nagekeo di Bali.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KEGIATAN (HASIL RAPAT, STRUKTUR ORGANISASI & GALERI KEGIATAN) -->
+    <section id="kegiatan" class="space-y-6">
+
+      <!-- Hasil Pertemuan / Rapat -->
+      <div class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Keputusan Bersama</span>
+            <h2 class="text-lg sm:text-xl font-bold text-stone-900">Hasil Pertemuan &amp; Rapat</h2>
+            <p class="text-xs text-stone-500">Kesepakatan rapat dan catatan yang dapat diperbarui langsung dari panel admin.</p>
+          </div>
+          <a href="admin.html#kelola-rapat" class="text-xs font-semibold text-[#3d0c14] hover:underline">
+            Kelola di Admin &rarr;
+          </a>
+        </div>
+        <div id="list-rapat-portal" class="space-y-3"></div>
       </div>
 
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          Wilayah Domisili di Bali <span class="text-red-600">*</span>
-        </label>
-        <select id="wilayah_bali" required
-          class="w-full text-base border border-slate-300 rounded-xl px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700">
-          <option value="">-- Pilih Kabupaten / Kota --</option>
-          <option value="Denpasar">Kota Denpasar</option>
-          <option value="Badung">Kab. Badung (Kuta, Canggu, Jimbaran, dll)</option>
-          <option value="Gianyar">Kab. Gianyar (Ubud, Sukawati, dll)</option>
-          <option value="Tabanan">Kab. Tabanan</option>
-          <option value="Buleleng">Kab. Buleleng (Singaraja)</option>
-          <option value="Klungkung">Kab. Klungkung / Nusa Penida</option>
-          <option value="Karangasem">Kab. Karangasem</option>
-          <option value="Bangli">Kab. Bangli</option>
-          <option value="Jembrana">Kab. Jembrana (Negara)</option>
-        </select>
+      <!-- Struktur Organisasi -->
+      <div class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Pengurus Komunitas</span>
+            <h2 class="text-lg sm:text-xl font-bold text-stone-900">Struktur Organisasi</h2>
+            <p class="text-xs text-stone-500">Susunan pengurus Natatoto Bali yang dapat diubah kapan saja oleh pengurus.</p>
+          </div>
+          <a href="admin.html#kelola-struktur" class="text-xs font-semibold text-[#3d0c14] hover:underline">
+            Edit Struktur &rarr;
+          </a>
+        </div>
+        <div id="list-struktur-portal" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
 
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          Alamat Lengkap / Kos / Banjar <span class="text-red-600">*</span>
-        </label>
-        <input type="text" id="alamat_detail" required placeholder="Contoh: Jl. Tukad Badung, Renon"
-          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
+      <!-- Informasi & Galeri Kegiatan -->
+      <div class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Dokumentasi &amp; Kabar</span>
+            <h2 class="text-lg sm:text-xl font-bold text-stone-900">Informasi &amp; Kegiatan Terbaru</h2>
+            <p class="text-xs text-stone-500">Berita, pengumuman, dan foto kegiatan komunitas.</p>
+          </div>
+          <select id="filter-kategori-portal" onchange="renderKegiatanPortal()"
+            class="text-xs bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="">Semua Kategori</option>
+            <option value="Kumpul Rutin">Kumpul Rutin</option>
+            <option value="Arisan">Arisan</option>
+            <option value="Budaya & Silaturahmi">Budaya &amp; Silaturahmi</option>
+            <option value="Sosial & Duka">Sosial &amp; Duka</option>
+            <option value="Pengumuman">Pengumuman</option>
+          </select>
+        </div>
+        <div id="list-kegiatan-portal" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 4. KONTAK -->
+    <section id="kontak" class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80 space-y-5">
+      <div class="border-b border-stone-100 pb-3">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Hubungi Pengurus</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">Kontak &amp; Koordinasi Pengurus</h2>
+        <p class="text-xs sm:text-sm text-stone-500">
+          Hubungi pengurus sesuai bidang untuk pendataan anggota, kas/arisan, jadwal pertemuan rutin Minggu Ke-2, atau informasi kegiatan.
+        </p>
       </div>
 
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          Nomor WhatsApp Aktif <span class="text-red-600">*</span>
-        </label>
-        <input type="tel" id="no_wa" required placeholder="Contoh: 081234567890"
-          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
-        <p id="pesan-wa" class="hidden text-xs mt-1.5 font-medium"></p>
-      </div>
+      <!-- Detail Kontak Pengurus Otomatis dari Struktur Organisasi -->
+      <div id="list-kontak-pengurus" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
 
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          Pekerjaan / Tempat Kerja / Usaha
-        </label>
-        <input type="text" id="pekerjaan" placeholder="Contoh: Staff Hotel / Wiraswasta / Mahasiswa"
-          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700" />
-      </div>
+      <!-- Info Singkat Layanan & Akses Cepat -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm pt-2 border-t border-stone-100">
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">Wilayah Domisili</p>
+          <p class="font-semibold text-stone-900">Seluruh Wilayah Bali</p>
+          <p class="text-xs text-stone-600">Denpasar, Badung, Gianyar, Tabanan, dan sekitarnya.</p>
+        </div>
 
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          Catatan Tambahan (Opsional)
-        </label>
-        <textarea id="catatan" rows="2" placeholder="Info darurat atau saran kegiatan..."
-          class="w-full text-base bg-white border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700"></textarea>
-      </div>
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">Waktu Pertemuan</p>
+          <p class="font-semibold text-stone-900">Wajib Minggu Ke-2</p>
+          <p class="text-xs text-stone-600">Koordinasi kas, arisan, dan silaturahmi bulanan.</p>
+        </div>
 
-      <div class="pt-2">
-        <button type="submit" id="btn-submit"
-          class="w-full bg-red-800 active:bg-red-950 hover:bg-red-900 text-amber-50 font-semibold text-base py-3.5 rounded-xl shadow-md border border-amber-400/40 transition">
-          Kirim Data Anggota
-        </button>
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">Layanan Mandiri Anggota</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="index.html" class="text-xs font-semibold bg-[#3d0c14] text-amber-200 px-3 py-1.5 rounded-lg hover:bg-red-950 transition">
+              Daftar Anggota
+            </a>
+            <a href="kartu-anggota.html" class="text-xs font-semibold bg-amber-100 text-amber-900 px-3 py-1.5 rounded-lg hover:bg-amber-200 transition">
+              Kartu Anggota
+            </a>
+          </div>
+        </div>
       </div>
-    </form>
+    </section>
 
-    <!-- Tampilan Sukses setelah Submit -->
-    <div id="layar-sukses" class="hidden p-8 text-center space-y-4 my-auto">
-      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
-        &#10003;
-      </div>
-      <h2 class="text-xl font-bold text-slate-900">Terima Kasih!</h2>
-      <p class="text-sm text-slate-600 leading-relaxed">
-        Data Anda berhasil tercatat di database <strong>Komunitas Anak Rantau Bali</strong>.
-      </p>
-      <button onclick="resetForm()"
-        class="mt-4 inline-block text-sm font-semibold text-red-800 hover:underline">
-        + Isi data anggota lain
-      </button>
-    </div>
-
-    <!-- Footer kecil -->
-    <div class="px-6 py-4 bg-amber-50/60 border-t border-amber-200/70 flex justify-between items-center text-xs text-slate-500">
-      <span>Data dilindungi pengurus</span>
-      <a href="admin.html" class="font-medium text-red-800 hover:underline">Login Pengurus</a>
-    </div>
-  </div>
+  </main>
 
   <script src="config.js"></script>
   <script>
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const form = document.getElementById("form-pendaftaran");
-    const layarSukses = document.getElementById("layar-sukses");
-    const btnSubmit = document.getElementById("btn-submit");
-    const inputWA = document.getElementById("no_wa");
-    const pesanWA = document.getElementById("pesan-wa");
 
-    function normalisasiWA(nomor) {
-      let clean = (nomor || "").replace(/\D/g, "");
+    const STORAGE_KEY_RAPAT = "natatoto_hasil_rapat_v1";
+    const STORAGE_KEY_STRUKTUR = "natatoto_struktur_organisasi_v1";
+
+    const DEFAULT_RAPAT = [
+      {
+        id: "rapat-2026-12-05-1",
+        judul: "Pertemuan Wajib & Aturan Iuran Per Kepala",
+        tanggal_rapat: "2026-12-05",
+        status: "Disepakati",
+        poin_keputusan: "Pertemuan rutin ditetapkan wajib setiap Minggu Ke-2. Perhitungan berlaku per kepala: pasangan sudah menikah = 1 kepala, sedangkan kakak beradik kandung dihitung per kepala masing-masing. Iuran kas Rp 5.000 / kepala; Suka Duka Rp 10.000 / kepala (masih menyesuaikan kondisi keuangan & belum difinalkan)."
+      }
+    ];
+
+    const DEFAULT_STRUKTUR = [
+      {
+        id: "str-1",
+        jabatan: "Ketua / Koordinator",
+        nama_pengurus: "Pengurus Natatoto Bali",
+        no_wa: null,
+        wilayah_unit: "Bali",
+        keterangan: "Koordinasi umum, rapat & silaturahmi anggota",
+        urutan: 1
+      },
+      {
+        id: "str-2",
+        jabatan: "Bendahara",
+        nama_pengurus: "Rolin (didampingi Azi Mira)",
+        no_wa: null,
+        wilayah_unit: "Kas & Arisan",
+        keterangan: "Pengelolaan iuran kas, suka duka, dan arisan bulanan",
+        urutan: 2
+      }
+    ];
+
+    let dataRapat = [];
+    let dataStruktur = [];
+    let dataKegiatan = [];
+
+    function escapeHTML(teks) {
+      return String(teks || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalisasiNomorWA(raw) {
+      let clean = String(raw || "").replace(/\D/g, "");
+      if (!clean) return "";
       if (clean.startsWith("0")) clean = "62" + clean.slice(1);
-      return clean;
+      return clean.length >= 10 && clean.length <= 15 ? clean : "";
     }
 
-    function tampilkanPesanWA(teks, tipe = "error") {
-      pesanWA.textContent = teks;
-      pesanWA.classList.remove("hidden", "text-red-600", "text-emerald-600", "text-slate-500");
-      if (tipe === "error") pesanWA.classList.add("text-red-600");
-      else if (tipe === "ok") pesanWA.classList.add("text-emerald-600");
-      else pesanWA.classList.add("text-slate-500");
+    function ekstrakNomorWA(teks) {
+      const matches = String(teks || "").match(/(?:\+?62|0)[\d\s-]{8,15}/g);
+      if (!matches) return "";
+      for (const m of matches) {
+        const clean = normalisasiNomorWA(m);
+        if (clean) return clean;
+      }
+      return "";
     }
 
-    async function cekDuplikatWA(nomorMentah) {
-      const bersih = normalisasiWA(nomorMentah);
-      if (bersih.length < 9) {
-        pesanWA.classList.add("hidden");
-        return false;
-      }
-
-      const { data, error } = await db.rpc("cek_wa_terdaftar", {
-        nomor_input: bersih,
-      });
-
-      if (error) {
-        console.error("Gagal mengecek nomor WA:", error);
-        return false;
-      }
-
-      if (data === true) {
-        tampilkanPesanWA(
-          "Nomor WhatsApp ini sudah terdaftar. Jika ingin mengubah data, hubungi pengurus.",
-          "error"
-        );
-        return true;
-      }
-
-      tampilkanPesanWA("Nomor WhatsApp tersedia.", "ok");
-      return false;
+    function ambilNomorWAPengurus(item) {
+      const langsung = normalisasiNomorWA(item && item.no_wa);
+      if (langsung) return langsung;
+      return ekstrakNomorWA(`${(item && item.nama_pengurus) || ""} ${(item && item.keterangan) || ""} ${(item && item.wilayah_unit) || ""}`);
     }
 
-    inputWA.addEventListener("blur", () => {
-      cekDuplikatWA(inputWA.value);
-    });
+    function buatTombolChatWA(item, ukuran = "sm") {
+      const waNomor = ambilNomorWAPengurus(item);
+      if (!waNomor) {
+        return `<a href="admin.html#kelola-struktur"
+          class="inline-flex items-center gap-1 text-xs font-semibold text-[#3d0c14] hover:underline">
+          Atur No. WA di Admin &rarr;
+        </a>`;
+      }
 
-    inputWA.addEventListener("input", () => {
-      pesanWA.classList.add("hidden");
-    });
+      const pesan = encodeURIComponent(
+        `Halo ${item.nama_pengurus} (${item.jabatan} Natatoto Bali), saya ingin berkoordinasi terkait informasi komunitas.`
+      );
+      const kelasUkuran = ukuran === "xs"
+        ? "text-[11px] px-2.5 py-1 rounded-lg"
+        : "text-xs px-3 py-1.5 rounded-lg";
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      btnSubmit.disabled = true;
-      btnSubmit.textContent = "Memeriksa nomor WA...";
+      return `<a href="https://wa.me/${waNomor}?text=${pesan}" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition ${kelasUkuran}">
+        Chat WA (+${escapeHTML(waNomor)})
+      </a>`;
+    }
 
-      const nomorBersih = normalisasiWA(inputWA.value);
-      if (nomorBersih.length < 9) {
-        btnSubmit.disabled = false;
-        btnSubmit.textContent = "Kirim Data Anggota";
-        tampilkanPesanWA("Masukkan nomor WhatsApp aktif yang valid.", "error");
-        inputWA.focus();
+    function bacaLocalStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null) return [...fallback];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...fallback];
+      } catch (_) {
+        return [...fallback];
+      }
+    }
+
+    function simpanLocalStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    function perbaruiStatistikBeranda() {
+      const statRapat = document.getElementById("stat-jumlah-rapat");
+      const statKegiatan = document.getElementById("stat-jumlah-kegiatan");
+      if (statRapat) statRapat.textContent = `${dataRapat.length} Agenda`;
+      if (statKegiatan) statKegiatan.textContent = `${dataKegiatan.length} Postingan`;
+    }
+
+    async function muatRapatPortal() {
+      const lokal = bacaLocalStorage(STORAGE_KEY_RAPAT, DEFAULT_RAPAT);
+      try {
+        const { data, error } = await db
+          .from("rapat_natatoto")
+          .select("*")
+          .order("tanggal_rapat", { ascending: false });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          dataRapat = data;
+          simpanLocalStorage(STORAGE_KEY_RAPAT, dataRapat);
+        } else {
+          dataRapat = lokal;
+        }
+      } catch (_) {
+        dataRapat = lokal;
+      }
+      perbaruiStatistikBeranda();
+      renderRapatPortal();
+    }
+
+    function renderRapatPortal() {
+      const container = document.getElementById("list-rapat-portal");
+      if (!dataRapat || dataRapat.length === 0) {
+        container.innerHTML = `<p class="text-xs text-stone-500 bg-stone-50 p-4 rounded-2xl">Belum ada catatan hasil pertemuan atau rapat.</p>`;
         return;
       }
 
-      const sudahAda = await cekDuplikatWA(nomorBersih);
-      if (sudahAda) {
-        btnSubmit.disabled = false;
-        btnSubmit.textContent = "Kirim Data Anggota";
-        inputWA.focus();
-        return;
-      }
+      container.innerHTML = dataRapat.map((item) => {
+        const statusBadge = item.status === "Tentatif"
+          ? "bg-amber-100 text-amber-900"
+          : "bg-emerald-100 text-emerald-800";
 
-      btnSubmit.textContent = "Menyimpan data...";
-      const wilayah = document.getElementById("wilayah_bali").value;
-      const alamat = document.getElementById("alamat_detail").value.trim();
-
-      const payload = {
-        nama_lengkap: document.getElementById("nama_lengkap").value.trim(),
-        nama_panggilan: document.getElementById("nama_panggilan").value.trim() || null,
-        asal_daerah: document.getElementById("asal_daerah").value.trim(),
-        domisili_bali: `${wilayah} - ${alamat}`,
-        no_wa: nomorBersih,
-        pekerjaan: document.getElementById("pekerjaan").value.trim() || null,
-        status_keaktifan: "Aktif",
-        catatan: document.getElementById("catatan").value.trim() || null,
-      };
-
-      const { error } = await db.from("anggota_komunitas").insert([payload]);
-
-      btnSubmit.disabled = false;
-      btnSubmit.textContent = "Kirim Data Anggota";
-
-      if (error) {
-        alert("Gagal mengirim data: " + error.message);
-        return;
-      }
-
-      form.classList.add("hidden");
-      layarSukses.classList.remove("hidden");
-    });
-
-    function resetForm() {
-      form.reset();
-      pesanWA.classList.add("hidden");
-      layarSukses.classList.add("hidden");
-      form.classList.remove("hidden");
+        return `
+          <article class="border border-stone-200 rounded-2xl p-4 bg-white space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-stone-500">${escapeHTML(item.tanggal_rapat || "-")}</span>
+              <span class="font-bold px-2.5 py-0.5 rounded-full ${statusBadge}">${escapeHTML(item.status || "Disepakati")}</span>
+            </div>
+            <h3 class="font-bold text-base text-stone-900">${escapeHTML(item.judul)}</h3>
+            <p class="text-sm text-stone-700 leading-relaxed whitespace-pre-line">${escapeHTML(item.poin_keputusan)}</p>
+          </article>
+        `;
+      }).join("");
     }
+
+    async function muatStrukturPortal() {
+      const lokal = bacaLocalStorage(STORAGE_KEY_STRUKTUR, DEFAULT_STRUKTUR);
+      try {
+        const { data, error } = await db
+          .from("struktur_natatoto")
+          .select("*")
+          .order("urutan", { ascending: true });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          dataStruktur = data;
+          simpanLocalStorage(STORAGE_KEY_STRUKTUR, dataStruktur);
+        } else {
+          dataStruktur = lokal;
+        }
+      } catch (_) {
+        dataStruktur = lokal;
+      }
+      renderStrukturPortal();
+      renderKontakPengurus();
+    }
+
+    function renderStrukturPortal() {
+      const container = document.getElementById("list-struktur-portal");
+      if (!dataStruktur || dataStruktur.length === 0) {
+        container.innerHTML = `<p class="text-xs text-stone-500 col-span-full bg-stone-50 p-4 rounded-2xl">Struktur organisasi belum diatur.</p>`;
+        return;
+      }
+
+      const terurut = [...dataStruktur].sort((a, b) => Number(a.urutan || 99) - Number(b.urutan || 99));
+
+      container.innerHTML = terurut.map((item) => {
+        const waNomor = ambilNomorWAPengurus(item);
+        return `
+          <div class="border border-stone-200 rounded-2xl p-4 bg-white flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                  ${escapeHTML(item.jabatan)}
+                </span>
+                ${item.wilayah_unit ? `<span class="text-xs text-stone-400">${escapeHTML(item.wilayah_unit)}</span>` : ""}
+              </div>
+              <p class="font-bold text-base text-stone-900 pt-1">${escapeHTML(item.nama_pengurus)}</p>
+              ${waNomor ? `<p class="text-xs font-medium text-emerald-700">WA: +${escapeHTML(waNomor)}</p>` : ""}
+              ${item.keterangan ? `<p class="text-xs text-stone-600">${escapeHTML(item.keterangan)}</p>` : ""}
+            </div>
+            ${waNomor ? `<div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-2">${buatTombolChatWA(item, "xs")}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderKontakPengurus() {
+      const container = document.getElementById("list-kontak-pengurus");
+      if (!container) return;
+
+      if (!dataStruktur || dataStruktur.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-500 col-span-full">
+            Data kontak pengurus belum tersedia. Tambahkan pengurus melalui <a href="admin.html#kelola-struktur" class="text-[#3d0c14] font-semibold underline">Panel Admin</a>.
+          </div>
+        `;
+        return;
+      }
+
+      const terurut = [...dataStruktur].sort((a, b) => Number(a.urutan || 99) - Number(b.urutan || 99));
+
+      container.innerHTML = terurut.map((item) => {
+        const waNomor = ambilNomorWAPengurus(item);
+        return `
+          <div class="p-4 rounded-2xl bg-white border border-stone-200 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#3d0c14] bg-amber-100 px-2.5 py-0.5 rounded-full">
+                  ${escapeHTML(item.jabatan)}
+                </span>
+                ${item.wilayah_unit ? `<span class="text-xs text-stone-400">${escapeHTML(item.wilayah_unit)}</span>` : ""}
+              </div>
+              <p class="font-bold text-base text-stone-900 mt-2">${escapeHTML(item.nama_pengurus)}</p>
+              ${waNomor ? `<p class="text-xs font-medium text-emerald-700 mt-0.5">No. WA: +${escapeHTML(waNomor)}</p>` : ""}
+              ${item.keterangan ? `<p class="text-xs text-stone-600 mt-1">${escapeHTML(item.keterangan)}</p>` : ""}
+            </div>
+            <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-2">
+              ${buatTombolChatWA(item, "sm")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function muatKegiatanPortal() {
+      try {
+        const { data, error } = await db
+          .from("kegiatan_natatoto")
+          .select("*")
+          .order("tanggal_kegiatan", { ascending: false })
+          .order("created_at", { ascending: false });
+
+        if (!error && Array.isArray(data)) {
+          dataKegiatan = data;
+        }
+      } catch (_) {}
+      perbaruiStatistikBeranda();
+      renderKegiatanPortal();
+    }
+
+    function renderKegiatanPortal() {
+      const container = document.getElementById("list-kegiatan-portal");
+      const kategori = document.getElementById("filter-kategori-portal").value;
+
+      const list = kategori
+        ? dataKegiatan.filter((k) => k.kategori === kategori)
+        : dataKegiatan;
+
+      if (!list || list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-stone-500 col-span-full bg-stone-50 p-4 rounded-2xl">Belum ada informasi atau kegiatan pada kategori ini.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map((k) => {
+        const galeri = Array.isArray(k.foto_urls) && k.foto_urls.length > 0
+          ? k.foto_urls
+          : (k.foto_url ? [k.foto_url] : []);
+
+        const kelasGrid = galeri.length > 1 ? "grid-cols-2" : "grid-cols-1";
+        const htmlFoto = galeri.length > 0
+          ? `<div class="grid ${kelasGrid} gap-1.5 mb-3">
+               ${galeri.map((url) => `<img src="${escapeHTML(url)}" alt="${escapeHTML(k.judul)}" class="w-full h-40 object-cover rounded-xl bg-stone-100" />`).join("")}
+             </div>`
+          : "";
+
+        return `
+          <article class="border border-stone-200 rounded-2xl p-4 bg-white flex flex-col justify-between">
+            <div>
+              ${htmlFoto}
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">${escapeHTML(k.kategori)}</span>
+                <span class="text-stone-400">${escapeHTML(k.tanggal_kegiatan || "")}</span>
+              </div>
+              <h3 class="font-bold text-base text-stone-900 mt-2">${escapeHTML(k.judul)}</h3>
+              ${k.lokasi ? `<p class="text-xs text-stone-500 mt-0.5">Lokasi: ${escapeHTML(k.lokasi)}</p>` : ""}
+              <p class="text-sm text-stone-700 mt-2 whitespace-pre-line">${escapeHTML(k.deskripsi)}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    Promise.all([muatRapatPortal(), muatStrukturPortal(), muatKegiatanPortal()]);
   </script>
 </body>
 </html>
