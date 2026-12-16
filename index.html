@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Website Resmi — Keluarga Natatoto Bali</title>
+  <title>Portal Resmi — Keluarga Natatoto Bali</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -56,9 +56,10 @@
 
       <nav class="flex flex-wrap items-center gap-1 sm:gap-2 text-xs font-semibold">
         <a href="#beranda" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Beranda</a>
-        <a href="#slideshow-kegiatan" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Dokumentasi</a>
+        <a href="#slideshow-kegiatan" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Slideshow</a>
+        <a href="#dana-kas-suka-duka" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Kas &amp; Suka Duka</a>
         <a href="#kegiatan" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Kegiatan</a>
-        <a href="#dokumen-aturan" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Aturan & Kewajiban</a>
+        <a href="#dokumen-aturan" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Aturan PDF</a>
         <a href="#kontak" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Kontak</a>
         <a href="admin.html" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold transition">
           Panel Admin
@@ -80,26 +81,51 @@
             Rukun &bull; Silaturahmi &bull; Solidaritas
           </span>
           <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-            Website Resmi Keluarga Natatoto Bali
+            Portal Resmi Keluarga Natatoto Bali
           </h1>
           <p class="text-sm sm:text-base text-amber-100/90 leading-relaxed">
             Rumah bersama warga perantau asal Nagekeo di Bali untuk menjaga tali persaudaraan, saling menopang dalam suka dan duka, serta merawat kebersamaan lintas wilayah.
           </p>
         </div>
+
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a href="daftar.html"
+            class="inline-flex items-center justify-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-extrabold px-4 py-2.5 rounded-xl shadow transition">
+            + Daftar Anggota
+          </a>
+          <a href="kartu-anggota.html"
+            class="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-amber-100 border border-amber-300/35 text-xs font-bold px-4 py-2.5 rounded-xl transition">
+            Cek Kartu Anggota
+          </a>
+        </div>
       </div>
 
       <!-- Ringkasan Singkat -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-white/15">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-white/15">
+        <div class="bg-white/10 rounded-2xl p-4 border border-white/10 flex flex-col justify-between gap-2.5">
+          <div>
+            <p class="text-xs text-amber-200/80">Anggota Terdaftar</p>
+            <p id="stat-jumlah-anggota" class="text-lg font-extrabold text-amber-300 mt-0.5">0 Anggota</p>
+            <p class="text-xs text-amber-100/75 mt-1">Warga terdaftar di paguyuban</p>
+          </div>
+          <a href="daftar.html"
+            class="inline-flex items-center justify-center text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-stone-950 px-3 py-1.5 rounded-lg transition w-fit">
+            Lihat / Daftar Anggota &rarr;
+          </a>
+        </div>
+
         <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
           <p class="text-xs text-amber-200/80">Jadwal Pertemuan Rutin</p>
           <p class="text-lg font-extrabold text-amber-300 mt-0.5">Minggu Ke-2</p>
           <p class="text-xs text-amber-100/75 mt-1">Pertemuan rutin bulanan anggota</p>
         </div>
+
         <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
           <p class="text-xs text-amber-200/80">Hasil Rapat Tercatat</p>
           <p id="stat-jumlah-rapat" class="text-lg font-extrabold text-white mt-0.5">0 Agenda</p>
           <p class="text-xs text-amber-100/75 mt-1">Keputusan &amp; kesepakatan bersama</p>
         </div>
+
         <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
           <p class="text-xs text-amber-200/80">Dokumentasi Kegiatan</p>
           <p id="stat-jumlah-kegiatan" class="text-lg font-extrabold text-white mt-0.5">0 Postingan</p>
@@ -151,6 +177,84 @@
           <div id="indikator-slide" class="flex items-center gap-1.5 mx-auto sm:mx-0"></div>
 
           <p class="hidden sm:block text-[11px] text-amber-200/80">Arahkan kursor untuk menjeda slide</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DANA KAS & IURAN SUKA DUKA -->
+    <section id="dana-kas-suka-duka" class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Keuangan &amp; Solidaritas</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">Dana Kas &amp; Iuran Suka Duka</h2>
+          <p class="text-xs text-stone-500">
+            Pengelolaan kas rutin bulanan dan dana solidaritas suka duka anggota Keluarga Natatoto Bali.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="btn-wa-bendahara" href="#kontak"
+            class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3.5 py-2 rounded-xl transition">
+            Chat Bendahara WA
+          </a>
+          <a href="admin.html"
+            class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#3d0c14] hover:bg-red-950 text-amber-200 px-3.5 py-2 rounded-xl transition">
+            Kelola di Admin &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 sm:p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#3d0c14]">Dana Kas</p>
+            <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">Tentatif</span>
+          </div>
+          <p id="nominal-dana-kas" class="text-2xl font-black text-stone-900">Rp 5.000 <span class="text-xs font-semibold text-stone-500">/ kepala</span></p>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Dikumpulkan pada pertemuan rutin bulanan setiap Minggu Ke-2 untuk kebutuhan operasional dan kebersamaan paguyuban.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 sm:p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#3d0c14]">Iuran Suka Duka</p>
+            <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">Tentatif</span>
+          </div>
+          <p id="nominal-suka-duka" class="text-2xl font-black text-stone-900">Rp 10.000 <span class="text-xs font-semibold text-stone-500">/ kepala</span></p>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Wujud solidaritas dan dukungan kekeluargaan anggota saat ada momen suka maupun duka warga di perantauan.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#3d0c14] text-amber-50 p-4 sm:p-5 space-y-2 border-l-4 border-amber-400">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Aturan Per Kepala &amp; Bendahara</p>
+          <p class="text-xs text-amber-100/90 leading-relaxed">
+            Pasangan menikah dihitung <span class="font-bold text-amber-300">1 kepala</span>; kakak-adik kandung dihitung <span class="font-bold text-amber-300">per kepala masing-masing</span>.
+          </p>
+          <p class="text-xs text-amber-100/80 pt-1">
+            Bendahara: <span class="font-bold text-white">Rolin</span> (didampingi <span class="font-bold text-white">Azi Mira</span>).
+          </p>
+        </div>
+      </div>
+
+      <!-- Tombol Akses Cepat Kas, Suka Duka & Anggota -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-100">
+        <p class="text-xs text-stone-600">
+          Anggota terdaftar saat ini: <span id="teks-ringkas-anggota" class="font-bold text-stone-900">0 Anggota</span>. Pastikan data diri dan status keaktifan Anda sudah tercatat.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <a href="daftar.html"
+            class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#3d0c14] hover:bg-red-950 text-amber-200 px-3.5 py-2 rounded-xl transition">
+            + Daftar Anggota
+          </a>
+          <a href="kartu-anggota.html"
+            class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 px-3.5 py-2 rounded-xl transition">
+            Cek Kartu Anggota
+          </a>
+          <a href="#kontak"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 px-3.5 py-2 rounded-xl transition">
+            Kontak Pengurus
+          </a>
         </div>
       </div>
     </section>
@@ -445,6 +549,7 @@
 
     const STORAGE_KEY_RAPAT = "natatoto_hasil_rapat_v1";
     const STORAGE_KEY_STRUKTUR = "natatoto_struktur_organisasi_v1";
+    const STORAGE_KEY_ANGGOTA = "natatoto_anggota_v1";
 
     const DEFAULT_RAPAT = [
       {
@@ -494,6 +599,7 @@
       }
     ];
 
+    let jumlahAnggotaTerdaftar = 0;
     let dataRapat = [];
     let dataStruktur = [];
     let dataKegiatan = [];
@@ -555,6 +661,23 @@
       </a>`;
     }
 
+    function perbaruiLinkBendahara() {
+      const btn = document.getElementById("btn-wa-bendahara");
+      if (!btn) return;
+      const bendahara = dataStruktur.find((s) => String(s.jabatan || "").toLowerCase().includes("bendahara"));
+      const waNomor = bendahara ? ambilNomorWAPengurus(bendahara) : "";
+      if (waNomor) {
+        const pesan = encodeURIComponent("Halo Bendahara Natatoto Bali, saya ingin menanyakan info Dana Kas & Iuran Suka Duka.");
+        btn.href = `https://wa.me/${waNomor}?text=${pesan}`;
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+      } else {
+        btn.href = "#kontak";
+        btn.removeAttribute("target");
+        btn.removeAttribute("rel");
+      }
+    }
+
     function bacaLocalStorage(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -569,6 +692,39 @@
     function simpanLocalStorage(key, value) {
       try {
         localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    function perbaruiStatistikBeranda() {
+      const statAnggota = document.getElementById("stat-jumlah-anggota");
+      const teksRingkasAnggota = document.getElementById("teks-ringkas-anggota");
+      const statRapat = document.getElementById("stat-jumlah-rapat");
+      const statKegiatan = document.getElementById("stat-jumlah-kegiatan");
+
+      if (statAnggota) statAnggota.textContent = `${jumlahAnggotaTerdaftar} Anggota`;
+      if (teksRingkasAnggota) teksRingkasAnggota.textContent = `${jumlahAnggotaTerdaftar} Anggota`;
+      if (statRapat) statRapat.textContent = `${dataRapat.length} Agenda`;
+      if (statKegiatan) statKegiatan.textContent = `${dataKegiatan.length} Postingan`;
+    }
+
+    async function muatJumlahAnggota() {
+      const lokalAnggota = bacaLocalStorage(STORAGE_KEY_ANGGOTA, []);
+      jumlahAnggotaTerdaftar = lokalAnggota.length;
+      perbaruiStatistikBeranda();
+
+      try {
+        const { count, data, error } = await db
+          .from("anggota_natatoto")
+          .select("id", { count: "exact", head: false });
+
+        if (!error) {
+          if (typeof count === "number") {
+            jumlahAnggotaTerdaftar = count;
+          } else if (Array.isArray(data)) {
+            jumlahAnggotaTerdaftar = data.length;
+          }
+          perbaruiStatistikBeranda();
+        }
       } catch (_) {}
     }
 
@@ -668,13 +824,6 @@
       }
     }
 
-    function perbaruiStatistikBeranda() {
-      const statRapat = document.getElementById("stat-jumlah-rapat");
-      const statKegiatan = document.getElementById("stat-jumlah-kegiatan");
-      if (statRapat) statRapat.textContent = `${dataRapat.length} Agenda`;
-      if (statKegiatan) statKegiatan.textContent = `${dataKegiatan.length} Postingan`;
-    }
-
     async function muatRapatPortal() {
       const lokal = bacaLocalStorage(STORAGE_KEY_RAPAT, DEFAULT_RAPAT);
       try {
@@ -738,6 +887,7 @@
       } catch (_) {
         dataStruktur = lokal;
       }
+      perbaruiLinkBendahara();
       renderStrukturPortal();
       renderKontakPengurus();
     }
@@ -871,7 +1021,7 @@
 
     sinkronkanLinkPDF();
     bangunDaftarSlide();
-    Promise.all([muatRapatPortal(), muatStrukturPortal(), muatKegiatanPortal()]);
+    Promise.all([muatJumlahAnggota(), muatRapatPortal(), muatStrukturPortal(), muatKegiatanPortal()]);
   </script>
 </body>
 </html>
