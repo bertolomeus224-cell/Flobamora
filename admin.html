@@ -13,7 +13,7 @@
   <div id="box-login" class="max-w-sm mx-auto pt-16 px-4">
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
       <h1 class="text-xl font-bold text-slate-900">Login Pengurus Natatoto Bali</h1>
-      <p class="text-xs text-slate-500">Masuk untuk mengelola anggota, kas/arisan, hasil rapat, struktur organisasi, serta info &amp; foto kegiatan.</p>
+      <p class="text-xs text-slate-500">Masuk untuk mengelola anggota, pinjaman, kas/arisan, hasil rapat, struktur organisasi, serta info &amp; foto kegiatan.</p>
       <form id="form-login" class="space-y-3">
         <input type="email" id="login-email" required placeholder="Email Pengurus"
           class="w-full text-base border border-slate-300 rounded-xl px-3.5 py-2.5" />
@@ -24,7 +24,7 @@
           Masuk
         </button>
       </form>
-      <a href="admin2.html" class="block text-center text-xs text-blue-600 pt-2">&larr; Kembali ke Portal Natatoto Bali</a>
+      <a href="index.html" class="block text-center text-xs text-blue-600 pt-2">&larr; Kembali ke Portal Natatoto Bali</a>
     </div>
   </div>
 
@@ -33,10 +33,10 @@
     <header class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
       <div>
         <h1 class="font-bold text-lg text-slate-900">Panel Admin Natatoto Bali (<span id="total-anggota">0</span> Anggota)</h1>
-        <p class="text-xs text-slate-500">Kelola data anggota, hasil rapat, struktur organisasi &amp; publikasikan info / foto kegiatan</p>
+        <p class="text-xs text-slate-500">Kelola data anggota, pinjaman, hasil rapat, struktur organisasi &amp; publikasikan info / foto kegiatan</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <a href="admin2.html" class="bg-stone-100 text-stone-700 text-xs font-medium px-3 py-2 rounded-lg hover:bg-stone-200">
+        <a href="index.html" class="bg-stone-100 text-stone-700 text-xs font-medium px-3 py-2 rounded-lg hover:bg-stone-200">
           Web Info
         </a>
         <a href="kartu-anggota.html" class="bg-amber-100 text-amber-900 text-xs font-medium px-3 py-2 rounded-lg hover:bg-amber-200">
@@ -53,6 +53,47 @@
         </button>
       </div>
     </header>
+
+    <!-- Kelola Pinjaman Anggota -->
+    <section id="kelola-pinjaman" class="bg-white p-4 rounded-2xl shadow-sm border border-amber-300 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Kelola Pinjaman Anggota (Bunga 10%)</h2>
+          <p class="text-xs text-slate-500">Verifikasi dan perbarui status pengajuan pinjaman dana Kas &amp; Suka Duka dari anggota.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="filter-status-pinjaman" onchange="renderPinjamanAdmin()"
+            class="text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="">Semua Status</option>
+            <option value="Menunggu Persetujuan">Menunggu Persetujuan</option>
+            <option value="Disetujui">Disetujui (Berjalan)</option>
+            <option value="Lunas">Lunas</option>
+            <option value="Ditolak">Ditolak</option>
+          </select>
+          <button type="button" onclick="muatPinjamanAdmin()"
+            class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl transition">
+            Muat Ulang
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3">
+          <p class="text-amber-800 font-semibold">Menunggu Persetujuan</p>
+          <p id="stat-pinjaman-pending" class="text-base font-extrabold text-slate-900 mt-0.5">0 Pengajuan</p>
+        </div>
+        <div class="rounded-xl bg-blue-50 border border-blue-200 p-3">
+          <p class="text-blue-800 font-semibold">Total Pokok Disetujui</p>
+          <p id="stat-pinjaman-aktif" class="text-base font-extrabold text-slate-900 mt-0.5">Rp 0</p>
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+          <p class="text-emerald-800 font-semibold">Total Tagihan (+10%)</p>
+          <p id="stat-pinjaman-kembali" class="text-base font-extrabold text-slate-900 mt-0.5">Rp 0</p>
+        </div>
+      </div>
+
+      <div id="list-pinjaman-admin" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
 
     <!-- Unggah Informasi & Multi-Foto Kegiatan -->
     <section class="bg-white p-4 rounded-2xl shadow-sm border border-amber-200 space-y-4">
@@ -130,7 +171,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-bold text-slate-900">Kelola Hasil Pertemuan &amp; Rapat</h2>
-          <p class="text-xs text-slate-500">Tambah, ubah, atau hapus keputusan rapat agar langsung tampil di Portal Info (admin2.html).</p>
+          <p class="text-xs text-slate-500">Tambah, ubah, atau hapus keputusan rapat agar langsung tampil di Portal Info.</p>
         </div>
         <span class="text-xs font-semibold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">
           Hasil Rapat (<span id="jumlah-rapat-admin">0</span>)
@@ -393,6 +434,7 @@
     let semuaAnggota = [];
     let dataTersaring = [];
     let semuaPostingan = [];
+    let semuaPinjaman = [];
     let jumlahKemunculanWA = {};
 
     const KEY_RAPAT_ADMIN = "natatoto_hasil_rapat_v1";
@@ -471,6 +513,12 @@
         .replace(/'/g, "&#39;");
     }
 
+    function formatRupiah(angka) {
+      const nilai = Number(angka || 0);
+      const tanda = nilai < 0 ? "-" : "";
+      return `${tanda}Rp ${Math.abs(nilai).toLocaleString("id-ID")}`;
+    }
+
     function bacaPenyimpanan(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -486,6 +534,148 @@
       try {
         localStorage.setItem(key, JSON.stringify(val));
       } catch (_) {}
+    }
+
+    // --- KELOLA PINJAMAN ANGGOTA ---
+    async function muatPinjamanAdmin() {
+      const container = document.getElementById("list-pinjaman-admin");
+      try {
+        const { data, error } = await db
+          .from("pinjaman_anggota")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+        semuaPinjaman = Array.isArray(data) ? data : [];
+        renderPinjamanAdmin();
+      } catch (err) {
+        if (container) {
+          container.innerHTML = `<p class="text-xs text-rose-600 col-span-full bg-rose-50 border border-rose-200 p-3 rounded-xl">Gagal memuat data pinjaman: ${escapeHTML(err?.message || "Periksa tabel pinjaman_anggota di Supabase.")}</p>`;
+        }
+      }
+    }
+
+    function renderPinjamanAdmin() {
+      const container = document.getElementById("list-pinjaman-admin");
+      const filterEl = document.getElementById("filter-status-pinjaman");
+      const statPending = document.getElementById("stat-pinjaman-pending");
+      const statAktif = document.getElementById("stat-pinjaman-aktif");
+      const statKembali = document.getElementById("stat-pinjaman-kembali");
+
+      const jumlahPending = semuaPinjaman.filter((p) => (p.status_pinjaman || "Menunggu Persetujuan") === "Menunggu Persetujuan").length;
+      const pinjamanBerjalan = semuaPinjaman.filter((p) => p.status_pinjaman === "Disetujui");
+      const totalPokokBerjalan = pinjamanBerjalan.reduce((acc, p) => acc + Number(p.nominal_pinjaman || 0), 0);
+      const totalKembaliBerjalan = pinjamanBerjalan.reduce((acc, p) => acc + Number(p.total_pengembalian || 0), 0);
+
+      if (statPending) statPending.textContent = `${jumlahPending} Pengajuan`;
+      if (statAktif) statAktif.textContent = formatRupiah(totalPokokBerjalan);
+      if (statKembali) statKembali.textContent = formatRupiah(totalKembaliBerjalan);
+
+      if (!container) return;
+
+      const filterStatusVal = filterEl ? filterEl.value : "";
+      const daftarTampil = filterStatusVal
+        ? semuaPinjaman.filter((p) => (p.status_pinjaman || "Menunggu Persetujuan") === filterStatusVal)
+        : semuaPinjaman;
+
+      if (!daftarTampil.length) {
+        container.innerHTML = `<p class="text-xs text-slate-500 col-span-full bg-slate-50 p-4 rounded-xl border border-slate-200">Belum ada data pengajuan pinjaman pada filter ini.</p>`;
+        return;
+      }
+
+      container.innerHTML = daftarTampil.map((p) => {
+        const status = p.status_pinjaman || "Menunggu Persetujuan";
+        let badgeClass = "bg-amber-100 text-amber-900";
+        if (status === "Disetujui") badgeClass = "bg-blue-100 text-blue-800";
+        else if (status === "Lunas") badgeClass = "bg-emerald-100 text-emerald-800";
+        else if (status === "Ditolak") badgeClass = "bg-rose-100 text-rose-800";
+
+        const waLink = normalisasiWA(p.no_wa);
+        const tanggalAjuan = p.created_at ? new Date(p.created_at).toLocaleDateString("id-ID") : "-";
+        const pesanWA = encodeURIComponent(
+          `Halo ${p.nama_anggota} (${p.kode_anggota}), pengajuan pinjaman dana ${p.sumber_dana} sebesar ${formatRupiah(p.nominal_pinjaman)} (total pengembalian ${formatRupiah(p.total_pengembalian)}) saat ini berstatus: *${status}*.`
+        );
+
+        return `
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-slate-700 bg-white border border-slate-200 px-2 py-0.5 rounded-md">${escapeHTML(p.kode_anggota || "-")} &bull; ${escapeHTML(p.sumber_dana || "Kas")}</span>
+                <span class="font-semibold px-2.5 py-0.5 rounded-full ${badgeClass}">${escapeHTML(status)}</span>
+              </div>
+
+              <div>
+                <p class="font-bold text-sm text-slate-900">${escapeHTML(p.nama_anggota)}</p>
+                <p class="text-[11px] text-slate-500">WA: ${escapeHTML(p.no_wa || "-")} &bull; Diajukan: ${escapeHTML(tanggalAjuan)}</p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5 bg-white border border-slate-200 rounded-lg p-2 text-[11px]">
+                <div>
+                  <span class="text-slate-400 block">Pokok</span>
+                  <strong class="text-slate-800">${formatRupiah(p.nominal_pinjaman)}</strong>
+                </div>
+                <div>
+                  <span class="text-slate-400 block">Bunga (${escapeHTML(p.bunga_persen || 10)}%)</span>
+                  <strong class="text-amber-800">${formatRupiah(p.nominal_bunga)}</strong>
+                </div>
+                <div>
+                  <span class="text-slate-400 block">Total Kembali</span>
+                  <strong class="text-[#3d0c14]">${formatRupiah(p.total_pengembalian)}</strong>
+                </div>
+              </div>
+
+              ${p.keperluan ? `<p class="text-xs text-slate-600">Keperluan: <span class="italic">${escapeHTML(p.keperluan)}</span></p>` : ""}
+            </div>
+
+            <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+              ${waLink
+                ? `<a href="https://wa.me/${waLink}?text=${pesanWA}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-semibold hover:underline">Konfirmasi WA</a>`
+                : `<span class="text-slate-400">No. WA kosong</span>`}
+
+              <div class="flex flex-wrap items-center gap-2">
+                ${status !== "Disetujui" && status !== "Lunas"
+                  ? `<button type="button" onclick="ubahStatusPinjaman('${escapeHTML(p.id)}', 'Disetujui')" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-2.5 py-1 rounded-lg">Setujui</button>`
+                  : ""}
+                ${status === "Disetujui"
+                  ? `<button type="button" onclick="ubahStatusPinjaman('${escapeHTML(p.id)}', 'Lunas')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-2.5 py-1 rounded-lg">Tandai Lunas</button>`
+                  : ""}
+                ${status === "Menunggu Persetujuan"
+                  ? `<button type="button" onclick="ubahStatusPinjaman('${escapeHTML(p.id)}', 'Ditolak')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold px-2.5 py-1 rounded-lg">Tolak</button>`
+                  : ""}
+                <button type="button" onclick="hapusPinjamanAdmin('${escapeHTML(p.id)}')" class="text-rose-600 font-medium hover:underline">Hapus</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function ubahStatusPinjaman(id, statusBaru) {
+      if (!confirm(`Ubah status pinjaman ini menjadi "${statusBaru}"?`)) return;
+      const { error } = await db
+        .from("pinjaman_anggota")
+        .update({ status_pinjaman: statusBaru })
+        .eq("id", id);
+
+      if (error) {
+        alert("Gagal memperbarui status pinjaman: " + error.message);
+        return;
+      }
+      await muatPinjamanAdmin();
+    }
+
+    async function hapusPinjamanAdmin(id) {
+      if (!confirm("Yakin ingin menghapus data pinjaman ini?")) return;
+      const { error } = await db
+        .from("pinjaman_anggota")
+        .delete()
+        .eq("id", id);
+
+      if (error) {
+        alert("Gagal menghapus data pinjaman: " + error.message);
+        return;
+      }
+      await muatPinjamanAdmin();
     }
 
     inputFotoKegiatan.addEventListener("change", () => {
@@ -1192,6 +1382,7 @@
         document.getElementById("box-dashboard").classList.remove("hidden");
         await Promise.all([
           muatAnggota(),
+          muatPinjamanAdmin(),
           muatPostinganAdmin(),
           muatRapatAdmin(),
           muatStrukturAdmin(),
