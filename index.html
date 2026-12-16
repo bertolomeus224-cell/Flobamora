@@ -707,31 +707,39 @@
       if (statKegiatan) statKegiatan.textContent = `${dataKegiatan.length} Postingan`;
     }
 
-    async function muatJumlahAnggota() {
+  async function muatJumlahAnggota() {
       const lokalAnggota = bacaLocalStorage(STORAGE_KEY_ANGGOTA, []);
-      jumlahAnggotaTerdaftar = lokalAnggota.length;
+      jumlahAnggotaTerdaftar = Array.isArray(lokalAnggota) ? lokalAnggota.length : 0;
       perbaruiStatistikBeranda();
 
-      const namaTabelAnggota = ["anggota_komunitas", "anggota_natatoto"];
-      for (const namaTabel of namaTabelAnggota) {
-        try {
-          const { count, data, error } = await db
-            .from(namaTabel)
-            .select("id", { count: "exact", head: false });
+      const kandidatTabel = [
+        "anggota_komunitas",
+        "anggota_natatoto",
+        "anggota",
+        "data_anggota",
+      ];
 
-          if (!error) {
-            if (typeof count === "number") {
-              jumlahAnggotaTerdaftar = count;
-            } else if (Array.isArray(data)) {
-              jumlahAnggotaTerdaftar = data.length;
-            }
+      for (const namaTabel of kandidatTabel) {
+        try {
+          const { count, error } = await db
+            .from(namaTabel)
+            .select("*", { count: "exact", head: true });
+
+          if (error) {
+            console.warn(`[muatJumlahAnggota] Tabel "${namaTabel}":`, error.message);
+            continue;
+          }
+
+          if (typeof count === "number") {
+            jumlahAnggotaTerdaftar = count;
             perbaruiStatistikBeranda();
             return;
           }
-        } catch (_) {}
+        } catch (err) {
+          console.warn(`[muatJumlahAnggota] Gagal query "${namaTabel}":`, err);
+        }
       }
     }
-
     function bangunDaftarSlide() {
       const slidesDariKegiatan = [];
       dataKegiatan.forEach((k) => {
