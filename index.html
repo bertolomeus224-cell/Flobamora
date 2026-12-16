@@ -228,105 +228,22 @@
       </div>
     </section>
 
-    <!-- PENGAJUAN PINJAMAN ANGGOTA (BUNGA 10%) -->
-    <section id="pinjaman-anggota" class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
-        <div>
+    <!-- PINJAMAN ANGGOTA (PEMICU POP-UP RINGKAS) -->
+    <section id="pinjaman-anggota" class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
           <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Fasilitas Anggota &bull; Bunga 10%</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">Pengajuan Pinjaman Dana Kas &amp; Suka Duka</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900">Pinjaman Dana Kas &amp; Suka Duka</h2>
           <p class="text-xs sm:text-sm text-stone-500">
-            Isi kode anggota, nama, dan nomor telepon/WA aktif. Data otomatis masuk ke sistem pinjaman dan diteruskan ke WhatsApp Pengurus.
+            Khusus anggota terdaftar (berdasarkan nomor telepon/WA atau kode anggota). Klik tombol di samping untuk membuka form pinjaman.
           </p>
         </div>
-        <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full">
-          Bunga 10%
-        </span>
+
+        <button type="button" onclick="bukaModalPinjaman()"
+          class="inline-flex items-center justify-center gap-2 bg-[#3d0c14] hover:bg-red-950 text-amber-200 text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow transition shrink-0">
+          Pinjam Dana &rarr;
+        </button>
       </div>
-
-      <form id="form-pinjaman-anggota" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div>
-            <label for="pinjam-kode-anggota" class="block text-xs font-bold text-stone-700 mb-1">
-              Kode Anggota *
-            </label>
-            <input type="text" id="pinjam-kode-anggota" required placeholder="Contoh: NTB-001"
-              class="w-full text-sm uppercase bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          </div>
-
-          <div>
-            <label for="pinjam-nama-anggota" class="block text-xs font-bold text-stone-700 mb-1">
-              Nama Lengkap *
-            </label>
-            <input type="text" id="pinjam-nama-anggota" required placeholder="Nama sesuai pendataan anggota"
-              class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          </div>
-
-          <div>
-            <label for="pinjam-no-wa" class="block text-xs font-bold text-stone-700 mb-1">
-              Nomor Telepon / WA Aktif *
-            </label>
-            <input type="tel" id="pinjam-no-wa" required placeholder="Contoh: 081234567890"
-              class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="pinjam-sumber-dana" class="block text-xs font-bold text-stone-700 mb-1">
-              Sumber Dana Pinjaman *
-            </label>
-            <select id="pinjam-sumber-dana" required
-              class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400">
-              <option value="Kas">Uang Kas</option>
-              <option value="Suka Duka">Uang Suka Duka</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="pinjam-nominal" class="block text-xs font-bold text-stone-700 mb-1">
-              Nominal Pinjaman (Rp) *
-            </label>
-            <input type="number" id="pinjam-nominal" required min="10000" step="5000" placeholder="Contoh: 500000"
-              class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          </div>
-        </div>
-
-        <div>
-          <label for="pinjam-keperluan" class="block text-xs font-bold text-stone-700 mb-1">
-            Keperluan Pinjaman *
-          </label>
-          <input type="text" id="pinjam-keperluan" required placeholder="Tuliskan keperluan pinjaman..."
-            class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-        </div>
-
-        <!-- Kalkulasi Otomatis Bunga 10% -->
-        <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-          <div>
-            <p class="text-[11px] font-semibold text-stone-500">Pokok Pinjaman</p>
-            <p id="pinjam-ringkasan-pokok" class="font-bold text-stone-900 mt-0.5">Rp 0</p>
-          </div>
-          <div>
-            <p class="text-[11px] font-semibold text-stone-500">Bunga Pinjaman (10%)</p>
-            <p id="pinjam-ringkasan-bunga" class="font-bold text-amber-800 mt-0.5">Rp 0</p>
-          </div>
-          <div>
-            <p class="text-[11px] font-semibold text-stone-500">Total Pengembalian</p>
-            <p id="pinjam-ringkasan-total" class="font-extrabold text-[#3d0c14] mt-0.5">Rp 0</p>
-          </div>
-        </div>
-
-        <div id="pinjam-status-pesan" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <p class="text-[11px] text-stone-500">
-            Data tersimpan ke sistem pinjaman dan otomatis membuka WhatsApp pengurus.
-          </p>
-          <button type="submit" id="btn-kirim-pinjaman"
-            class="inline-flex items-center justify-center gap-2 bg-[#3d0c14] hover:bg-red-950 text-amber-200 text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow transition">
-            Ajukan &amp; Kirim ke WA Pengurus &rarr;
-          </button>
-        </div>
-      </form>
     </section>
 
     <!-- 3. KEGIATAN (HASIL RAPAT, STRUKTUR ORGANISASI, DOKUMEN ATURAN PDF & GALERI KEGIATAN) -->
@@ -504,7 +421,110 @@
 
   </main>
 
-  <!-- Header Bawah / Footer Kontak & Media Sosial -->
+  <!-- MODAL POP-UP PENGAJUAN PINJAMAN ANGGOTA -->
+  <div id="modal-pinjaman-anggota"
+    onclick="tutupModalPinjamanJikaBackdrop(event)"
+    class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs p-4 overflow-y-auto flex items-center justify-center">
+    <div class="w-full max-w-xl bg-[#fffdfb] rounded-3xl shadow-2xl border border-amber-200 overflow-hidden my-auto">
+      <div class="hero-tenun text-white px-6 py-4 flex items-center justify-between gap-3 border-b-2 border-amber-400">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Bunga 10% &bull; Khusus Anggota Terdaftar</span>
+          <h3 class="text-lg font-extrabold leading-tight">Form Pinjaman Anggota</h3>
+        </div>
+        <button type="button" onclick="tutupModalPinjaman()" aria-label="Tutup form pinjaman"
+          class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-base flex items-center justify-center transition">
+          &times;
+        </button>
+      </div>
+
+      <form id="form-pinjaman-anggota" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="pinjam-kode-anggota" class="block text-xs font-bold text-stone-700 mb-1">
+              Kode Anggota *
+            </label>
+            <input type="text" id="pinjam-kode-anggota" required placeholder="Contoh: NTB-001"
+              class="w-full text-sm uppercase bg-white border border-stone-300 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+
+          <div>
+            <label for="pinjam-no-wa" class="block text-xs font-bold text-stone-700 mb-1">
+              Nomor Telepon / WA Terdaftar *
+            </label>
+            <input type="tel" id="pinjam-no-wa" required placeholder="Contoh: 081234567890"
+              class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+        </div>
+
+        <div>
+          <label for="pinjam-nama-anggota" class="block text-xs font-bold text-stone-700 mb-1">
+            Nama Lengkap *
+          </label>
+          <input type="text" id="pinjam-nama-anggota" required placeholder="Nama sesuai pendataan anggota"
+            class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="pinjam-sumber-dana" class="block text-xs font-bold text-stone-700 mb-1">
+              Sumber Dana Pinjaman *
+            </label>
+            <select id="pinjam-sumber-dana" required
+              class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="Kas">Uang Kas</option>
+              <option value="Suka Duka">Uang Suka Duka</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pinjam-nominal" class="block text-xs font-bold text-stone-700 mb-1">
+              Nominal Pinjaman (Rp) *
+            </label>
+            <input type="number" id="pinjam-nominal" required min="10000" step="5000" placeholder="Contoh: 500000"
+              class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+        </div>
+
+        <div>
+          <label for="pinjam-keperluan" class="block text-xs font-bold text-stone-700 mb-1">
+            Keperluan Pinjaman *
+          </label>
+          <input type="text" id="pinjam-keperluan" required placeholder="Tuliskan keperluan pinjaman..."
+            class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        </div>
+
+        <div class="rounded-2xl bg-stone-50 border border-stone-200 p-3.5 grid grid-cols-3 gap-2 text-xs sm:text-sm">
+          <div>
+            <p class="text-[11px] font-semibold text-stone-500">Pokok</p>
+            <p id="pinjam-ringkasan-pokok" class="font-bold text-stone-900 mt-0.5">Rp 0</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-stone-500">Bunga (10%)</p>
+            <p id="pinjam-ringkasan-bunga" class="font-bold text-amber-800 mt-0.5">Rp 0</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-stone-500">Total Kembali</p>
+            <p id="pinjam-ringkasan-total" class="font-extrabold text-[#3d0c14] mt-0.5">Rp 0</p>
+          </div>
+        </div>
+
+        <div id="pinjam-status-pesan" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-1">
+          <button type="button" onclick="tutupModalPinjaman()"
+            class="px-4 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-100 transition">
+            Batal
+          </button>
+          <button type="submit" id="btn-kirim-pinjaman"
+            class="inline-flex items-center justify-center gap-1.5 bg-[#3d0c14] hover:bg-red-950 text-amber-200 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition">
+            Kirim &amp; Lanjut WA &rarr;
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer Kontak & Media Sosial -->
   <footer class="bg-[#24060b] border-t-4 border-amber-400 text-amber-100 mt-auto">
     <div class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
       <div class="space-y-2">
@@ -1189,7 +1209,74 @@
       }).join("");
     }
 
-    // --- FITUR PINJAMAN ANGGOTA (BUNGA 10% + WA PENGURUS) ---
+    // --- POP-UP & VERIFIKASI PINJAMAN ANGGOTA (BUNGA 10% + WA PENGURUS) ---
+    function bukaModalPinjaman() {
+      const modal = document.getElementById("modal-pinjaman-anggota");
+      const box = document.getElementById("pinjam-status-pesan");
+      if (box) {
+        box.classList.add("hidden");
+        box.textContent = "";
+      }
+      if (modal) {
+        modal.classList.remove("hidden");
+        document.body.classList.add("overflow-hidden");
+        document.getElementById("pinjam-kode-anggota")?.focus();
+      }
+      perbaruiRingkasanPinjaman();
+    }
+
+    function tutupModalPinjaman() {
+      const modal = document.getElementById("modal-pinjaman-anggota");
+      if (modal) {
+        modal.classList.add("hidden");
+        document.body.classList.remove("overflow-hidden");
+      }
+    }
+
+    function tutupModalPinjamanJikaBackdrop(event) {
+      if (event.target && event.target.id === "modal-pinjaman-anggota") {
+        tutupModalPinjaman();
+      }
+    }
+
+    function ambilNomorAnggota(anggota) {
+      if (!anggota || typeof anggota !== "object") return "";
+      const kandidat = [
+        anggota.no_wa,
+        anggota.no_hp,
+        anggota.telepon,
+        anggota.no_telepon,
+        anggota.whatsapp,
+        anggota.nomor_wa,
+        anggota.nomor_hp
+      ];
+      for (const val of kandidat) {
+        const bersih = normalisasiNomorWA(val);
+        if (bersih) return bersih;
+      }
+      return "";
+    }
+
+    function cariAnggotaTerdaftar(kodeInput, waInput) {
+      if (!Array.isArray(daftarAnggotaPortal) || daftarAnggotaPortal.length === 0) {
+        return { status: "empty", anggota: null };
+      }
+
+      const kodeBersih = String(kodeInput || "").trim().toUpperCase();
+      const waBersih = normalisasiNomorWA(waInput);
+
+      const cocok = daftarAnggotaPortal.find((a) => {
+        const kodeDb = String(a?.kode_anggota || "").trim().toUpperCase();
+        const waDb = ambilNomorAnggota(a);
+
+        const samaKode = Boolean(kodeBersih && kodeDb && kodeDb === kodeBersih);
+        const samaWa = Boolean(waBersih && waDb && waDb === waBersih);
+        return samaKode || samaWa;
+      });
+
+      return { status: cocok ? "found" : "not_found", anggota: cocok || null };
+    }
+
     function perbaruiRingkasanPinjaman() {
       const inputNominal = document.getElementById("pinjam-nominal");
       const elPokok = document.getElementById("pinjam-ringkasan-pokok");
@@ -1247,21 +1334,20 @@
 
       if (btn) {
         btn.disabled = true;
-        btn.textContent = "Menyimpan ke sistem pinjaman...";
+        btn.textContent = "Memeriksa data anggota...";
       }
 
       try {
-        // Validasi kode anggota jika tabel anggota memuat field kode_anggota
-        if (Array.isArray(daftarAnggotaPortal) && daftarAnggotaPortal.length > 0) {
-          const punyaKode = daftarAnggotaPortal.some((a) => Boolean(a && a.kode_anggota));
-          if (punyaKode) {
-            const cocok = daftarAnggotaPortal.find(
-              (a) => String(a.kode_anggota || "").trim().toUpperCase() === kodeAnggota
-            );
-            if (!cocok) {
-              throw new Error(`Kode anggota "${kodeAnggota}" tidak ditemukan pada data anggota terdaftar.`);
-            }
-          }
+        if (!Array.isArray(daftarAnggotaPortal) || daftarAnggotaPortal.length === 0) {
+          await muatAnggotaPortal();
+        }
+
+        const cek = cariAnggotaTerdaftar(kodeAnggota, noWaBersih);
+        if (cek.status === "empty") {
+          throw new Error("Data anggota belum tersedia di sistem. Pastikan data anggota sudah dimuat.");
+        }
+        if (cek.status === "not_found") {
+          throw new Error("Kode anggota atau nomor telepon/WA tidak terdaftar di sistem. Pengajuan pinjaman tidak dapat diproses.");
         }
 
         const payload = {
@@ -1285,7 +1371,7 @@
           "*PENGAJUAN PINJAMAN — KELUARGA NATATOTO BALI*",
           `• *Kode Anggota:* ${kodeAnggota}`,
           `• *Nama:* ${namaAnggota}`,
-          `• *No. WA Aktif:* ${noWaBersih}`,
+          `• *No. WA Terdaftar:* ${noWaBersih}`,
           `• *Sumber Dana:* ${sumberDana}`,
           `• *Nominal Pinjaman:* ${formatRupiah(nominalPinjaman)}`,
           `• *Bunga (10%):* ${formatRupiah(nominalBunga)}`,
@@ -1302,8 +1388,8 @@
         tampilkanPesanPinjaman(
           "sukses",
           urlWA
-            ? "Pengajuan pinjaman berhasil masuk ke sistem. Membuka WhatsApp Pengurus..."
-            : "Pengajuan pinjaman berhasil masuk ke sistem. Atur nomor WA pengurus di Panel Admin untuk meneruskan otomatis."
+            ? "Terverifikasi sebagai anggota! Pengajuan tersimpan dan membuka WhatsApp Pengurus..."
+            : "Terverifikasi sebagai anggota! Pengajuan tersimpan. Atur nomor WA pengurus di Panel Admin."
         );
 
         document.getElementById("form-pinjaman-anggota")?.reset();
@@ -1312,17 +1398,22 @@
         if (urlWA) {
           setTimeout(() => {
             window.open(urlWA, "_blank", "noopener,noreferrer");
-          }, 500);
+            tutupModalPinjaman();
+          }, 600);
         }
       } catch (err) {
         tampilkanPesanPinjaman("error", err?.message || "Gagal menyimpan pengajuan pinjaman ke sistem.");
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = "Ajukan &amp; Kirim ke WA Pengurus &rarr;";
+          btn.innerHTML = "Kirim &amp; Lanjut WA &rarr;";
         }
       }
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") tutupModalPinjaman();
+    });
 
     sinkronkanLinkPDF();
     bangunDaftarSlide();
