@@ -83,8 +83,8 @@
         </div>
 
         <div>
-          <label for="cari-kartu" class="block text-xs font-semibold text-stone-600 mb-1">Cari Nama / No. WA</label>
-          <input type="text" id="cari-kartu" oninput="cariAnggotaKartu()" placeholder="Contoh: Andi atau 0851..."
+          <label for="cari-kartu" class="block text-xs font-semibold text-stone-600 mb-1">Cari Kode / Nama / No. WA</label>
+          <input type="text" id="cari-kartu" oninput="cariAnggotaKartu()" placeholder="Contoh: NTB-..., Andi, atau 0851..."
             class="w-full text-sm bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
       </div>
@@ -235,6 +235,11 @@
       return "NB-" + (bersih.slice(-6) || "000001");
     }
 
+    function ambilKodeAnggotaDB(anggota) {
+      if (!anggota) return "";
+      return String(anggota.kode_anggota || "").trim().toUpperCase();
+    }
+
     function buatInisial(nama) {
       const kata = String(nama || "").trim().split(/\s+/).filter(Boolean);
       if (kata.length === 0) return "NB";
@@ -290,6 +295,9 @@
       }
 
       const idSingkat = formatIDSingkat(anggota.id);
+      const kodeDB = ambilKodeAnggotaDB(anggota);
+      const kodeKartu = kodeDB || `NTB-${idSingkat.replace("NB-", "")}-BALI`;
+
       perbaruiTampilanFoto(anggota.foto_url || "", anggota.nama_lengkap || "");
       document.getElementById("kartu-nama").textContent = anggota.nama_lengkap || "-";
       document.getElementById("kartu-panggilan").textContent = anggota.nama_panggilan
@@ -301,8 +309,8 @@
       document.getElementById("kartu-pekerjaan").textContent = anggota.pekerjaan || "Anggota / Perantau";
       document.getElementById("kartu-catatan").textContent = anggota.catatan || "Anggota Aktif";
       document.getElementById("kartu-terdaftar").textContent = formatTanggalIndo(anggota.created_at);
-      document.getElementById("kartu-kode-verif").textContent = `NTB-${idSingkat.replace("NB-", "")}-BALI`;
-      document.getElementById("kartu-id").textContent = idSingkat;
+      document.getElementById("kartu-kode-verif").textContent = kodeKartu;
+      document.getElementById("kartu-id").textContent = kodeKartu;
       document.getElementById("kartu-status").textContent = anggota.status_keaktifan || "Aktif";
     }
 
@@ -317,7 +325,11 @@
       }
 
       pilihEl.innerHTML = list
-        .map((a) => `<option value="${a.id}">${a.nama_lengkap} (${a.domisili_bali || "-"})</option>`)
+        .map((a) => {
+          const labelKode = ambilKodeAnggotaDB(a);
+          const suffixKode = labelKode ? ` [${labelKode}]` : "";
+          return `<option value="${a.id}">${a.nama_lengkap}${suffixKode} (${a.domisili_bali || "-"})</option>`;
+        })
         .join("");
 
       const target = pertahankanId
@@ -342,6 +354,7 @@
       }
 
       const cocok = daftarAnggotaKartu.filter((a) =>
+        (a.kode_anggota || "").toLowerCase().includes(q) ||
         (a.nama_lengkap || "").toLowerCase().includes(q) ||
         (a.nama_panggilan || "").toLowerCase().includes(q) ||
         (a.domisili_bali || "").toLowerCase().includes(q) ||
@@ -443,10 +456,11 @@
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-|-$/g, "");
-        const idSingkat = formatIDSingkat(anggotaAktif.id);
+        const kodeFile = (ambilKodeAnggotaDB(anggotaAktif) || formatIDSingkat(anggotaAktif.id))
+          .replace(/[^a-zA-Z0-9-]+/g, "-");
 
         const link = document.createElement("a");
-        link.download = `Kartu-Natatoto-Bali-${namaAman || "anggota"}-${idSingkat}.png`;
+        link.download = `Kartu-Natatoto-Bali-${namaAman || "anggota"}-${kodeFile}.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
       } catch (err) {
@@ -471,7 +485,21 @@
       }
 
       daftarAnggotaKartu = data || [];
-      renderDropdown(daftarAnggotaKartu);
+      const params = new URLSearchParams(window.location.search);
+      const kodeParam = (params.get("kode") || "").trim().toUpperCase();
+      const idParam = (params.get("id") || "").trim();
+
+      let targetId = null;
+      if (kodeParam) {
+        const cocokKode = daftarAnggotaKartu.find((a) => ambilKodeAnggotaDB(a) === kodeParam);
+        if (cocokKode) targetId = cocokKode.id;
+      }
+      if (!targetId && idParam) {
+        const cocokId = daftarAnggotaKartu.find((a) => String(a.id) === idParam);
+        if (cocokId) targetId = cocokId.id;
+      }
+
+      renderDropdown(daftarAnggotaKartu, targetId);
     }
 
     muatAnggotaUntukKartu();
