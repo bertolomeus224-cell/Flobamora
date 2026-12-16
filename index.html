@@ -235,7 +235,7 @@
           <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Fasilitas Anggota &bull; Bunga 10%</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900">Pinjaman Dana Kas &amp; Suka Duka</h2>
           <p class="text-xs sm:text-sm text-stone-500">
-            Khusus anggota terdaftar (berdasarkan nomor telepon/WA atau kode anggota). Klik tombol di samping untuk membuka form pinjaman.
+            Khusus anggota terdaftar (wajib cocok dengan kode anggota, nomor telepon/WA, dan nama lengkap di sistem). Klik tombol di samping untuk membuka form pinjaman.
           </p>
         </div>
 
@@ -709,6 +709,10 @@
       if (!clean) return "";
       if (clean.startsWith("0")) clean = "62" + clean.slice(1);
       return clean.length >= 10 && clean.length <= 15 ? clean : "";
+    }
+
+    function normalisasiNama(raw) {
+      return String(raw || "").trim().replace(/\s+/g, " ").toLowerCase();
     }
 
     function ekstrakNomorWA(teks) {
@@ -1257,21 +1261,45 @@
       return "";
     }
 
-    function cariAnggotaTerdaftar(kodeInput, waInput) {
+    async function verifikasiAnggotaDiSupabase(kodeBersih, waBersih, namaBersih) {
+      const kandidatTabel = ["anggota_komunitas", "anggota_natatoto"];
+      for (const tabel of kandidatTabel) {
+        try {
+          const { data, error } = await db.from(tabel).select("*").limit(500);
+          if (!error && Array.isArray(data) && data.length > 0) {
+            daftarAnggotaPortal = data;
+            simpanLocalStorage(STORAGE_KEY_ANGGOTA, data);
+            return cariAnggotaTerdaftar(kodeBersih, waBersih, namaBersih);
+          }
+        } catch (_) {}
+      }
+      return cariAnggotaTerdaftar(kodeBersih, waBersih, namaBersih);
+    }
+
+    function cariAnggotaTerdaftar(kodeInput, waInput, namaInput = "") {
       if (!Array.isArray(daftarAnggotaPortal) || daftarAnggotaPortal.length === 0) {
         return { status: "empty", anggota: null };
       }
 
       const kodeBersih = String(kodeInput || "").trim().toUpperCase();
       const waBersih = normalisasiNomorWA(waInput);
+      const namaBersih = normalisasiNama(namaInput);
+
+      if (!kodeBersih || !waBersih || !namaBersih) {
+        return { status: "not_found", anggota: null };
+      }
 
       const cocok = daftarAnggotaPortal.find((a) => {
         const kodeDb = String(a?.kode_anggota || "").trim().toUpperCase();
         const waDb = ambilNomorAnggota(a);
+        const namaDb = normalisasiNama(a?.nama_lengkap);
 
-        const samaKode = Boolean(kodeBersih && kodeDb && kodeDb === kodeBersih);
-        const samaWa = Boolean(waBersih && waDb && waDb === waBersih);
-        return samaKode || samaWa;
+        return Boolean(
+          kodeDb && waDb && namaDb &&
+          kodeDb === kodeBersih &&
+          waDb === waBersih &&
+          namaDb === namaBersih
+        );
       });
 
       return { status: cocok ? "found" : "not_found", anggota: cocok || null };
@@ -1310,13 +1338,14 @@
 
       const btn = document.getElementById("btn-kirim-pinjaman");
       const kodeAnggota = (document.getElementById("pinjam-kode-anggota")?.value || "").trim().toUpperCase();
-      const namaAnggota = (document.getElementById("pinjam-nama-anggota")?.value || "").trim();
+      const namaAnggota = (document.getElementById("pinjam-nama-anggota")?.value || "").trim().replace(/\s+/g, " ");
       const noWaRaw = (document.getElementById("pinjam-no-wa")?.value || "").trim();
       const sumberDana = document.getElementById("pinjam-sumber-dana")?.value || "Kas";
       const nominalPinjaman = Number(document.getElementById("pinjam-nominal")?.value || 0);
       const keperluan = (document.getElementById("pinjam-keperluan")?.value || "").trim();
 
       const noWaBersih = normalisasiNomorWA(noWaRaw);
+      const namaBersih = normalisasiNama(namaAnggota);
 
       if (!kodeAnggota || !namaAnggota || !noWaBersih) {
         tampilkanPesanPinjaman("error", "Lengkapi Kode Anggota, Nama Lengkap, dan Nomor Telepon/WA aktif yang valid.");
@@ -1338,22 +1367,26 @@
       }
 
       try {
-        if (!Array.isArray(daftarAnggotaPortal) || daftarAnggotaPortal.length === 0) {
-          await muatAnggotaPortal();
+        let cek = cariAnggotaTerdaftar(kodeAnggota, noWaBersih, namaBersih);
+        if (cek.status !== "found") {
+          cek = await verifikasiAnggotaDiSupabase(kodeAnggota, noWaBersih, namaBersih);
         }
 
-        const cek = cariAnggotaTerdaftar(kodeAnggota, noWaBersih);
         if (cek.status === "empty") {
-          throw new Error("Data anggota belum tersedia di sistem. Pastikan data anggota sudah dimuat.");
+          throw new Error("Data anggota tidak terbaca dari sistem. Periksa koneksi atau izin baca tabel anggota.");
         }
         if (cek.status === "not_found") {
-          throw new Error("Kode anggota atau nomor telepon/WA tidak terdaftar di sistem. Pengajuan pinjaman tidak dapat diproses.");
+          throw new Error("Kode anggota, nomor telepon, atau nama lengkap tidak cocok dengan data anggota terdaftar di sistem.");
         }
 
+        const kodeTerdaftar = String(cek.anggota?.kode_anggota || kodeAnggota).trim().toUpperCase();
+        const waTerdaftar = ambilNomorAnggota(cek.anggota) || noWaBersih;
+        const namaTerdaftar = String(cek.anggota?.nama_lengkap || namaAnggota).trim().replace(/\s+/g, " ");
+
         const payload = {
-          kode_anggota: kodeAnggota,
-          nama_anggota: namaAnggota,
-          no_wa: noWaBersih,
+          kode_anggota: kodeTerdaftar,
+          nama_anggota: namaTerdaftar,
+          no_wa: waTerdaftar,
           sumber_dana: sumberDana,
           nominal_pinjaman: nominalPinjaman,
           bunga_persen: bungaPersen,
@@ -1369,9 +1402,9 @@
         const waPengurus = ambilNomorWATujuanPengurus();
         const isiPesan = [
           "*PENGAJUAN PINJAMAN — KELUARGA NATATOTO BALI*",
-          `• *Kode Anggota:* ${kodeAnggota}`,
-          `• *Nama:* ${namaAnggota}`,
-          `• *No. WA Terdaftar:* ${noWaBersih}`,
+          `• *Kode Anggota:* ${kodeTerdaftar}`,
+          `• *Nama:* ${namaTerdaftar}`,
+          `• *No. WA Terdaftar:* ${waTerdaftar}`,
           `• *Sumber Dana:* ${sumberDana}`,
           `• *Nominal Pinjaman:* ${formatRupiah(nominalPinjaman)}`,
           `• *Bunga (10%):* ${formatRupiah(nominalBunga)}`,
@@ -1431,3 +1464,4 @@
   </script>
 </body>
 </html>
+```[cite: 3]
