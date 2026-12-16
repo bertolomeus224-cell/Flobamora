@@ -93,10 +93,6 @@
             class="inline-flex items-center justify-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-extrabold px-4 py-2.5 rounded-xl shadow transition">
             + Daftar Anggota
           </a>
-          <a href="kartu-anggota.html"
-            class="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-amber-100 border border-amber-300/35 text-xs font-bold px-4 py-2.5 rounded-xl transition">
-            Cek Kartu Anggota
-          </a>
         </div>
       </div>
 
@@ -131,6 +127,28 @@
           <p id="stat-jumlah-kegiatan" class="text-lg font-extrabold text-white mt-0.5">0 Postingan</p>
           <p class="text-xs text-amber-100/75 mt-1">Info &amp; galeri kegiatan komunitas</p>
         </div>
+      </div>
+
+      <!-- Pencarian Nama Anggota -->
+      <div class="bg-white/10 rounded-2xl p-4 border border-amber-300/25 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="cari-nama-anggota" class="text-xs font-bold uppercase tracking-wider text-amber-200">
+            Cari Nama Anggota Terdaftar
+          </label>
+          <span id="info-hasil-cari-anggota" class="text-[11px] text-amber-100/80">
+            Ketik nama anggota untuk mengecek data
+          </span>
+        </div>
+        <div class="relative">
+          <input type="search" id="cari-nama-anggota" oninput="renderHasilCariAnggota()"
+            placeholder="Ketik nama lengkap atau nama panggilan anggota..."
+            class="w-full text-sm bg-white text-stone-900 placeholder-stone-400 rounded-xl px-4 py-2.5 pr-10 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <button type="button" onclick="resetCariAnggota()" aria-label="Bersihkan pencarian"
+            class="text-xs font-bold text-stone-500 hover:text-stone-900 px-2.5 py-1 rounded-lg absolute right-1.5 top-1/2 -translate-y-1/2">
+            &times;
+          </button>
+        </div>
+        <div id="hasil-cari-anggota" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-1"></div>
       </div>
     </section>
 
@@ -181,80 +199,33 @@
       </div>
     </section>
 
-    <!-- DANA KAS & IURAN SUKA DUKA -->
+    <!-- DANA KAS & SUKA DUKA YANG SUDAH DISETORKAN -->
     <section id="dana-kas-suka-duka" class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Keuangan &amp; Solidaritas</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">Dana Kas &amp; Iuran Suka Duka</h2>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Setoran Tercatat</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">Total Kas &amp; Suka Duka Disetorkan</h2>
           <p class="text-xs text-stone-500">
-            Pengelolaan kas rutin bulanan dan dana solidaritas suka duka anggota Keluarga Natatoto Bali.
+            Akumulasi setoran iuran kas dan suka duka yang sudah masuk dan tercatat.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <a id="btn-wa-bendahara" href="#kontak"
-            class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3.5 py-2 rounded-xl transition">
-            Chat Bendahara WA
-          </a>
-          <a href="kas-arisan.html"
-            class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#3d0c14] hover:bg-red-950 text-amber-200 px-3.5 py-2 rounded-xl transition">
-            Rekap Kas &amp; Arisan &rarr;
-          </a>
-        </div>
+        <a href="kas-arisan.html"
+          class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#3d0c14] hover:bg-red-950 text-amber-200 px-3.5 py-2 rounded-xl transition">
+          Detail Kas &amp; Arisan &rarr;
+        </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 sm:p-5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-[#3d0c14]">Dana Kas</p>
-            <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">Tentatif</span>
-          </div>
-          <p id="nominal-dana-kas" class="text-2xl font-black text-stone-900">Rp 5.000 <span class="text-xs font-semibold text-stone-500">/ kepala</span></p>
-          <p class="text-xs text-stone-600 leading-relaxed">
-            Dikumpulkan pada pertemuan rutin bulanan setiap Minggu Ke-2 untuk kebutuhan operasional dan kebersamaan paguyuban.
-          </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-5 space-y-1.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Total Kas Disetorkan</p>
+          <p id="total-kas-disetorkan" class="text-2xl sm:text-3xl font-black text-stone-900">Rp 0</p>
+          <p class="text-xs text-stone-600">Total setoran iuran kas yang sudah tercatat.</p>
         </div>
 
-        <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 sm:p-5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-[#3d0c14]">Iuran Suka Duka</p>
-            <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">Tentatif</span>
-          </div>
-          <p id="nominal-suka-duka" class="text-2xl font-black text-stone-900">Rp 10.000 <span class="text-xs font-semibold text-stone-500">/ kepala</span></p>
-          <p class="text-xs text-stone-600 leading-relaxed">
-            Wujud solidaritas dan dukungan kekeluargaan anggota saat ada momen suka maupun duka warga di perantauan.
-          </p>
-        </div>
-
-        <div class="rounded-2xl bg-[#3d0c14] text-amber-50 p-4 sm:p-5 space-y-2 border-l-4 border-amber-400">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Aturan Per Kepala &amp; Bendahara</p>
-          <p class="text-xs text-amber-100/90 leading-relaxed">
-            Pasangan menikah dihitung <span class="font-bold text-amber-300">1 kepala</span>; kakak-adik kandung dihitung <span class="font-bold text-amber-300">per kepala masing-masing</span>.
-          </p>
-          <p class="text-xs text-amber-100/80 pt-1">
-            Bendahara: <span class="font-bold text-white">Rolin</span> (didampingi <span class="font-bold text-white">Azi Mira</span>).
-          </p>
-        </div>
-      </div>
-
-      <!-- Tombol Akses Cepat Kas, Suka Duka & Anggota -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-100">
-        <p class="text-xs text-stone-600">
-          Anggota terdaftar saat ini: <span id="teks-ringkas-anggota" class="font-bold text-stone-900">0 Anggota</span>. Pastikan data diri dan status keaktifan Anda sudah tercatat.
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <a href="daftar.html"
-            class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#3d0c14] hover:bg-red-950 text-amber-200 px-3.5 py-2 rounded-xl transition">
-            + Daftar Anggota
-          </a>
-          <a href="kartu-anggota.html"
-            class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 px-3.5 py-2 rounded-xl transition">
-            Cek Kartu Anggota
-          </a>
-          <a href="#kontak"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 px-3.5 py-2 rounded-xl transition">
-            Kontak Pengurus
-          </a>
+        <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-5 space-y-1.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Total Suka Duka Disetorkan</p>
+          <p id="total-suka-duka-disetorkan" class="text-2xl sm:text-3xl font-black text-stone-900">Rp 0</p>
+          <p class="text-xs text-stone-600">Total setoran iuran suka duka yang sudah tercatat.</p>
         </div>
       </div>
     </section>
@@ -386,7 +357,7 @@
       <div id="list-kontak-pengurus" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
 
       <!-- Info Singkat Layanan & Akses Cepat -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm pt-2 border-t border-stone-100">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm pt-2 border-t border-stone-100">
         <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
           <p class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">Wilayah Domisili</p>
           <p class="font-semibold text-stone-900">Seluruh Wilayah Bali</p>
@@ -397,18 +368,6 @@
           <p class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">Waktu Pertemuan</p>
           <p class="font-semibold text-stone-900">Wajib Minggu Ke-2</p>
           <p class="text-xs text-stone-600">Koordinasi kas, arisan, dan silaturahmi bulanan.</p>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-          <p class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">Layanan Mandiri Anggota</p>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <a href="daftar.html" class="text-xs font-semibold bg-[#3d0c14] text-amber-200 px-3 py-1.5 rounded-lg hover:bg-red-950 transition">
-              Daftar Anggota
-            </a>
-            <a href="kartu-anggota.html" class="text-xs font-semibold bg-amber-100 text-amber-900 px-3 py-1.5 rounded-lg hover:bg-amber-200 transition">
-              Kartu Anggota
-            </a>
-          </div>
         </div>
       </div>
     </section>
@@ -599,6 +558,7 @@
       }
     ];
 
+    let daftarAnggotaPortal = [];
     let jumlahAnggotaTerdaftar = 0;
     let dataRapat = [];
     let dataStruktur = [];
@@ -614,6 +574,12 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function formatRupiah(angka) {
+      const nilai = Number(angka || 0);
+      const tanda = nilai < 0 ? "-" : "";
+      return `${tanda}Rp ${Math.abs(nilai).toLocaleString("id-ID")}`;
     }
 
     function normalisasiNomorWA(raw) {
@@ -661,23 +627,6 @@
       </a>`;
     }
 
-    function perbaruiLinkBendahara() {
-      const btn = document.getElementById("btn-wa-bendahara");
-      if (!btn) return;
-      const bendahara = dataStruktur.find((s) => String(s.jabatan || "").toLowerCase().includes("bendahara"));
-      const waNomor = bendahara ? ambilNomorWAPengurus(bendahara) : "";
-      if (waNomor) {
-        const pesan = encodeURIComponent("Halo Bendahara Natatoto Bali, saya ingin menanyakan info Dana Kas & Iuran Suka Duka.");
-        btn.href = `https://wa.me/${waNomor}?text=${pesan}`;
-        btn.target = "_blank";
-        btn.rel = "noopener noreferrer";
-      } else {
-        btn.href = "#kontak";
-        btn.removeAttribute("target");
-        btn.removeAttribute("rel");
-      }
-    }
-
     function bacaLocalStorage(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -697,49 +646,138 @@
 
     function perbaruiStatistikBeranda() {
       const statAnggota = document.getElementById("stat-jumlah-anggota");
-      const teksRingkasAnggota = document.getElementById("teks-ringkas-anggota");
       const statRapat = document.getElementById("stat-jumlah-rapat");
       const statKegiatan = document.getElementById("stat-jumlah-kegiatan");
 
       if (statAnggota) statAnggota.textContent = `${jumlahAnggotaTerdaftar} Anggota`;
-      if (teksRingkasAnggota) teksRingkasAnggota.textContent = `${jumlahAnggotaTerdaftar} Anggota`;
       if (statRapat) statRapat.textContent = `${dataRapat.length} Agenda`;
       if (statKegiatan) statKegiatan.textContent = `${dataKegiatan.length} Postingan`;
     }
 
-  async function muatJumlahAnggota() {
-      const lokalAnggota = bacaLocalStorage(STORAGE_KEY_ANGGOTA, []);
-      jumlahAnggotaTerdaftar = Array.isArray(lokalAnggota) ? lokalAnggota.length : 0;
-      perbaruiStatistikBeranda();
+    function renderHasilCariAnggota() {
+      const inputEl = document.getElementById("cari-nama-anggota");
+      const hasilEl = document.getElementById("hasil-cari-anggota");
+      const infoEl = document.getElementById("info-hasil-cari-anggota");
+      if (!inputEl || !hasilEl || !infoEl) return;
 
-      const kandidatTabel = [
-        "anggota_komunitas",
-        "anggota_natatoto",
-        "anggota",
-        "data_anggota",
-      ];
+      const q = inputEl.value.trim().toLowerCase();
+      if (!q) {
+        hasilEl.classList.add("hidden");
+        hasilEl.classList.remove("grid");
+        hasilEl.innerHTML = "";
+        infoEl.textContent = "Ketik nama anggota untuk mengecek data";
+        return;
+      }
 
-      for (const namaTabel of kandidatTabel) {
-        try {
-          const { count, error } = await db
-            .from(namaTabel)
-            .select("*", { count: "exact", head: true });
+      const cocok = daftarAnggotaPortal.filter((a) => {
+        const namaLengkap = String(a.nama_lengkap || "").toLowerCase();
+        const namaPanggilan = String(a.nama_panggilan || "").toLowerCase();
+        const domisili = String(a.domisili_bali || "").toLowerCase();
+        return namaLengkap.includes(q) || namaPanggilan.includes(q) || domisili.includes(q);
+      });
 
-          if (error) {
-            console.warn(`[muatJumlahAnggota] Tabel "${namaTabel}":`, error.message);
-            continue;
-          }
+      hasilEl.classList.remove("hidden");
+      hasilEl.classList.add("grid");
+      infoEl.textContent = `${cocok.length} anggota ditemukan`;
 
-          if (typeof count === "number") {
-            jumlahAnggotaTerdaftar = count;
-            perbaruiStatistikBeranda();
-            return;
-          }
-        } catch (err) {
-          console.warn(`[muatJumlahAnggota] Gagal query "${namaTabel}":`, err);
-        }
+      if (cocok.length === 0) {
+        hasilEl.innerHTML = `
+          <div class="col-span-full bg-black/25 border border-white/15 rounded-xl p-3 text-xs text-amber-100/85">
+            Tidak ada anggota yang cocok dengan kata kunci "<strong>${escapeHTML(inputEl.value.trim())}</strong>".
+          </div>
+        `;
+        return;
+      }
+
+      hasilEl.innerHTML = cocok.slice(0, 12).map((a) => {
+        const panggilan = a.nama_panggilan ? ` (${escapeHTML(a.nama_panggilan)})` : "";
+        const status = a.status_keaktifan || "Aktif";
+        return `
+          <div class="bg-white text-stone-800 rounded-xl p-3 border border-amber-200 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-bold text-xs sm:text-sm text-stone-900 truncate">${escapeHTML(a.nama_lengkap)}${panggilan}</p>
+              <p class="text-[11px] text-stone-500 truncate">${escapeHTML(a.domisili_bali || "Bali")}</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
+              ${escapeHTML(status)}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetCariAnggota() {
+      const inputEl = document.getElementById("cari-nama-anggota");
+      if (inputEl) {
+        inputEl.value = "";
+        renderHasilCariAnggota();
+        inputEl.focus();
       }
     }
+
+    async function muatAnggotaPortal() {
+      const lokalAnggota = bacaLocalStorage(STORAGE_KEY_ANGGOTA, []);
+      daftarAnggotaPortal = lokalAnggota;
+      jumlahAnggotaTerdaftar = lokalAnggota.length;
+      perbaruiStatistikBeranda();
+
+      const kandidatTabel = ["anggota_komunitas", "anggota_natatoto"];
+      for (const namaTabel of kandidatTabel) {
+        try {
+          const { data, count, error } = await db
+            .from(namaTabel)
+            .select("id, nama_lengkap, nama_panggilan, domisili_bali, status_keaktifan", { count: "exact" })
+            .order("nama_lengkap", { ascending: true });
+
+          if (!error) {
+            if (Array.isArray(data) && data.length > 0) {
+              daftarAnggotaPortal = data;
+              jumlahAnggotaTerdaftar = typeof count === "number" ? count : data.length;
+            } else if (typeof count === "number") {
+              jumlahAnggotaTerdaftar = count;
+            }
+            perbaruiStatistikBeranda();
+            renderHasilCariAnggota();
+            return;
+          }
+        } catch (_) {}
+      }
+    }
+
+    async function muatTotalKasDanSukaDuka() {
+      const elKas = document.getElementById("total-kas-disetorkan");
+      const elSukaDuka = document.getElementById("total-suka-duka-disetorkan");
+
+      let totalKas = 0;
+      let totalSukaDuka = 0;
+
+      try {
+        const { data, error } = await db
+          .from("transaksi_bulanan")
+          .select("jenis, nominal, status_bayar, catatan");
+
+        if (!error && Array.isArray(data)) {
+          data.forEach((item) => {
+            if (item.status_bayar === "Belum Bayar") return;
+            const nominal = Number(item.nominal || 0);
+            if (!Number.isFinite(nominal)) return;
+
+            const jenisTeks = String(item.jenis || "").toLowerCase();
+            const catatanTeks = String(item.catatan || "").toLowerCase();
+
+            if (jenisTeks.includes("suka") || jenisTeks.includes("duka") || catatanTeks.includes("suka duka")) {
+              totalSukaDuka += nominal;
+            } else if (jenisTeks === "kas" || jenisTeks.includes("iuran kas")) {
+              totalKas += nominal;
+            }
+          });
+        }
+      } catch (_) {}
+
+      if (elKas) elKas.textContent = formatRupiah(totalKas);
+      if (elSukaDuka) elSukaDuka.textContent = formatRupiah(totalSukaDuka);
+    }
+
     function bangunDaftarSlide() {
       const slidesDariKegiatan = [];
       dataKegiatan.forEach((k) => {
@@ -899,7 +937,6 @@
       } catch (_) {
         dataStruktur = lokal;
       }
-      perbaruiLinkBendahara();
       renderStrukturPortal();
       renderKontakPengurus();
     }
@@ -1033,7 +1070,13 @@
 
     sinkronkanLinkPDF();
     bangunDaftarSlide();
-    Promise.all([muatJumlahAnggota(), muatRapatPortal(), muatStrukturPortal(), muatKegiatanPortal()]);
+    Promise.all([
+      muatAnggotaPortal(),
+      muatTotalKasDanSukaDuka(),
+      muatRapatPortal(),
+      muatStrukturPortal(),
+      muatKegiatanPortal()
+    ]);
   </script>
 </body>
 </html>
