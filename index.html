@@ -188,13 +188,13 @@
         <div id="list-struktur-portal" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
 
-      <!-- Panel Unduh Dokumen PDF Aturan & Tata Tertib + Ringkasan 6 Pasal -->
+      <!-- Panel Pratinjau (View) & Unduh Dokumen PDF Aturan & Tata Tertib + Ringkasan 6 Pasal -->
       <div id="dokumen-aturan" class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Dokumen Resmi &bull; 3 Halaman</span>
             <h2 class="text-lg sm:text-xl font-bold text-stone-900">Aturan &amp; Tata Tertib Kewajiban Anggota</h2>
-            <p class="text-xs text-stone-500">Baca ringkasan 6 pasal utama di bawah ini atau unduh/buka dokumen PDF lengkapnya.</p>
+            <p class="text-xs text-stone-500">Pratinjau langsung di halaman, buka di tab baru, atau unduh salinan PDF.</p>
           </div>
           <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">
             PDF Resmi
@@ -210,11 +210,11 @@
               <p class="text-sm sm:text-base font-bold text-stone-900">
                 Aturan &amp; Tata Tertib Kewajiban — Keluarga Natatoto Bali
               </p>
-              <p class="text-xs text-stone-500 break-all">
-                File di server: <span class="font-mono text-stone-700">aturan-natatoto-bali.pdf</span> (letakkan di folder utama proyek/Vercel)
+              <p id="label-sumber-pdf" class="text-xs text-stone-500 break-all">
+                Sumber: <span class="font-mono text-stone-700">aturan-natatoto-bali.pdf</span>
               </p>
               <p class="text-xs text-stone-600 leading-relaxed pt-0.5">
-                Pedoman kehadiran pertemuan rutin, perhitungan per kepala, iuran &amp; arisan, administrasi/keuangan, keluar/pulang kampung, ketidakhadiran &amp; pelanggaran, serta pemegang kartu anggota sah.
+                Pedoman kehadiran pertemuan rutin, perhitungan per kepala, iuran &amp; suka duka, administrasi/keuangan, keluar/pulang kampung, ketidakhadiran &amp; pelanggaran, serta pemegang kartu anggota sah.
               </p>
             </div>
           </div>
@@ -222,15 +222,32 @@
           <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
             <a id="link-unduh-aturan-pdf"
               href="aturan-natatoto-bali.pdf"
-              download="Aturan & Tata Tertib Kewajiban — Keluarga Natatoto Bali (3).pdf"
+              download="Aturan & Tata Tertib Kewajiban — Keluarga Natatoto Bali.pdf"
               class="inline-flex items-center justify-center gap-1.5 bg-[#3d0c14] hover:bg-red-950 text-amber-200 text-xs font-bold px-4 py-2.5 rounded-xl transition text-center">
-              &darr; Unduh PDF Aturan
+              &darr; Download PDF
             </a>
-            <a href="aturan-natatoto-bali.pdf"
+            <a id="link-lihat-aturan-pdf"
+              href="aturan-natatoto-bali.pdf"
               target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 text-xs font-semibold px-4 py-2 rounded-xl transition text-center">
-              Buka / Lihat PDF
+              View Tab Baru
             </a>
+          </div>
+        </div>
+
+        <!-- Pratinjau (View) Dokumen PDF Langsung di Halaman -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs text-stone-500">
+            <span class="font-semibold text-stone-700">Pratinjau Dokumen (View)</span>
+            <span>Gunakan View Tab Baru atau Download PDF jika browser tidak menampilkan inline viewer.</span>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-100">
+            <iframe id="iframe-aturan-pdf"
+              src="aturan-natatoto-bali.pdf#toolbar=1&navpanes=0"
+              title="Pratinjau Aturan & Tata Tertib Kewajiban Keluarga Natatoto Bali"
+              class="w-full h-[460px] sm:h-[580px] bg-white"
+              loading="lazy">
+            </iframe>
           </div>
         </div>
 
@@ -244,42 +261,42 @@
             <div class="rounded-2xl border border-stone-200 bg-white p-4 space-y-1">
               <p class="font-bold text-stone-900">1. Pertemuan Rutin &amp; Kewajiban Kehadiran</p>
               <p class="text-stone-600 leading-relaxed">
-                Wajib dilaksanakan setiap <span class="font-semibold text-stone-800">Minggu Ke-2</span> bulanan di Bali. Jika berhalangan (shift kerja, sakit, atau keperluan mendesak), wajib memberi kabar lebih awal ke pengurus/koordinator wilayah.
+                Wajib dilaksanakan setiap <span class="font-semibold text-stone-800">Minggu Ke-2</span> setiap bulan di Bali. Anggota berhalangan (shift kerja, sakit, atau keperluan mendesak) wajib memberi kabar lebih awal ke pengurus atau koordinator wilayah.
               </p>
             </div>
 
             <div class="rounded-2xl border border-stone-200 bg-white p-4 space-y-1">
               <p class="font-bold text-stone-900">2. Aturan Perhitungan Iuran</p>
               <p class="text-stone-600 leading-relaxed">
-                Dihitung <span class="font-semibold text-stone-800">per kepala</span>: pasangan menikah = 1 kepala; kakak-adik kandung = per kepala masing-masing. Kas: <span class="font-semibold text-stone-800">Rp 5.000/kepala</span>; Suka Duka: <span class="font-semibold text-stone-800">Rp 10.000/kepala</span> (tentatif).
+                Dihitung <span class="font-semibold text-stone-800">per kepala</span>: pasangan suami-istri menikah = 1 kepala; kakak-adik kandung = per kepala masing-masing. Kas: <span class="font-semibold text-stone-800">Rp 5.000/kepala</span>; Suka Duka: <span class="font-semibold text-stone-800">Rp 10.000/kepala</span> (tentatif).
               </p>
             </div>
 
             <div class="rounded-2xl border border-stone-200 bg-white p-4 space-y-1">
               <p class="font-bold text-stone-900">3. Kewajiban Administrasi, Keuangan &amp; Sikap Bersama</p>
               <p class="text-stone-600 leading-relaxed">
-                Data anggota wajib diperbarui (termasuk WA aktif &amp; domisili), iuran/arisan dikoordinasikan dengan bendahara (Rolin didampingi Sdri Mira), pencatatan transparan, serta menjaga rukun, solidaritas, dan nama baik.
+                Data anggota wajib diperbarui (nama lengkap/panggilan, asal daerah, domisili di Bali, nomor WhatsApp aktif, status keaktifan), iuran/suka duka dikoordinasikan dengan bendahara (Rolin didampingi Sdri Mira), pencatatan transparan, serta menjaga rukun &amp; solidaritas.
               </p>
             </div>
 
             <div class="rounded-2xl border border-stone-200 bg-white p-4 space-y-1">
               <p class="font-bold text-stone-900">4. Ketentuan Keluar atau Pulang ke Daerah Asal</p>
               <p class="text-stone-600 leading-relaxed">
-                Anggota keluar setelah melunasi iuran/kas dicatat tertib dan dana yang telah disetor menjadi milik bersama (tidak ditarik kembali). Pulang permanen ke daerah asal wajib melapor dan menyelesaikan administrasi.
+                Anggota keluar setelah melunasi iuran/kas dicatat tertib dan dana yang disetor menjadi dana bersama (tidak ditarik kembali). Pulang permanen ke daerah asal wajib melapor, menyelesaikan administrasi, dan memperbarui status keanggotaan.
               </p>
             </div>
 
             <div class="rounded-2xl border border-stone-200 bg-white p-4 space-y-1">
               <p class="font-bold text-stone-900">5. Ketidakhadiran 5 Bulan &amp; Kesalahan Fatal</p>
               <p class="text-stone-600 leading-relaxed">
-                Absen <span class="font-semibold text-stone-800">5 bulan berturut-turut</span> tanpa alasan sah dapat ditinjau status keaktifannya. Kesalahan fatal (penyalahgunaan dana, pencemaran nama baik, pelanggaran berat) ditindak tegas melalui musyawarah.
+                Tidak hadir <span class="font-semibold text-stone-800">5 bulan berturut-turut</span> tanpa kabar/alasan sah dapat ditinjau status keaktifannya melalui musyawarah. Kesalahan fatal (penyalahgunaan/penggelapan dana, pencemaran nama baik, pelanggaran berat) ditindak tegas lewat musyawarah.
               </p>
             </div>
 
             <div class="rounded-2xl border border-stone-200 bg-white p-4 space-y-1">
               <p class="font-bold text-stone-900">6. Hak &amp; Kewajiban Pemegang Kartu Anggota</p>
               <p class="text-stone-600 leading-relaxed">
-                Kartu anggota sah menjadi identitas resmi keanggotaan; pemegang wajib hadir rutin Minggu Ke-2, memenuhi ketentuan iuran per kepala, berpartisipasi dalam suka duka, serta tidak memindahtangankan kartu.
+                Kartu anggota sah merupakan identitas resmi; pemegang wajib hadir rutin Minggu Ke-2 (menyesuaikan shift kerja), memenuhi ketentuan per kepala &amp; kas, berpartisipasi dalam suka/duka, tidak memindahtangankan kartu, dan memperbarui data bila berubah.
               </p>
             </div>
           </div>
@@ -445,6 +462,47 @@
   <script src="config.js"></script>
   <script>
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Ganti dengan Public URL Supabase Storage setelah bucket diatur menjadi Public bucket
+    const URL_PDF_ATURAN = "https://qzxeccpbxqyoiyaybqru.supabase.co/storage/v1/object/public/aturan-natatoto-bali.pdf/Aturan_Kewajiban.pdf";
+    const NAMA_FILE_UNDUH = "Aturan & Tata Tertib Kewajiban — Keluarga Natatoto Bali.pdf";
+
+    function sinkronkanLinkPDF(url = URL_PDF_ATURAN) {
+      const linkUnduh = document.getElementById("link-unduh-aturan-pdf");
+      const linkLihat = document.getElementById("link-lihat-aturan-pdf");
+      const iframePdf = document.getElementById("iframe-aturan-pdf");
+      const labelSumber = document.getElementById("label-sumber-pdf");
+
+      if (linkUnduh) {
+        linkUnduh.href = url;
+        linkUnduh.setAttribute("download", NAMA_FILE_UNDUH);
+        linkUnduh.onclick = async (e) => {
+          e.preventDefault();
+          try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error("Gagal mengambil file PDF");
+            const blob = await res.blob();
+            const pdfBlob = new Blob([blob], { type: "application/pdf" });
+            const blobUrl = URL.createObjectURL(pdfBlob);
+            const a = document.createElement("a");
+            a.href = blobUrl;
+            a.download = NAMA_FILE_UNDUH;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+          } catch (_) {
+            window.open(url, "_blank", "noopener,noreferrer");
+          }
+        };
+      }
+
+      if (linkLihat) linkLihat.href = url;
+      if (iframePdf) iframePdf.src = `${url}#toolbar=1&navpanes=0`;
+      if (labelSumber) {
+        labelSumber.innerHTML = `Sumber: <span class="font-mono text-stone-700">${escapeHTML(url)}</span>`;
+      }
+    }
 
     const STORAGE_KEY_RAPAT = "natatoto_hasil_rapat_v1";
     const STORAGE_KEY_STRUKTUR = "natatoto_struktur_organisasi_v1";
@@ -872,6 +930,7 @@
       }).join("");
     }
 
+    sinkronkanLinkPDF();
     bangunDaftarSlide();
     Promise.all([muatRapatPortal(), muatStrukturPortal(), muatKegiatanPortal()]);
   </script>
