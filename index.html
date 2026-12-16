@@ -206,15 +206,9 @@
             <div class="w-12 h-12 rounded-2xl bg-[#3d0c14] text-amber-300 font-black text-xs flex items-center justify-center shrink-0 border border-amber-400/40">
               PDF
             </div>
-            <div class="space-y-1">
+            <div>
               <p class="text-sm sm:text-base font-bold text-stone-900">
                 Aturan &amp; Tata Tertib Kewajiban — Keluarga Natatoto Bali
-              </p>
-              <p id="label-sumber-pdf" class="text-xs text-stone-500 break-all">
-                Sumber: <span class="font-mono text-stone-700">aturan-natatoto-bali.pdf</span>
-              </p>
-              <p class="text-xs text-stone-600 leading-relaxed pt-0.5">
-                Pedoman kehadiran pertemuan rutin, perhitungan per kepala, iuran &amp; suka duka, administrasi/keuangan, keluar/pulang kampung, ketidakhadiran &amp; pelanggaran, serta pemegang kartu anggota sah.
               </p>
             </div>
           </div>
@@ -420,7 +414,6 @@
       const linkUnduh = document.getElementById("link-unduh-aturan-pdf");
       const linkLihat = document.getElementById("link-lihat-aturan-pdf");
       const iframePdf = document.getElementById("iframe-aturan-pdf");
-      const labelSumber = document.getElementById("label-sumber-pdf");
 
       if (linkUnduh) {
         linkUnduh.href = url;
@@ -448,9 +441,6 @@
 
       if (linkLihat) linkLihat.href = url;
       if (iframePdf) iframePdf.src = `${url}#toolbar=1&navpanes=0`;
-      if (labelSumber) {
-        labelSumber.innerHTML = `Sumber: <span class="font-mono text-stone-700">${escapeHTML(url)}</span>`;
-      }
     }
 
     const STORAGE_KEY_RAPAT = "natatoto_hasil_rapat_v1";
