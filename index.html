@@ -196,9 +196,9 @@
             class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3.5 py-2 rounded-xl transition">
             Chat Bendahara WA
           </a>
-          <a href="admin.html"
+          <a href="kas-arisan.html"
             class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#3d0c14] hover:bg-red-950 text-amber-200 px-3.5 py-2 rounded-xl transition">
-            Kelola di Admin &rarr;
+            Rekap Kas &amp; Arisan &rarr;
           </a>
         </div>
       </div>
@@ -712,20 +712,24 @@
       jumlahAnggotaTerdaftar = lokalAnggota.length;
       perbaruiStatistikBeranda();
 
-      try {
-        const { count, data, error } = await db
-          .from("anggota_natatoto")
-          .select("id", { count: "exact", head: false });
+      const namaTabelAnggota = ["anggota_komunitas", "anggota_natatoto"];
+      for (const namaTabel of namaTabelAnggota) {
+        try {
+          const { count, data, error } = await db
+            .from(namaTabel)
+            .select("id", { count: "exact", head: false });
 
-        if (!error) {
-          if (typeof count === "number") {
-            jumlahAnggotaTerdaftar = count;
-          } else if (Array.isArray(data)) {
-            jumlahAnggotaTerdaftar = data.length;
+          if (!error) {
+            if (typeof count === "number") {
+              jumlahAnggotaTerdaftar = count;
+            } else if (Array.isArray(data)) {
+              jumlahAnggotaTerdaftar = data.length;
+            }
+            perbaruiStatistikBeranda();
+            return;
           }
-          perbaruiStatistikBeranda();
-        }
-      } catch (_) {}
+        } catch (_) {}
+      }
     }
 
     function bangunDaftarSlide() {
