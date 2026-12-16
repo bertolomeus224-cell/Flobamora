@@ -39,7 +39,7 @@
     }
   </style>
 </head>
-<body class="bg-tenun-nagekeo text-stone-800 min-h-screen pb-16 antialiased">
+<body class="bg-tenun-nagekeo text-stone-800 min-h-screen flex flex-col antialiased">
 
   <!-- Navbar Sticky -->
   <header class="sticky top-0 z-40 bg-[#2b070d]/95 backdrop-blur border-b border-amber-400/30 text-white">
@@ -69,7 +69,7 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-6 pb-10 space-y-8">
 
     <!-- 1. BERANDA -->
     <section id="beranda" class="hero-tenun text-white rounded-3xl p-6 sm:p-8 border-b-4 border-amber-400 shadow-xl space-y-6">
@@ -85,7 +85,6 @@
             Rumah bersama warga perantau asal Nagekeo di Bali untuk menjaga tali persaudaraan, saling menopang dalam suka dan duka, serta merawat kebersamaan lintas wilayah.
           </p>
         </div>
-
       </div>
 
       <!-- Ringkasan Singkat -->
@@ -217,12 +216,132 @@
           <p class="text-xs text-stone-600">Koordinasi kas, arisan, dan silaturahmi bulanan.</p>
         </div>
 
-        
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">Layanan Mandiri Anggota</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="daftar.html" class="text-xs font-semibold bg-[#3d0c14] text-amber-200 px-3 py-1.5 rounded-lg hover:bg-red-950 transition">
+              Daftar Anggota
+            </a>
+            <a href="kartu-anggota.html" class="text-xs font-semibold bg-amber-100 text-amber-900 px-3 py-1.5 rounded-lg hover:bg-amber-200 transition">
+              Kartu Anggota
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RINGKASAN VISI & MISI DI BAGIAN BAWAH HALAMAN -->
+    <section id="visi-misi-bawah" class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border-t-4 border-amber-400 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-stone-100 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Komitmen Paguyuban</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">Visi &amp; Misi Keluarga Natatoto Bali</h2>
+        </div>
+        <a href="#beranda" class="text-xs font-semibold text-[#3d0c14] hover:underline">
+          Kembali ke Atas &uarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-2xl bg-[#3d0c14] text-amber-50 p-5 sm:p-6 space-y-2 border-l-4 border-amber-400">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Visi Kami</p>
+          <p class="text-sm leading-relaxed">
+            Menjadi rumah silaturahmi keluarga Natatoto di Bali yang rukun, guyub, dan saling menguatkan dalam semangat kekeluargaan perantau agar setiap anggota merasa memiliki keluarga di tanah rantau.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-5 sm:p-6 space-y-2.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#3d0c14]">Misi Kami</p>
+          <ul class="space-y-2 text-sm text-stone-700 leading-relaxed list-disc pl-5">
+            <li>Menghidupkan pertemuan wajib Minggu Ke-2 sebagai ruang mempererat persaudaraan dan musyawarah.</li>
+            <li>Hadir saling menopang dalam suka dan duka serta menata kas, arisan, dan data anggota secara tertib.</li>
+            <li>Menjaga sikap saling menghormati, ketertiban bersama, dan nama baik warga Nagekeo di Bali.</li>
+          </ul>
         </div>
       </div>
     </section>
 
   </main>
+
+  <!-- Header Bawah / Footer Kontak & Media Sosial -->
+  <footer class="bg-[#24060b] border-t-4 border-amber-400 text-amber-100 mt-auto">
+    <div class="bg-[#3d0c14] border-b border-amber-400/20">
+      <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-amber-400 text-[#3d0c14] font-black text-xs flex items-center justify-center">
+            NB
+          </span>
+          <div>
+            <p class="text-sm font-extrabold tracking-wide text-white">KELUARGA NATATOTO BALI</p>
+            <p class="text-[11px] text-amber-200/80">Kontak Resmi &amp; Media Sosial Komunitas</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <a href="#beranda" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-100 font-semibold transition">Beranda</a>
+          <a href="#visi-misi-bawah" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-100 font-semibold transition">Visi &amp; Misi</a>
+          <a href="daftar.html" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold transition">+ Daftar Anggota</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+      <div class="space-y-2">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Tentang Natatoto Bali</h3>
+        <p class="text-amber-100/85 leading-relaxed">
+          Paguyuban warga perantau asal Nagekeo di Bali yang berfokus pada silaturahmi rutin Minggu Ke-2, solidaritas suka duka, kas &amp; arisan, serta keterbukaan informasi anggota.
+        </p>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Kontak &amp; Kanal Resmi</h3>
+        <ul class="space-y-1.5 text-amber-100/90">
+          <li>
+            <span class="text-amber-300/80 font-semibold">WhatsApp:</span>
+            <a href="#kontak" class="hover:text-amber-300 underline underline-offset-2">Hubungi Pengurus via Kontak</a>
+          </li>
+          <li>
+            <span class="text-amber-300/80 font-semibold">Email:</span>
+            <a href="mailto:natatotobali@gmail.com" class="hover:text-amber-300 underline underline-offset-2">natatotobali@gmail.com</a>
+          </li>
+          <li>
+            <span class="text-amber-300/80 font-semibold">Domisili:</span>
+            <span>Seluruh Wilayah Bali</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Media Sosial</h3>
+        <p class="text-amber-100/75">Ikuti kabar, dokumentasi kegiatan, dan momen kebersamaan Natatoto Bali:</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-stone-950 text-amber-100 font-semibold border border-amber-300/25 transition">
+            Instagram
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-stone-950 text-amber-100 font-semibold border border-amber-300/25 transition">
+            TikTok
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-stone-950 text-amber-100 font-semibold border border-amber-300/25 transition">
+            Facebook
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-stone-950 text-amber-100 font-semibold border border-amber-300/25 transition">
+            YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-amber-400/20 bg-black/25">
+      <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-amber-200/75">
+        <p>&copy; 2026 Keluarga Natatoto Bali. Seluruh hak cipta dilindungi.</p>
+        <p>Rukun &bull; Silaturahmi &bull; Solidaritas</p>
+      </div>
+    </div>
+  </footer>
 
   <script src="config.js"></script>
   <script>
