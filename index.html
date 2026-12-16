@@ -58,8 +58,9 @@
         <a href="#beranda" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Beranda</a>
         <a href="#slideshow-kegiatan" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Dokumentasi</a>
         <a href="#dana-kas-suka-duka" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Kas &amp; Suka Duka</a>
+        <a href="#pinjaman-anggota" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Pinjaman</a>
         <a href="#kegiatan" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Kegiatan</a>
-        <a href="#dokumen-aturan" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Aturan & Kewajiban</a>
+        <a href="#dokumen-aturan" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Aturan &amp; Kewajiban</a>
         <a href="#kontak" class="px-3 py-1.5 rounded-lg text-amber-100 hover:bg-white/10 transition">Kontak</a>
         <a href="admin.html" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold transition">
           Panel Admin
@@ -168,7 +169,6 @@
       <div class="relative rounded-2xl overflow-hidden bg-[#2b070d] border border-amber-300/40 shadow-inner">
         <div id="slide-track" class="flex transition-transform duration-500 ease-out"></div>
 
-        <!-- Tombol Prev & Next -->
         <button type="button" onclick="geserSlide(-1)" aria-label="Foto Sebelumnya"
           class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 text-amber-200 border border-amber-300/30 absolute left-3 top-1/2 -translate-y-1/2 transition">
           &lsaquo;
@@ -178,7 +178,6 @@
           &rsaquo;
         </button>
 
-        <!-- Bar Kontrol Bawah di Atas Gambar -->
         <div class="flex items-center justify-between gap-3 px-4 py-2.5 bg-gradient-to-t from-black/80 via-black/45 to-transparent text-white text-xs">
           <div class="flex items-center gap-2 sm:hidden">
             <button type="button" onclick="geserSlide(-1)" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-semibold">
@@ -225,6 +224,106 @@
           <p class="text-xs text-stone-600">Total setoran iuran suka duka yang sudah tercatat.</p>
         </div>
       </div>
+    </section>
+
+    <!-- PENGAJUAN PINJAMAN ANGGOTA (BUNGA 10%) -->
+    <section id="pinjaman-anggota" class="bg-[#fffdfb] rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-800">Layanan Solidaritas &bull; Bunga 10%</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">Pengajuan Pinjaman Anggota</h2>
+          <p class="text-xs sm:text-sm text-stone-500">
+            Pinjaman dari dana Kas atau Suka Duka. Data masuk ke sistem pinjaman dan otomatis diteruskan ke WhatsApp Pengurus.
+          </p>
+        </div>
+        <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full">
+          Bunga Flat 10%
+        </span>
+      </div>
+
+      <form id="form-pinjaman-anggota" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label for="pinjam-kode-anggota" class="block text-xs font-bold text-stone-700 mb-1">
+              Kode Anggota *
+            </label>
+            <input type="text" id="pinjam-kode-anggota" required placeholder="Contoh: NTB-001"
+              class="w-full text-sm uppercase bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+
+          <div>
+            <label for="pinjam-nama-anggota" class="block text-xs font-bold text-stone-700 mb-1">
+              Nama Lengkap *
+            </label>
+            <input type="text" id="pinjam-nama-anggota" required placeholder="Nama sesuai pendataan"
+              class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+
+          <div>
+            <label for="pinjam-no-wa" class="block text-xs font-bold text-stone-700 mb-1">
+              No. Telepon / WA Aktif *
+            </label>
+            <input type="tel" id="pinjam-no-wa" required placeholder="Contoh: 081234567890"
+              class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="pinjam-sumber-dana" class="block text-xs font-bold text-stone-700 mb-1">
+              Sumber Dana Pinjaman *
+            </label>
+            <select id="pinjam-sumber-dana" required
+              class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="Kas">Uang Kas</option>
+              <option value="Suka Duka">Uang Suka Duka</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pinjam-nominal" class="block text-xs font-bold text-stone-700 mb-1">
+              Nominal Pinjaman (Rp) *
+            </label>
+            <input type="number" id="pinjam-nominal" required min="10000" step="5000" placeholder="Contoh: 500000"
+              class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+        </div>
+
+        <div>
+          <label for="pinjam-keperluan" class="block text-xs font-bold text-stone-700 mb-1">
+            Keperluan Pinjaman *
+          </label>
+          <input type="text" id="pinjam-keperluan" required placeholder="Contoh: Kebutuhan mendesak keluarga / usaha"
+            class="w-full text-sm bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        </div>
+
+        <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div>
+            <p class="text-[11px] font-semibold text-stone-500">Pokok Pinjaman</p>
+            <p id="pinjam-ringkasan-pokok" class="font-bold text-stone-900 mt-0.5">Rp 0</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-stone-500">Bunga (10%)</p>
+            <p id="pinjam-ringkasan-bunga" class="font-bold text-amber-800 mt-0.5">Rp 0</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-stone-500">Total Pengembalian</p>
+            <p id="pinjam-ringkasan-total" class="font-extrabold text-[#3d0c14] mt-0.5">Rp 0</p>
+          </div>
+        </div>
+
+        <div id="pinjam-status-pesan" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <p class="text-[11px] text-stone-500">
+            Data otomatis tercatat di sistem pinjaman dan WhatsApp pengurus akan terbuka untuk konfirmasi.
+          </p>
+          <button type="submit" id="btn-kirim-pinjaman"
+            class="inline-flex items-center justify-center gap-2 bg-[#3d0c14] hover:bg-red-950 text-amber-200 text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow transition">
+            Ajukan &amp; Teruskan ke WA Pengurus &rarr;
+          </button>
+        </div>
+      </form>
     </section>
 
     <!-- 3. KEGIATAN (HASIL RAPAT, STRUKTUR ORGANISASI, DOKUMEN ATURAN PDF & GALERI KEGIATAN) -->
@@ -301,7 +400,6 @@
           </div>
         </div>
 
-        <!-- Pratinjau (View) Dokumen PDF Langsung di Halaman -->
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2 text-xs text-stone-500">
             <span class="font-semibold text-stone-700">Pratinjau Dokumen (View)</span>
@@ -310,7 +408,7 @@
           <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-100">
             <iframe id="iframe-aturan-pdf"
               src="aturan-natatoto-bali.pdf#toolbar=1&navpanes=0"
-              title="Pratinjau Aturan & Tata Tertib Kewajiban Keluarga Natatoto Bali"
+              title="Pratinjau Aturan &amp; Tata Tertib Kewajiban Keluarga Natatoto Bali"
               class="w-full h-[460px] sm:h-[580px] bg-white"
               loading="lazy">
             </iframe>
@@ -350,10 +448,8 @@
         </p>
       </div>
 
-      <!-- Detail Kontak Pengurus Otomatis dari Struktur Organisasi -->
       <div id="list-kontak-pengurus" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
 
-      <!-- Info Singkat Layanan & Akses Cepat -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm pt-2 border-t border-stone-100">
         <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
           <p class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">Wilayah Domisili</p>
@@ -402,7 +498,7 @@
 
   </main>
 
-  <!-- Header Bawah / Footer Kontak & Media Sosial -->
+  <!-- Footer Kontak & Media Sosial -->
   <footer class="bg-[#24060b] border-t-4 border-amber-400 text-amber-100 mt-auto">
     <div class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
       <div class="space-y-2">
@@ -466,9 +562,11 @@
   <script>
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Ganti dengan Public URL Supabase Storage setelah bucket diatur menjadi Public bucket
     const URL_PDF_ATURAN = "https://qzxeccpbxqyoiyaybqru.supabase.co/storage/v1/object/public/aturan-natatoto-bali.pdf/Aturan_Kewajiban.pdf";
     const NAMA_FILE_UNDUH = "Aturan & Tata Tertib Kewajiban — Keluarga Natatoto Bali.pdf";
+
+    // Ganti jika ingin nomor WA pengurus tetap (format 628xxx); jika kosong/tidak valid akan mengambil dari Struktur Organisasi
+    const NOMOR_WA_PENGURUS_DEFAULT = "6285119310674";
 
     function sinkronkanLinkPDF(url = URL_PDF_ATURAN) {
       const linkUnduh = document.getElementById("link-unduh-aturan-pdf");
@@ -602,6 +700,22 @@
       return ekstrakNomorWA(`${(item && item.nama_pengurus) || ""} ${(item && item.keterangan) || ""} ${(item && item.wilayah_unit) || ""}`);
     }
 
+    function ambilNomorWATujuanPengurus() {
+      if (Array.isArray(dataStruktur) && dataStruktur.length > 0) {
+        const bendahara = dataStruktur.find((s) =>
+          String(s.jabatan || "").toLowerCase().includes("bendahara")
+        );
+        const dariBendahara = ambilNomorWAPengurus(bendahara);
+        if (dariBendahara) return dariBendahara;
+
+        for (const item of dataStruktur) {
+          const nomor = ambilNomorWAPengurus(item);
+          if (nomor) return nomor;
+        }
+      }
+      return normalisasiNomorWA(NOMOR_WA_PENGURUS_DEFAULT);
+    }
+
     function buatTombolChatWA(item, ukuran = "sm") {
       const waNomor = ambilNomorWAPengurus(item);
       if (!waNomor) {
@@ -641,217 +755,153 @@
       } catch (_) {}
     }
 
-    function perbaruiStatistikBeranda() {
-      const statAnggota = document.getElementById("stat-jumlah-anggota");
-      const statRapat = document.getElementById("stat-jumlah-rapat");
-      const statKegiatan = document.getElementById("stat-jumlah-kegiatan");
+    function formatTanggal(tgl) {
+      if (!tgl) return "-";
+      const d = new Date(`${tgl}T00:00:00`);
+      if (Number.isNaN(d.getTime())) return escapeHTML(tgl);
+      return d.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
 
-      if (statAnggota) statAnggota.textContent = `${jumlahAnggotaTerdaftar} Anggota`;
-      if (statRapat) statRapat.textContent = `${dataRapat.length} Agenda`;
-      if (statKegiatan) statKegiatan.textContent = `${dataKegiatan.length} Postingan`;
+    function updateStatAnggota() {
+      const el = document.getElementById("stat-jumlah-anggota");
+      if (el) el.textContent = `${jumlahAnggotaTerdaftar} Anggota`;
     }
 
     function renderHasilCariAnggota() {
-      const inputEl = document.getElementById("cari-nama-anggota");
-      const hasilEl = document.getElementById("hasil-cari-anggota");
-      const infoEl = document.getElementById("info-hasil-cari-anggota");
-      if (!inputEl || !hasilEl || !infoEl) return;
+      const input = document.getElementById("cari-nama-anggota");
+      const container = document.getElementById("hasil-cari-anggota");
+      const info = document.getElementById("info-hasil-cari-anggota");
+      if (!input || !container || !info) return;
 
-      const q = inputEl.value.trim().toLowerCase();
-      if (!q) {
-        hasilEl.classList.add("hidden");
-        hasilEl.classList.remove("grid");
-        hasilEl.innerHTML = "";
-        infoEl.textContent = "Ketik nama anggota untuk mengecek data";
+      const kataKunci = input.value.trim().toLowerCase();
+      if (!kataKunci) {
+        container.classList.add("hidden");
+        container.classList.remove("grid");
+        container.innerHTML = "";
+        info.textContent = "Ketik nama anggota untuk mengecek data";
         return;
       }
 
       const cocok = daftarAnggotaPortal.filter((a) => {
-        const namaLengkap = String(a.nama_lengkap || "").toLowerCase();
-        const namaPanggilan = String(a.nama_panggilan || "").toLowerCase();
-        const domisili = String(a.domisili_bali || "").toLowerCase();
-        return namaLengkap.includes(q) || namaPanggilan.includes(q) || domisili.includes(q);
+        const nama = String(a.nama || a.nama_lengkap || "").toLowerCase();
+        const panggilan = String(a.panggilan || a.nama_panggilan || "").toLowerCase();
+        const kode = String(a.kode_anggota || "").toLowerCase();
+        return nama.includes(kataKunci) || panggilan.includes(kataKunci) || kode.includes(kataKunci);
       });
 
-      hasilEl.classList.remove("hidden");
-      hasilEl.classList.add("grid");
-      infoEl.textContent = `${cocok.length} anggota ditemukan`;
+      container.classList.remove("hidden");
+      container.classList.add("grid");
 
       if (cocok.length === 0) {
-        hasilEl.innerHTML = `
-          <div class="col-span-full bg-black/25 border border-white/15 rounded-xl p-3 text-xs text-amber-100/85">
-            Tidak ada anggota yang cocok dengan kata kunci "<strong>${escapeHTML(inputEl.value.trim())}</strong>".
-          </div>
-        `;
+        info.textContent = `Tidak ditemukan untuk "${input.value.trim()}"`;
+        container.innerHTML = `<div class="col-span-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-amber-100/85">
+          Nama anggota belum ditemukan pada data terdaftar.
+        </div>`;
         return;
       }
 
-      hasilEl.innerHTML = cocok.slice(0, 12).map((a) => {
-        const panggilan = a.nama_panggilan ? ` (${escapeHTML(a.nama_panggilan)})` : "";
-        const status = a.status_keaktifan || "Aktif";
-        return `
-          <div class="bg-white text-stone-800 rounded-xl p-3 border border-amber-200 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="font-bold text-xs sm:text-sm text-stone-900 truncate">${escapeHTML(a.nama_lengkap)}${panggilan}</p>
-              <p class="text-[11px] text-stone-500 truncate">${escapeHTML(a.domisili_bali || "Bali")}</p>
-            </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
-              ${escapeHTML(status)}
-            </span>
+      info.textContent = `Ditemukan ${cocok.length} anggota`;
+      container.innerHTML = cocok.slice(0, 9).map((a) => {
+        const namaTampil = a.nama || a.nama_lengkap || "Anggota";
+        const panggilanTampil = a.panggilan || a.nama_panggilan || "";
+        const domisili = a.domisili || a.wilayah || "Bali";
+        const kode = a.kode_anggota || "";
+        return `<div class="bg-white text-stone-900 rounded-xl px-3.5 py-2.5 border border-amber-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-extrabold truncate">${escapeHTML(namaTampil)}</p>
+            ${kode ? `<span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full shrink-0">${escapeHTML(kode)}</span>` : ""}
           </div>
-        `;
+          <p class="text-[11px] text-stone-500 mt-0.5 truncate">
+            ${panggilanTampil ? `Panggilan: ${escapeHTML(panggilanTampil)} &bull; ` : ""}${escapeHTML(domisili)}
+          </p>
+        </div>`;
       }).join("");
     }
 
     function resetCariAnggota() {
-      const inputEl = document.getElementById("cari-nama-anggota");
-      if (inputEl) {
-        inputEl.value = "";
-        renderHasilCariAnggota();
-        inputEl.focus();
-      }
-    }
-
-    async function muatAnggotaPortal() {
-      const lokalAnggota = bacaLocalStorage(STORAGE_KEY_ANGGOTA, []);
-      daftarAnggotaPortal = lokalAnggota;
-      jumlahAnggotaTerdaftar = lokalAnggota.length;
-      perbaruiStatistikBeranda();
-
-      const kandidatTabel = ["anggota_komunitas", "anggota_natatoto"];
-      for (const namaTabel of kandidatTabel) {
-        try {
-          const { data, count, error } = await db
-            .from(namaTabel)
-            .select("id, nama_lengkap, nama_panggilan, domisili_bali, status_keaktifan", { count: "exact" })
-            .order("nama_lengkap", { ascending: true });
-
-          if (!error) {
-            if (Array.isArray(data) && data.length > 0) {
-              daftarAnggotaPortal = data;
-              jumlahAnggotaTerdaftar = typeof count === "number" ? count : data.length;
-            } else if (typeof count === "number") {
-              jumlahAnggotaTerdaftar = count;
-            }
-            perbaruiStatistikBeranda();
-            renderHasilCariAnggota();
-            return;
-          }
-        } catch (_) {}
-      }
-    }
-
-    async function muatTotalKasDanSukaDuka() {
-      const elKas = document.getElementById("total-kas-disetorkan");
-      const elSukaDuka = document.getElementById("total-suka-duka-disetorkan");
-
-      let totalKas = 0;
-      let totalSukaDuka = 0;
-
-      try {
-        const { data, error } = await db
-          .from("transaksi_bulanan")
-          .select("jenis, nominal, status_bayar, catatan");
-
-        if (!error && Array.isArray(data)) {
-          data.forEach((item) => {
-            if (item.status_bayar === "Belum Bayar") return;
-            const nominal = Number(item.nominal || 0);
-            if (!Number.isFinite(nominal)) return;
-
-            const jenisTeks = String(item.jenis || "").toLowerCase();
-            const catatanTeks = String(item.catatan || "").toLowerCase();
-
-            if (jenisTeks.includes("suka") || jenisTeks.includes("duka") || catatanTeks.includes("suka duka")) {
-              totalSukaDuka += nominal;
-            } else if (jenisTeks === "kas" || jenisTeks.includes("iuran kas")) {
-              totalKas += nominal;
-            }
-          });
-        }
-      } catch (_) {}
-
-      if (elKas) elKas.textContent = formatRupiah(totalKas);
-      if (elSukaDuka) elSukaDuka.textContent = formatRupiah(totalSukaDuka);
+      const input = document.getElementById("cari-nama-anggota");
+      if (input) input.value = "";
+      renderHasilCariAnggota();
     }
 
     function bangunDaftarSlide() {
-      const slidesDariKegiatan = [];
-      dataKegiatan.forEach((k) => {
-        const galeri = Array.isArray(k.foto_urls) && k.foto_urls.length > 0
-          ? k.foto_urls
-          : (k.foto_url ? [k.foto_url] : []);
+      const dariKegiatan = dataKegiatan
+        .filter((k) => k && k.foto_url && String(k.foto_url).trim() !== "")
+        .map((k) => ({
+          url: String(k.foto_url).trim(),
+          judul: k.judul || "Dokumentasi Kegiatan Natatoto Bali",
+          kategori: k.kategori || "Kegiatan",
+          tanggal: formatTanggal(k.tanggal),
+          lokasi: k.lokasi || "Bali"
+        }));
 
-        galeri.forEach((url) => {
-          if (url) {
-            slidesDariKegiatan.push({
-              url,
-              judul: k.judul || "Kegiatan Natatoto Bali",
-              kategori: k.kategori || "Kegiatan",
-              tanggal: k.tanggal_kegiatan || "",
-              lokasi: k.lokasi || ""
-            });
-          }
-        });
-      });
-
-      daftarSlide = slidesDariKegiatan.length > 0 ? slidesDariKegiatan : [...DEFAULT_SLIDES];
+      daftarSlide = dariKegiatan.length > 0 ? dariKegiatan : [...DEFAULT_SLIDES];
       if (indexSlideAktif >= daftarSlide.length) indexSlideAktif = 0;
       renderSlideshow();
-      mulaiSlideshow();
     }
 
     function renderSlideshow() {
       const track = document.getElementById("slide-track");
-      const dots = document.getElementById("indikator-slide");
+      const indikator = document.getElementById("indikator-slide");
       const counter = document.getElementById("counter-slide");
-      if (!track || !dots || !counter) return;
-
-      track.innerHTML = daftarSlide.map((s) => {
-        const mediaHTML = s.url
-          ? `<img src="${escapeHTML(s.url)}" alt="${escapeHTML(s.judul)}" class="w-full h-64 sm:h-80 md:h-96 object-cover bg-stone-900" />`
-          : `<div class="w-full h-64 sm:h-80 md:h-96 hero-tenun flex flex-col items-center justify-center p-6 text-center text-amber-100 space-y-2">
-               <span class="text-xs font-bold uppercase tracking-widest bg-amber-400/20 text-amber-200 px-3 py-1 rounded-full border border-amber-300/30">
-                 ${escapeHTML(s.kategori)}
-               </span>
-               <p class="text-lg sm:text-2xl font-extrabold text-white max-w-lg">${escapeHTML(s.judul)}</p>
-               <p class="text-xs text-amber-200/80">Unggah foto kegiatan di Panel Admin agar tampil otomatis di slideshow.</p>
-             </div>`;
-
-        return `
-          <div class="w-full shrink-0 relative">
-            ${mediaHTML}
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 sm:p-5 text-white">
-              <div class="flex flex-wrap items-center gap-2 text-[11px] mb-1">
-                <span class="font-bold bg-amber-400 text-stone-950 px-2 py-0.5 rounded-full">${escapeHTML(s.kategori)}</span>
-                ${s.tanggal ? `<span class="text-amber-200">${escapeHTML(s.tanggal)}</span>` : ""}
-                ${s.lokasi ? `<span class="text-amber-100/80">&bull; ${escapeHTML(s.lokasi)}</span>` : ""}
-              </div>
-              <p class="font-bold text-sm sm:text-base text-white line-clamp-1">${escapeHTML(s.judul)}</p>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      dots.innerHTML = daftarSlide.map((_, i) => `
-        <button type="button" onclick="keSlide(${i})" aria-label="Slide ${i + 1}"
-          class="h-2.5 rounded-full transition-all ${i === indexSlideAktif ? "w-6 bg-amber-400" : "w-2.5 bg-white/40 hover:bg-white/70"}">
-        </button>
-      `).join("");
+      if (!track || !indikator || !counter) return;
 
       counter.textContent = `${indexSlideAktif + 1} / ${daftarSlide.length}`;
       track.style.transform = `translateX(-${indexSlideAktif * 100}%)`;
+
+      track.innerHTML = daftarSlide.map((s) => {
+        const kontenVisual = s.url
+          ? `<img src="${escapeHTML(s.url)}" alt="${escapeHTML(s.judul)}" class="w-full h-64 sm:h-80 md:h-96 object-cover" />`
+          : `<div class="w-full h-64 sm:h-80 md:h-96 hero-tenun flex flex-col items-center justify-center text-center px-6">
+               <span class="text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-400/15 border border-amber-300/30 px-3 py-1 rounded-full mb-3">
+                 ${escapeHTML(s.kategori)}
+               </span>
+               <p class="text-lg sm:text-2xl font-black text-white max-w-xl">${escapeHTML(s.judul)}</p>
+               <p class="text-xs text-amber-200/80 mt-2">Unggah foto kegiatan di Panel Admin untuk menampilkannya di galeri</p>
+             </div>`;
+
+        return `<div class="w-full shrink-0 relative">
+          ${kontenVisual}
+          <div class="px-4 py-3 bg-[#1c0408] text-white border-t border-amber-400/20 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">${escapeHTML(s.kategori)}</span>
+              <p class="text-xs sm:text-sm font-bold text-white">${escapeHTML(s.judul)}</p>
+            </div>
+            <div class="text-[11px] text-amber-200/80">
+              ${escapeHTML(s.tanggal)} &bull; ${escapeHTML(s.lokasi)}
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+
+      indikator.innerHTML = daftarSlide.map((_, idx) => {
+        const aktif = idx === indexSlideAktif
+          ? "w-5 bg-amber-400"
+          : "w-2 bg-white/40 hover:bg-white/70";
+        return `<button type="button" onclick="pindahSlide(${idx})" aria-label="Slide ${idx + 1}"
+          class="h-2 rounded-full transition-all ${aktif}"></button>`;
+      }).join("");
     }
 
-    function keSlide(idx) {
+    function pindahSlide(idx) {
       if (!daftarSlide.length) return;
       indexSlideAktif = (idx + daftarSlide.length) % daftarSlide.length;
       renderSlideshow();
     }
 
-    function geserSlide(arah) {
-      keSlide(indexSlideAktif + arah);
-      mulaiSlideshow();
+    function geserSlide(delta) {
+      pindahSlide(indexSlideAktif + delta);
+    }
+
+    function mulaiSlideshow() {
+      hentikanSlideshow();
+      if (daftarSlide.length > 1) {
+        timerSlideshow = setInterval(() => geserSlide(1), 5000);
+      }
     }
 
     function hentikanSlideshow() {
@@ -861,219 +911,322 @@
       }
     }
 
-    function mulaiSlideshow() {
-      hentikanSlideshow();
-      if (daftarSlide.length > 1) {
-        timerSlideshow = setInterval(() => {
-          indexSlideAktif = (indexSlideAktif + 1) % daftarSlide.length;
-          renderSlideshow();
-        }, 4500);
-      }
-    }
-
-    async function muatRapatPortal() {
-      const lokal = bacaLocalStorage(STORAGE_KEY_RAPAT, DEFAULT_RAPAT);
-      try {
-        const { data, error } = await db
-          .from("rapat_natatoto")
-          .select("*")
-          .order("tanggal_rapat", { ascending: false });
-
-        if (!error && Array.isArray(data) && data.length > 0) {
-          dataRapat = data;
-          simpanLocalStorage(STORAGE_KEY_RAPAT, dataRapat);
-        } else {
-          dataRapat = lokal;
-        }
-      } catch (_) {
-        dataRapat = lokal;
-      }
-      perbaruiStatistikBeranda();
-      renderRapatPortal();
-    }
-
     function renderRapatPortal() {
-      const container = document.getElementById("list-rapat-portal");
-      if (!dataRapat || dataRapat.length === 0) {
-        container.innerHTML = `<p class="text-xs text-stone-500 bg-stone-50 p-4 rounded-2xl">Belum ada catatan hasil pertemuan atau rapat.</p>`;
+      const el = document.getElementById("list-rapat-portal");
+      const stat = document.getElementById("stat-jumlah-rapat");
+      if (stat) stat.textContent = `${dataRapat.length} Agenda`;
+      if (!el) return;
+
+      if (!dataRapat.length) {
+        el.innerHTML = `<p class="text-xs text-stone-500">Belum ada catatan hasil rapat yang dipublikasikan.</p>`;
         return;
       }
 
-      container.innerHTML = dataRapat.map((item) => {
-        const statusBadge = item.status === "Tentatif"
-          ? "bg-amber-100 text-amber-900"
-          : "bg-emerald-100 text-emerald-800";
-
-        return `
-          <article class="border border-stone-200 rounded-2xl p-4 bg-white space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-semibold text-stone-500">${escapeHTML(item.tanggal_rapat || "-")}</span>
-              <span class="font-bold px-2.5 py-0.5 rounded-full ${statusBadge}">${escapeHTML(item.status || "Disepakati")}</span>
-            </div>
-            <h3 class="font-bold text-base text-stone-900">${escapeHTML(item.judul)}</h3>
-            <p class="text-sm text-stone-700 leading-relaxed whitespace-pre-line">${escapeHTML(item.poin_keputusan)}</p>
-          </article>
-        `;
-      }).join("");
+      el.innerHTML = dataRapat.map((r) => `
+        <article class="rounded-2xl bg-stone-50 border border-stone-200 p-4 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-stone-900">${escapeHTML(r.judul)}</h3>
+            <span class="text-[11px] font-semibold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
+              ${escapeHTML(r.status || "Tercatat")} &bull; ${formatTanggal(r.tanggal_rapat)}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-700 leading-relaxed whitespace-pre-line">${escapeHTML(r.poin_keputusan)}</p>
+        </article>
+      `).join("");
     }
 
-    async function muatStrukturPortal() {
-      const lokal = bacaLocalStorage(STORAGE_KEY_STRUKTUR, DEFAULT_STRUKTUR);
-      try {
-        const { data, error } = await db
-          .from("struktur_natatoto")
-          .select("*")
-          .order("urutan", { ascending: true });
+    function renderStrukturDanKontak() {
+      const elStruktur = document.getElementById("list-struktur-portal");
+      const elKontak = document.getElementById("list-kontak-pengurus");
+      const urutan = [...dataStruktur].sort((a, b) => Number(a.urutan || 99) - Number(b.urutan || 99));
 
-        if (!error && Array.isArray(data) && data.length > 0) {
-          dataStruktur = data;
-          simpanLocalStorage(STORAGE_KEY_STRUKTUR, dataStruktur);
-        } else {
-          dataStruktur = lokal;
-        }
-      } catch (_) {
-        dataStruktur = lokal;
-      }
-      renderStrukturPortal();
-      renderKontakPengurus();
-    }
-
-    function renderStrukturPortal() {
-      const container = document.getElementById("list-struktur-portal");
-      if (!dataStruktur || dataStruktur.length === 0) {
-        container.innerHTML = `<p class="text-xs text-stone-500 col-span-full bg-stone-50 p-4 rounded-2xl">Struktur organisasi belum diatur.</p>`;
-        return;
-      }
-
-      const terurut = [...dataStruktur].sort((a, b) => Number(a.urutan || 99) - Number(b.urutan || 99));
-
-      container.innerHTML = terurut.map((item) => {
-        const waNomor = ambilNomorWAPengurus(item);
-        return `
-          <div class="border border-stone-200 rounded-2xl p-4 bg-white flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
+      if (elStruktur) {
+        elStruktur.innerHTML = urutan.map((s) => `
+          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">
-                  ${escapeHTML(item.jabatan)}
-                </span>
-                ${item.wilayah_unit ? `<span class="text-xs text-stone-400">${escapeHTML(item.wilayah_unit)}</span>` : ""}
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">${escapeHTML(s.jabatan)}</span>
+                ${s.wilayah_unit ? `<span class="text-[11px] bg-white border border-stone-200 text-stone-600 px-2 py-0.5 rounded-md">${escapeHTML(s.wilayah_unit)}</span>` : ""}
               </div>
-              <p class="font-bold text-base text-stone-900 pt-1">${escapeHTML(item.nama_pengurus)}</p>
-              ${waNomor ? `<p class="text-xs font-medium text-emerald-700">WA: +${escapeHTML(waNomor)}</p>` : ""}
-              ${item.keterangan ? `<p class="text-xs text-stone-600">${escapeHTML(item.keterangan)}</p>` : ""}
+              <p class="text-sm font-bold text-stone-900">${escapeHTML(s.nama_pengurus)}</p>
+              ${s.keterangan ? `<p class="text-xs text-stone-600">${escapeHTML(s.keterangan)}</p>` : ""}
             </div>
-            ${waNomor ? `<div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-2">${buatTombolChatWA(item, "xs")}</div>` : ""}
+            <div>${buatTombolChatWA(s, "xs")}</div>
           </div>
-        `;
-      }).join("");
-    }
-
-    function renderKontakPengurus() {
-      const container = document.getElementById("list-kontak-pengurus");
-      if (!container) return;
-
-      if (!dataStruktur || dataStruktur.length === 0) {
-        container.innerHTML = `
-          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-500 col-span-full">
-            Data kontak pengurus belum tersedia. Tambahkan pengurus melalui <a href="admin.html#kelola-struktur" class="text-[#3d0c14] font-semibold underline">Panel Admin</a>.
-          </div>
-        `;
-        return;
+        `).join("");
       }
 
-      const terurut = [...dataStruktur].sort((a, b) => Number(a.urutan || 99) - Number(b.urutan || 99));
-
-      container.innerHTML = terurut.map((item) => {
-        const waNomor = ambilNomorWAPengurus(item);
-        return `
-          <div class="p-4 rounded-2xl bg-white border border-stone-200 flex flex-col justify-between gap-3">
+      if (elKontak) {
+        elKontak.innerHTML = urutan.map((s) => `
+          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#3d0c14] bg-amber-100 px-2.5 py-0.5 rounded-full">
-                  ${escapeHTML(item.jabatan)}
-                </span>
-                ${item.wilayah_unit ? `<span class="text-xs text-stone-400">${escapeHTML(item.wilayah_unit)}</span>` : ""}
-              </div>
-              <p class="font-bold text-base text-stone-900 mt-2">${escapeHTML(item.nama_pengurus)}</p>
-              ${waNomor ? `<p class="text-xs font-medium text-emerald-700 mt-0.5">No. WA: +${escapeHTML(waNomor)}</p>` : ""}
-              ${item.keterangan ? `<p class="text-xs text-stone-600 mt-1">${escapeHTML(item.keterangan)}</p>` : ""}
+              <p class="text-xs font-bold uppercase tracking-wider text-[#3d0c14]">${escapeHTML(s.jabatan)}</p>
+              <p class="text-sm font-bold text-stone-900 mt-0.5">${escapeHTML(s.nama_pengurus)}</p>
+              ${s.keterangan ? `<p class="text-xs text-stone-500 mt-0.5">${escapeHTML(s.keterangan)}</p>` : ""}
             </div>
-            <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-2">
-              ${buatTombolChatWA(item, "sm")}
-            </div>
+            <div>${buatTombolChatWA(s, "sm")}</div>
           </div>
-        `;
-      }).join("");
-    }
-
-    async function muatKegiatanPortal() {
-      try {
-        const { data, error } = await db
-          .from("kegiatan_natatoto")
-          .select("*")
-          .order("tanggal_kegiatan", { ascending: false })
-          .order("created_at", { ascending: false });
-
-        if (!error && Array.isArray(data)) {
-          dataKegiatan = data;
-        }
-      } catch (_) {}
-      perbaruiStatistikBeranda();
-      bangunDaftarSlide();
-      renderKegiatanPortal();
+        `).join("");
+      }
     }
 
     function renderKegiatanPortal() {
-      const container = document.getElementById("list-kegiatan-portal");
-      const kategori = document.getElementById("filter-kategori-portal").value;
+      const el = document.getElementById("list-kegiatan-portal");
+      const stat = document.getElementById("stat-jumlah-kegiatan");
+      const filterKat = document.getElementById("filter-kategori-portal")?.value || "";
+      if (stat) stat.textContent = `${dataKegiatan.length} Postingan`;
+      if (!el) return;
 
-      const list = kategori
-        ? dataKegiatan.filter((k) => k.kategori === kategori)
+      const list = filterKat
+        ? dataKegiatan.filter((k) => k.kategori === filterKat)
         : dataKegiatan;
 
-      if (!list || list.length === 0) {
-        container.innerHTML = `<p class="text-xs text-stone-500 col-span-full bg-stone-50 p-4 rounded-2xl">Belum ada informasi atau kegiatan pada kategori ini.</p>`;
+      if (!list.length) {
+        el.innerHTML = `<p class="col-span-full text-xs text-stone-500">Belum ada kegiatan untuk kategori ini.</p>`;
         return;
       }
 
-      container.innerHTML = list.map((k) => {
-        const galeri = Array.isArray(k.foto_urls) && k.foto_urls.length > 0
-          ? k.foto_urls
-          : (k.foto_url ? [k.foto_url] : []);
-
-        const kelasGrid = galeri.length > 1 ? "grid-cols-2" : "grid-cols-1";
-        const htmlFoto = galeri.length > 0
-          ? `<div class="grid ${kelasGrid} gap-1.5 mb-3">
-               ${galeri.map((url) => `<img src="${escapeHTML(url)}" alt="${escapeHTML(k.judul)}" class="w-full h-40 object-cover rounded-xl bg-stone-100" />`).join("")}
-             </div>`
-          : "";
-
-        return `
-          <article class="border border-stone-200 rounded-2xl p-4 bg-white flex flex-col justify-between">
-            <div>
-              ${htmlFoto}
-              <div class="flex items-center justify-between gap-2 text-xs">
-                <span class="font-semibold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">${escapeHTML(k.kategori)}</span>
-                <span class="text-stone-400">${escapeHTML(k.tanggal_kegiatan || "")}</span>
+      el.innerHTML = list.map((k) => `
+        <article class="rounded-2xl bg-stone-50 border border-stone-200 overflow-hidden flex flex-col">
+          ${k.foto_url ? `<img src="${escapeHTML(k.foto_url)}" alt="${escapeHTML(k.judul)}" class="w-full h-44 object-cover" />` : ""}
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-bold text-amber-800">${escapeHTML(k.kategori || "Kegiatan")}</span>
+                <span class="text-stone-500">${formatTanggal(k.tanggal)}</span>
               </div>
-              <h3 class="font-bold text-base text-stone-900 mt-2">${escapeHTML(k.judul)}</h3>
-              ${k.lokasi ? `<p class="text-xs text-stone-500 mt-0.5">Lokasi: ${escapeHTML(k.lokasi)}</p>` : ""}
-              <p class="text-sm text-stone-700 mt-2 whitespace-pre-line">${escapeHTML(k.deskripsi)}</p>
+              <h3 class="text-sm font-bold text-stone-900">${escapeHTML(k.judul)}</h3>
+              <p class="text-xs text-stone-600 leading-relaxed whitespace-pre-line">${escapeHTML(k.deskripsi || "")}</p>
             </div>
-          </article>
-        `;
-      }).join("");
+            ${k.lokasi ? `<p class="text-[11px] text-stone-500 pt-1">Lokasi: ${escapeHTML(k.lokasi)}</p>` : ""}
+          </div>
+        </article>
+      `).join("");
     }
 
-    sinkronkanLinkPDF();
-    bangunDaftarSlide();
-    Promise.all([
-      muatAnggotaPortal(),
-      muatTotalKasDanSukaDuka(),
-      muatRapatPortal(),
-      muatStrukturPortal(),
-      muatKegiatanPortal()
-    ]);
+    async function muatTotalKasDanSukaDuka() {
+      const elKas = document.getElementById("total-kas-disetorkan");
+      const elSukaDuka = document.getElementById("total-suka-duka-disetorkan");
+      if (!elKas || !elSukaDuka) return;
+
+      try {
+        const { data, error } = await db
+          .from("kas_arisan")
+          .select("jenis, kategori, nominal, jumlah");
+
+        if (error) throw error;
+
+        let totalKas = 0;
+        let totalSukaDuka = 0;
+
+        for (const row of (data || [])) {
+          const label = `${row.jenis || ""} ${row.kategori || ""}`.toLowerCase();
+          const nilai = Number(row.nominal ?? row.jumlah ?? 0);
+          if (Number.isNaN(nilai)) continue;
+
+          if (label.includes("suka duka") || label.includes("sukaduka")) {
+            totalSukaDuka += nilai;
+          } else if (label.includes("kas")) {
+            totalKas += nilai;
+          }
+        }
+
+        elKas.textContent = formatRupiah(totalKas);
+        elSukaDuka.textContent = formatRupiah(totalSukaDuka);
+      } catch (_) {
+        elKas.textContent = "Rp 0";
+        elSukaDuka.textContent = "Rp 0";
+      }
+    }
+
+    async function muatDataPortal() {
+      dataRapat = bacaLocalStorage(STORAGE_KEY_RAPAT, DEFAULT_RAPAT);
+      dataStruktur = bacaLocalStorage(STORAGE_KEY_STRUKTUR, DEFAULT_STRUKTUR);
+      daftarAnggotaPortal = bacaLocalStorage(STORAGE_KEY_ANGGOTA, []);
+      jumlahAnggotaTerdaftar = daftarAnggotaPortal.length;
+
+      renderRapatPortal();
+      renderStrukturDanKontak();
+      updateStatAnggota();
+      bangunDaftarSlide();
+
+      try {
+        const [{ data: rapatDb }, { data: strukturDb }, { data: kegiatanDb }, { data: anggotaDb }] = await Promise.all([
+          db.from("hasil_rapat").select("*").order("tanggal_rapat", { ascending: false }),
+          db.from("struktur_organisasi").select("*").order("urutan", { ascending: true }),
+          db.from("kegiatan").select("*").order("tanggal", { ascending: false }),
+          db.from("anggota").select("*")
+        ]);
+
+        if (Array.isArray(rapatDb) && rapatDb.length > 0) {
+          dataRapat = rapatDb;
+          simpanLocalStorage(STORAGE_KEY_RAPAT, dataRapat);
+          renderRapatPortal();
+        }
+
+        if (Array.isArray(strukturDb) && strukturDb.length > 0) {
+          dataStruktur = strukturDb;
+          simpanLocalStorage(STORAGE_KEY_STRUKTUR, dataStruktur);
+          renderStrukturDanKontak();
+        }
+
+        if (Array.isArray(kegiatanDb)) {
+          dataKegiatan = kegiatanDb;
+          renderKegiatanPortal();
+          bangunDaftarSlide();
+        }
+
+        if (Array.isArray(anggotaDb)) {
+          daftarAnggotaPortal = anggotaDb;
+          jumlahAnggotaTerdaftar = anggotaDb.length;
+          simpanLocalStorage(STORAGE_KEY_ANGGOTA, daftarAnggotaPortal);
+          updateStatAnggota();
+          renderHasilCariAnggota();
+        }
+      } catch (_) {}
+
+      await muatTotalKasDanSukaDuka();
+      mulaiSlideshow();
+    }
+
+    // --- FITUR PINJAMAN ANGGOTA (BUNGA 10% + WA PENGURUS) ---
+    function perbaruiRingkasanPinjaman() {
+      const inputNominal = document.getElementById("pinjam-nominal");
+      const elPokok = document.getElementById("pinjam-ringkasan-pokok");
+      const elBunga = document.getElementById("pinjam-ringkasan-bunga");
+      const elTotal = document.getElementById("pinjam-ringkasan-total");
+      if (!inputNominal || !elPokok || !elBunga || !elTotal) return;
+
+      const pokok = Math.max(0, Number(inputNominal.value || 0));
+      const bunga = Math.round(pokok * 0.1);
+      const total = pokok + bunga;
+
+      elPokok.textContent = formatRupiah(pokok);
+      elBunga.textContent = formatRupiah(bunga);
+      elTotal.textContent = formatRupiah(total);
+    }
+
+    function tampilkanPesanPinjaman(tipe, teks) {
+      const box = document.getElementById("pinjam-status-pesan");
+      if (!box) return;
+      box.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border", "border-emerald-200", "bg-red-50", "text-red-800", "border-red-200");
+      if (tipe === "sukses") {
+        box.classList.add("bg-emerald-50", "text-emerald-800", "border", "border-emerald-200");
+      } else {
+        box.classList.add("bg-red-50", "text-red-800", "border", "border-red-200");
+      }
+      box.textContent = teks;
+    }
+
+    async function tanganiSubmitPinjaman(event) {
+      event.preventDefault();
+
+      const btn = document.getElementById("btn-kirim-pinjaman");
+      const kodeAnggota = (document.getElementById("pinjam-kode-anggota")?.value || "").trim().toUpperCase();
+      const namaAnggota = (document.getElementById("pinjam-nama-anggota")?.value || "").trim();
+      const noWaRaw = (document.getElementById("pinjam-no-wa")?.value || "").trim();
+      const sumberDana = document.getElementById("pinjam-sumber-dana")?.value || "Kas";
+      const nominalPinjaman = Number(document.getElementById("pinjam-nominal")?.value || 0);
+      const keperluan = (document.getElementById("pinjam-keperluan")?.value || "").trim();
+
+      const noWaBersih = normalisasiNomorWA(noWaRaw);
+
+      if (!kodeAnggota || !namaAnggota || !noWaBersih) {
+        tampilkanPesanPinjaman("error", "Lengkapi Kode Anggota, Nama Lengkap, dan Nomor Telepon/WA aktif yang valid.");
+        return;
+      }
+
+      if (!nominalPinjaman || nominalPinjaman <= 0) {
+        tampilkanPesanPinjaman("error", "Nominal pinjaman harus lebih besar dari Rp 0.");
+        return;
+      }
+
+      const bungaPersen = 10;
+      const nominalBunga = Math.round(nominalPinjaman * 0.1);
+      const totalPengembalian = nominalPinjaman + nominalBunga;
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Menyimpan ke sistem pinjaman...";
+      }
+
+      try {
+        if (Array.isArray(daftarAnggotaPortal) && daftarAnggotaPortal.length > 0) {
+          const cocok = daftarAnggotaPortal.find(
+            (a) => String(a.kode_anggota || "").trim().toUpperCase() === kodeAnggota
+          );
+          if (!cocok) {
+            throw new Error(`Kode anggota "${kodeAnggota}" tidak ditemukan pada data anggota terdaftar.`);
+          }
+        }
+
+        const payload = {
+          kode_anggota: kodeAnggota,
+          nama_anggota: namaAnggota,
+          no_wa: noWaBersih,
+          sumber_dana: sumberDana,
+          nominal_pinjaman: nominalPinjaman,
+          bunga_persen: bungaPersen,
+          nominal_bunga: nominalBunga,
+          total_pengembalian: totalPengembalian,
+          keperluan,
+          status_pinjaman: "Menunggu Persetujuan"
+        };
+
+        const { error } = await db.from("pinjaman_anggota").insert([payload]);
+        if (error) throw error;
+
+        const waPengurus = ambilNomorWATujuanPengurus();
+        const isiPesan = [
+          "*PENGAJUAN PINJAMAN — KELUARGA NATATOTO BALI*",
+          `• *Kode Anggota:* ${kodeAnggota}`,
+          `• *Nama:* ${namaAnggota}`,
+          `• *No. WA Aktif:* ${noWaBersih}`,
+          `• *Sumber Dana:* ${sumberDana}`,
+          `• *Nominal Pinjaman:* ${formatRupiah(nominalPinjaman)}`,
+          `• *Bunga (10%):* ${formatRupiah(nominalBunga)}`,
+          `• *Total Pengembalian:* ${formatRupiah(totalPengembalian)}`,
+          `• *Keperluan:* ${keperluan}`,
+          "",
+          "Data sudah masuk ke sistem pinjaman. Mohon verifikasi dan tindak lanjut pengurus."
+        ].join("\n");
+
+        const urlWA = waPengurus
+          ? `https://wa.me/${waPengurus}?text=${encodeURIComponent(isiPesan)}`
+          : "";
+
+        tampilkanPesanPinjaman(
+          "sukses",
+          urlWA
+            ? "Pengajuan pinjaman berhasil masuk ke sistem. Membuka WhatsApp Pengurus..."
+            : "Pengajuan pinjaman berhasil masuk ke sistem. Atur nomor WA pengurus di Panel Admin untuk meneruskan otomatis."
+        );
+
+        document.getElementById("form-pinjaman-anggota")?.reset();
+        perbaruiRingkasanPinjaman();
+
+        if (urlWA) {
+          setTimeout(() => {
+            window.open(urlWA, "_blank", "noopener,noreferrer");
+          }, 500);
+        }
+      } catch (err) {
+        tampilkanPesanPinjaman("error", err?.message || "Gagal menyimpan pengajuan pinjaman ke sistem.");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = "Ajukan &amp; Teruskan ke WA Pengurus &rarr;";
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      sinkronkanLinkPDF(URL_PDF_ATURAN);
+      document.getElementById("pinjam-nominal")?.addEventListener("input", perbaruiRingkasanPinjaman);
+      document.getElementById("form-pinjaman-anggota")?.addEventListener("submit", tanganiSubmitPinjaman);
+      perbaruiRingkasanPinjaman();
+      muatDataPortal();
+    });
   </script>
 </body>
 </html>
